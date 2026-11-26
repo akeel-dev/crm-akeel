@@ -60,6 +60,23 @@ Nenhum nome anotado.
   45% em atualizada).
 - O Pipedrive avisa que, no próximo ciclo, a empresa fica acima do novo limite de automações ativas (com a Akeel).
 
+**Outros dados da conta (para MIG e escopo):**
+- Extensões incluídas no plano: **LeadBooster** (10 créditos de leads do Prospector por mês), **Smart Docs**
+  (solicitações de assinatura ilimitadas) e **Projects** (6 licenças).
+- Na lista de usuários, a coluna "Config. da conta" aparece vazia ("–") para os 6, embora todos sejam
+  Administrador nos 4 conjuntos. Não investigado.
+- Automações citadas no painel (últimos 7 dias até 26/11), só os nomes:
+  - mais ativas: "Preencher telefone no resumo" (190 execuções), "Pessoa criada - wf_coletor_pipedrive"
+    (189), "Negocio criado - wf_atualizacao_planilha" (153), "Atv criada - wf_atualizacao_planilha" (94),
+    "Preenchimento aut da ligação agendada" (79);
+  - com mais falhas: "Pessoa criada / excluida / atualizada - wf_coletor_pipedrive" (76%, 60%, 45%);
+  - sem execução: "Follow de reativação (2º ciclo)", "Primeira abordagem", "Atv excluida -
+    wf_atualizacao_planilha".
+  - Os nomes sugerem dois fluxos do n8n (`wf_coletor_pipedrive` e `wf_atualizacao_planilha`, este ligado a
+    uma planilha) e automações próprias de cadência e preenchimento. A MIG precisa mapear o que cada um faz.
+- Não visto: a aba "Filtros de equipe", o conteúdo de cada automação e os 4 desativados (só contados). Os
+  endereços dos webhooks não foram registrados de propósito.
+
 ### Roteiro original (para referência)
 
 
