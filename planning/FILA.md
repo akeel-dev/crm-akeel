@@ -9,7 +9,58 @@ commit de outro papel. Nesse caso, o artefato datado vence.
 
 ---
 
-## 2026-11-25 (17:40) — ⛳ LEIA ESTA SEÇÃO PRIMEIRO
+## 2026-11-26 (15:10) — ⛳ LEIA ESTA SEÇÃO PRIMEIRO
+
+**Onde paramos:** Onda 0 fechada (25/11). Em 26/11 andou a **sessão de estudo 5** (permissões):
+sandbox validada, e a **parte 1 (inventário da produção) feita** pelo Orquestrador via Claude in Chrome,
+só leitura. Resultado em `planning/decisoes/2026-11-26-roteiro-sessao-5.md`, parte 1. Parte 2 dispensada.
+Nenhum agente rodando.
+
+**⚠ Regra do Pedro para o Pipedrive de produção (26/11):** a conta é Ultimate e roda os processos da
+Akeel hoje. **Nada pode alterar a produção nem o fluxo que já existe.** Só leitura; nunca Salvar, nunca
+abrir formulário de criação ou tela de edição sem o Pedro. Qualquer negócio ou pessoa criado dispara 2
+webhooks do n8n e automações (21 ativas). O Chrome conectado é o perfil da Akeel, já logado.
+
+**Achado da parte 1:** os 6 usuários são Administrador, num grupo só, sem conjuntos personalizados. A
+Akeel hoje não usa restrição nenhuma; o nosso modelo será mais restritivo (treinamento). A P-19 vira
+"em qual perfil entra cada um dos 6".
+
+### Para mostrar ao humano
+
+**Decisões pendentes com o Pedro (com recomendação):**
+- **Começar a Onda 1?** Recomendo: sim, pelo núcleo de vendas na ordem do roteiro; o Planejador fatia
+  (os ✅ primeiro). O USR espera a parte 3 abaixo.
+- **Parte 3 da sessão 5:** C1–C12, B-012–B-014 e P-19 (com o perfil de cada um dos 6). Recomendações
+  no roteiro da sessão 5.
+
+**Só o Pedro pode fazer:**
+- sessão de estudo 1 (contatos e campos) e as demais da spec §14.2;
+- corrigir o e-mail do admin da sandbox de `.com.vr` para `.com.br`;
+- com a Akeel: P-07 (prazo), P-01–P-06, P-17 (backup no Brasil); avisar sobre o limite de automações
+  e a falha alta do fluxo do n8n que coleta pessoas (achados da parte 1);
+- liberar o deploy real quando quiser (§24; condições em §29);
+- antes da produção: trocar os secrets do Keycloak e revogar o token antigo do GitHub.
+
+### Próxima ação de cada papel
+
+| Papel | Próxima ação | Bloqueada por |
+|---|---|---|
+| planejador | fatiar a **Onda 1** (núcleo de vendas) | o "sim" do Pedro |
+| orquestrador | levar a sessão 5 para a spec (§5.4, §5.5, §9.1, Apêndice B, P-19; fechar Q-006 e Q-009) | a parte 3 |
+| orquestrador | `/colher` | o "sim" do Pedro |
+| demais | — | Onda 1 fatiada |
+
+### Notas que a Onda 1 precisa herdar
+
+Iguais às da seção de 25/11 abaixo.
+
+### Em voo
+
+Nada.
+
+---
+
+## 2026-11-25 (17:40) — seção anterior (substituída pela de 26/11)
 
 **Onde paramos:** **a Onda 0 (fundação) fechou** no portão de 25/11 (ver "Fechamento" em
 `planning/ondas/onda-0.md`). As seções antigas desta fila estão em `planning/arquivo/FILA-onda-0.md`.

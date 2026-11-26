@@ -15,8 +15,8 @@ O Pedro decidiu em 26/11 desconsiderar os termos de uso do Pipedrive para estes 
 |---|---|
 | Lacunas que dependem de ver pela ótica do U2 (B3, B4, B7, B9) | **Feito** na sandbox, 26/11 |
 | B1, B2, B5, B6 | **Respondido pela documentação** oficial |
-| B8 e a matriz de grupos (pai, filho, irmão) | Não testado: a sandbox não tem grupos personalizados. **Opcional** (parte 2) |
-| A. Inventário da conta real | **Falta** (parte 1) |
+| B8 e a matriz de grupos (pai, filho, irmão) | **Dispensada** em 26/11: na produção não há como isolar o teste (ver parte 2) |
+| A. Inventário da conta real | **Feito** em 26/11, pelo Orquestrador via Chrome, só leitura (parte 1) |
 | C. Decisões do Pedro | **Falta** (parte 3) |
 
 ## O que a sandbox mostrou
@@ -32,7 +32,36 @@ O Pedro decidiu em 26/11 desconsiderar os termos de uso do Pipedrive para estes 
 
 ---
 
-## Parte 1: inventário da conta real (falta; uns 20 a 30 minutos)
+## Parte 1: inventário da conta real (feito em 26/11)
+
+### Resultado (26/11, Orquestrador via Claude in Chrome, só leitura, com o Pedro autorizando)
+
+Nada foi alterado: nenhuma tela de edição aberta, nenhum Salvar, nenhum formulário de criação aberto.
+Nenhum nome anotado.
+
+| Passo | Resultado |
+|---|---|
+| 1.1 Plano | **Ultimate**, mensal, 6 licenças (6 em uso, 0 livres) |
+| 1.2 Usuários | 6 ativos, 0 convidados, 4 desativados. **Os 6 são Administrador** nos 4 conjuntos (Negócios, Global, Projects, Nova) |
+| 1.3 Grupos | Só o **Grupo padrão**, com os 6. 0/25 grupos personalizados |
+| 1.4 Conjuntos | Só os padrões (Negócios 2, Global 2, Projects 2, Nova 1). 0/25 personalizados. O conjunto comum não tem ninguém, então a tabela de 15 permissões **não se aplica** e nenhuma tela de edição foi aberta |
+| 1.5 Distribuição | Grupo padrão × Administrador: 6 |
+| 1.6 Padrão na prática | Não feito (abriria um formulário de criação na produção); irrelevante com todos admin e um grupo só |
+
+**Conclusão:** a Akeel hoje **não usa nenhuma restrição** de permissão nem de visibilidade. O nosso modelo
+(4 perfis, grupos, conjuntos) será mais restritivo que o atual: entra no treinamento, e a P-19 passa a ser
+"em qual perfil entra cada um dos 6".
+
+**Integrações ativas na produção (cuidado para qualquer teste):**
+- 2 webhooks para o n8n, em **todo** evento de Negócio e de Pessoa (último envio 26/11, resposta 200).
+- 21 automações ativas, várias ligadas a fluxos do n8n e a uma planilha; pico de 354 execuções num dia na
+  semana de 20 a 26/11.
+- Para a MIG: o fluxo que coleta pessoas falhou muito nos últimos 7 dias (76% em criada, 60% em excluída,
+  45% em atualizada).
+- O Pipedrive avisa que, no próximo ciclo, a empresa fica acima do novo limite de automações ativas (com a Akeel).
+
+### Roteiro original (para referência)
+
 
 **Regras:** só leitura. Não clique em Salvar em nenhuma tela. Se abrir uma tela de edição, saia pelo
 X ou por Cancelar. **Não anote nomes de pessoas nem de clientes**: use G1, G2… para grupos, P1, P2…
@@ -134,7 +163,13 @@ Na aba **Usuários e acesso**, conte quantos usuários há em cada combinação:
 
 ---
 
-## Parte 2: a matriz de grupos (opcional; só com uma conta Premium de teste)
+## Parte 2: a matriz de grupos (dispensada em 26/11)
+
+**Dispensada.** A produção é Ultimate, mas roda os processos da Akeel, e o Pedro pediu que nada a altere.
+Não há como isolar o teste: qualquer negócio ou pessoa de teste dispara os 2 webhooks do n8n e as
+automações, e um U2 de teste ocuparia uma licença paga a mais (não há livre). A documentação basta; C4 e
+C10 não dependem deste teste.
+
 
 **Só vale se** você conseguir uma conta de teste **Premium ou superior** que não seja a produção (por
 exemplo, um período de teste do Premium numa conta nova). Na produção não se testa nada. Se não houver
