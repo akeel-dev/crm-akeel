@@ -56,7 +56,10 @@ Iguais às da seção de 25/11 abaixo.
 
 ### Em voo
 
-Nada.
+- Planejador fatiando a Onda 1 (despachado em 28/11).
+- **Commits do raiz só locais desde 26/11** (push recusado: a conta `PedrodeAndradecf` tem só leitura na
+  `akeel-dev`; o token está certo). O Pedro decidiu em 28/11 manter local até um admin da organização dar
+  Write nos 3 repositórios. Ao destravar: `git push` no raiz (e nos produtos, se tiverem commits).
 
 ---
 
