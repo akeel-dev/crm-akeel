@@ -56,7 +56,9 @@ Iguais às da seção de 25/11 abaixo.
 
 ### Em voo
 
-- Planejador fatiando a Onda 1 (despachado em 28/11).
+- **Onda 1 fatiada** em 28/11 (`planning/ondas/onda-1.md`, stories 1-01 a 1-34): 29 ativas e 5 rascunhos
+  bloqueados pela parte 3 da sessão 5 (1-30 a 1-34). Antes de despachar: aceite do ADR 0005 (1-01, Q11) e
+  as perguntas Q1–Q13 da onda, todas com hipótese. Primeira rodada possível: 1-01 (Arquiteto) com 1-02 (front).
 - **Commits do raiz só locais desde 26/11** (push recusado: a conta `PedrodeAndradecf` tem só leitura na
   `akeel-dev`; o token está certo). O Pedro decidiu em 28/11 manter local até um admin da organização dar
   Write nos 3 repositórios. Ao destravar: `git push` no raiz (e nos produtos, se tiverem commits).
