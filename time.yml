@@ -34,7 +34,7 @@ comandos:
 # Regra de sobreposição (decisoes/2026-11-24.md §7): quando dois caminhos casam com o
 # mesmo arquivo, o mais específico vence.
 escrita:
-  orquestrador: [CLAUDE.md, ESTADO.md, COLHEITA.md, planning/FILA.md, planning/roteiro.md, planning/decisoes/**, planning/arquivo/**]
+  orquestrador: [CLAUDE.md, ESTADO.md, COLHEITA.md, DIVIDA.md, planning/FILA.md, planning/roteiro.md, planning/decisoes/**, planning/arquivo/**]
   planejador: [planning/ondas/**, planning/stories/**]
   arquiteto: [docs/adr/**, docs/arquitetura/**, SISTEMA.md,
               backend/src/test/java/br/com/akeel/crm/architecture/**]   # vence backend/src/test/** do QA

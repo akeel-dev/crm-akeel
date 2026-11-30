@@ -96,7 +96,7 @@ O `time.yml` declara `modo: leve` ou `modo: completo`, e a lista
 |---|---|---|
 | Ciclo por story | QA → Dev → Revisor | o mesmo |
 | Evidência | o comando e a saída, com data | + procedência marcada (✅ execução, ✅ leitura, ⚠️ hipótese) |
-| Teste novo | falha pelo motivo certo antes do Dev | + ritual de sabotagem persistido no arquivo de teste |
+| Teste novo | falha pelo motivo certo antes do Dev | ~~+ ritual de sabotagem persistido no arquivo de teste~~ → **Emenda 1 (2026-11-30):** + mutação por ferramenta nas classes alteradas; ritual manual só onde a ferramenta não alcança |
 | Checagem por ausência | quando for a única prova | sempre com gêmeo por presença |
 | Revisão ampla | no fim da fase | no fim de cada onda |
 
@@ -211,3 +211,35 @@ Skill de terceiros (`tt-a1i/archify`, Apache-2.0). Configuração do kit:
 | Superpowers | Removido; o método é este arquivo | ele pressupõe uma sessão só, e o time separa QA de Dev |
 | — | Ponytail no Dev e no Revisor | menos código por story |
 | — | Archify no Arquiteto | ver o sistema sem ler prosa |
+
+## Emenda 1 — testes por funcionalidade e mutação por ferramenta (2026-11-30)
+
+Aprovada pelo Pedro em 30/11 (`planning/decisoes/2026-11-30.md §4`). Nasce do B1 e do N1 da 1-03
+(`reviews/1-03.md`) e do modo como o `brecho-apiTeam` organiza os testes. Vale para toda story
+despachada depois desta data; as já fechadas não são refeitas.
+
+**O problema que ela resolve.** O vermelho do QA da 1-03 vinha de tabela inexistente, não da regra:
+provava que o teste roda, não que garante a funcionalidade. O comportamento que atravessa stories (a
+sessão de quem perdeu o acesso, nascida na 1-03 e "dona" na 1-09) ficou sem teste. A prova da sabotagem
+morava longe do teste e foi esquecida. O ritual manual custou ~50 min de QA e Revisor numa story só.
+
+1. **O teste prende uma funcionalidade da spec, não um critério da story.** Uma classe de teste por
+   RF ou regra de negócio, com nome em comportamento (`SessaoDeQuemPerdeuOAcessoTest`, não
+   `Story103Criterio7Test`). A story diz quais RFs toca; o QA acrescenta casos na classe da
+   funcionalidade, que pode já existir. O mapa RF → classe de teste fica em `docs/arquitetura/` (dono:
+   Arquiteto) e mostra o que está sem cobertura.
+2. **O vermelho só vale se vier da regra.** Falha de asserção sobre o comportamento. Erro de
+   compilação, tabela ou classe inexistente, ou contexto que não sobe **não** é o vermelho do QA: o QA
+   cria o esqueleto mínimo que deixe o teste chegar à asserção, ou declara o caso como inexecutável.
+3. **Mutação por ferramenta substitui o ritual manual** onde a ferramenta alcança: PIT no backend,
+   Stryker no frontend, nas classes alteradas pela story. Mutante que sobrevive numa classe dos módulos
+   de `rigor_completo_em` é achado do Revisor; nos demais, é nota. O relatório da ferramenta é a
+   evidência persistida. O ritual manual fica para o que a ferramenta não muta: SQL, configuração,
+   contrato OpenAPI e regras de arquitetura (ArchUnit/Modulith). **Até o Arquiteto medir a ferramenta
+   neste projeto (custo, compatibilidade com o JDK 25), o ritual manual segue valendo.**
+4. **Sem comentário no código continua** (`decisoes/2026-11-24.md §17`): a prova não vai para o
+   cabeçalho do teste; quem a carrega é o relatório da ferramenta.
+5. **Testes intermitentes já conhecidos não viram trabalho** (decisão do Pedro, 30/11): não se
+   reescreve teste só para tirar a intermitência. Se um intermitente bloquear um portão, reroda-se e
+   registra-se em `DIVIDA.md`.
+
