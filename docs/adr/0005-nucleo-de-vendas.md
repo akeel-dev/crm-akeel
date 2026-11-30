@@ -1,6 +1,6 @@
 # ADR 0005 — O núcleo de vendas tem os módulos em camadas sem ciclo (portas no módulo de baixo), jOOQ sem geração de código, API em `/api/v1` com Problem Details, um construtor de predicado no `access`, lixeira por operação e log de segurança síncrono
 
-Dono: Arquiteto. Data: 2026-11-30. Estado: proposto (o aceite é do Pedro; pergunta Q11 da Onda 1, trava o QA da 1-03)
+Dono: Arquiteto. Data: 2026-11-30. Estado: aceito pelo humano em 2026-11-30, com D1–D10 (planning/decisoes/2026-11-30.md §3)
 
 Responde à story 1-01. Os nove itens dela estão numerados do mesmo jeito nas seções "Decisão",
 "Alternativas consideradas" e "Guardado por".
