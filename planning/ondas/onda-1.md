@@ -12,6 +12,12 @@ do arquivo não mudou), §0, §2, §3.1, §3.2, §4.3, §4.4, §5 inteira, §6.1
 (entradas 4, 12 e 13), `planning/ondas/onda-0.md` ("Fechamento"). O "sim" do Pedro para começar:
 27/11, reconfirmado em 28/11 (relatado pelo Orquestrador no despacho).
 
+**Revisão de 2026-11-30 (Planejador):** stories ajustadas ao **ADR 0005**
+(`docs/adr/0005-nucleo-de-vendas.md`), aceito pelo Pedro em 30/11 com os desvios D1–D10 e as 6
+perguntas de produto com hipótese (`planning/decisoes/2026-11-30.md §3`); hipóteses Q1–Q10 e Q13
+aceitas (§1); `reviews/1-01.md` N3 e N6. A 1-02 estava congelada (QA despachado) e não mudou. Ver
+"ADR 0005 na onda", abaixo da tabela de colisão.
+
 ## Objetivo
 
 No fim da onda existe, e não existia antes:
@@ -52,33 +58,33 @@ a purga e a auditoria por campo; o tempo real (RF-UI-05). Ver "Cobertura".
 
 | Id | Story | Trilha | Papéis | Requisitos da spec | Rigor | Depende de | Bloqueada por |
 |---|---|---|---|---|---|---|---|
-| 1-01 | ADR 0005: os módulos do núcleo sem ciclo, o jOOQ, a API interna, o predicado único, a lixeira e o log de segurança | R | arquiteto | §4.3, §4.4, §5.3, §6.1, §7.10, RF-API-04, §12; ADR 0001 | leve | — | aceite do Pedro (antes do QA da 1-03) |
+| 1-01 | ADR 0005: os módulos do núcleo sem ciclo, o jOOQ, a API interna, o predicado único, a lixeira e o log de segurança | R | arquiteto | §4.3, §4.4, §5.3, §6.1, §7.10, RF-API-04, §12; ADR 0001 | leve | — | — (aceito pelo Pedro em 30/11, com D1–D10; Q11 respondida) |
 | 1-02 | Tela de erro geral com nova tentativa, sessão relida, casca com navegação | F | qa, dev | RF-UI-08, RF-UI-09, RF-UI-07; `decisoes §30.4`; `reviews/0-19.md` N6, N7 | leve | — | — |
-| 1-03 | Só entra quem foi convidado: empresa, usuário, primeiro administrador, vínculo no primeiro login, log de segurança | B | arquiteto, qa, dev | RF-IAM-03, §5.2 (vínculo), §6.3 `company`/`app_user`/`visibility_group`/`permission_set`, D-01, D-08, D-09, RF-SEC-05 (parcial), §10.1 `user.activated`, RF-UI-04 (origem do fuso); `decisoes §31.5`, `§31.6` | **completo (IAM)** | 1-01 | — (hipótese Q1) |
+| 1-03 | Só entra quem foi convidado: empresa, usuário, primeiro administrador, vínculo no primeiro login, log de segurança | B | arquiteto, qa, dev | RF-IAM-03, §5.2 (vínculo), §6.3 `company`/`app_user`/`visibility_group`/`permission_set`, D-01, D-08, D-09, RF-SEC-05 (parcial), §10.1 `user.activated`, RF-UI-04 (origem do fuso); `decisoes §31.5`, `§31.6` | **completo (IAM)** | 1-01 | — (Q1, Q5, Q6 aceitas; ADR 0005 aceito, D4, D7) |
 | 1-04 | Ambiente local e homologação com o primeiro administrador, a conta de serviço e os cabeçalhos de segurança | R | devops | RF-SEC-02, RF-SEC-03, RF-IAM-02 (segredo), §4.5 | **completo (IAM)** | 1-03 | — |
-| 1-05 | O backend checa o conjunto de permissões em todo caso de uso e explica a recusa em português | B | qa, dev | §5.3 camada 2, §5.5 (chaves e escopos), RF-API-04 (Problem Details), RF-UI-08 | **completo (USR)** | 1-03 | — |
+| 1-05 | O backend checa o conjunto de permissões em todo caso de uso e explica a recusa em português | B | qa, dev | §5.3 camada 2, §5.5 (chaves e escopos), RF-API-04 (Problem Details), RF-UI-08 | **completo (USR)** | 1-03 | — (pergunta de produto 1 do ADR 0005 com a hipótese) |
 | 1-06 | Funis e etapas no backend: criar com os padrões, editar, reordenar, duplicar, validar | B | qa, dev | RF-PIP-01, RF-PIP-02 (exceto visibilidade), RF-PIP-05 (configuração), RF-PIP-07, RF-PIP-08, §6.3 `pipeline`/`stage`/`activity_type`, T-041, T-042 | leve | 1-05 | — |
 | 1-07 | Editor de funil (S-003) | F | qa, dev | RF-PIP-01, RF-PIP-02 (exceto visibilidade), RF-PIP-07, §8.6, T-041, T-042 | leve | 1-06, 1-02 | — |
 | 1-08 | Convidar, reenviar, cancelar convite e redefinir senha pela Admin API | B | qa, dev | RF-IAM-01, RF-IAM-02 (sem a sincronia de `/Perfis/*`), RF-IAM-05, RF-USR-01 (lista, API), RF-SEC-05 (convites), §10.1 `user.invited` | **completo (IAM)** | 1-05 | — (a sincronia de `/Perfis/*` é a 1-30) |
 | 1-09 | Desativar um usuário: Keycloak desligado, sessões encerradas, histórico preservado | B | qa, dev | RF-IAM-04 (sem o assistente RF-USR-08), §10.1 `user.deactivated`, RF-SEC-05 | **completo (IAM)** | 1-08 | — |
 | 1-10 | Tela de usuários: listar, convidar, reenviar, cancelar, redefinir senha, desativar | F | qa, dev | RF-USR-01 (sem editar e reativar), RF-IAM-01, RF-IAM-04, RF-IAM-05 | **completo (IAM)** | 1-09, 1-07 | — (editar: 1-30; reativar: 1-33) |
-| 1-11 | Um único predicado de visibilidade, igual ao "pode ver?" em código | B | arquiteto, qa, dev | §5.3 (regra de implementação), §5.4 (sem visibilidade de funil), §6.1 (visibilidade), §12 (paridade de visibilidade), RF-USR-06 (só a tabela e a regra) | **completo (USR)** | 1-05 | — (funil: 1-31) |
-| 1-12 | Criar negócio, com pessoa ou organização criadas pelo próprio formulário | B | qa, dev | RF-DEA-01, RF-DEA-02 (sem RF-CON-06), RF-DEA-03 (sem campos personalizados), §6.3 `deal`/`deal_stage_history`/`deal_follower`/`person`/`organization` (mínimos), R-031, §10.1 `deal.created`/`person.created`/`organization.created`, T-037, T-038, T-039; `reviews/0-12.md` N8 | leve | 1-06, 1-11 | — |
+| 1-11 | Um único predicado de visibilidade, igual ao "pode ver?" em código | B | arquiteto, qa, dev | §5.3 (regra de implementação), §5.4 (sem visibilidade de funil), §6.1 (visibilidade), §12 (paridade de visibilidade), RF-USR-06 (só a tabela e a regra; tabela `follower` genérica em `access`, ADR 0005 D1–D3) | **completo (USR)** | 1-05 | — (funil: 1-31) |
+| 1-12 | Criar negócio, com pessoa ou organização criadas pelo próprio formulário | B | qa, dev | RF-DEA-01, RF-DEA-02 (sem RF-CON-06), RF-DEA-03 (sem campos personalizados), §6.3 `deal`/`deal_stage_history`/`person`/`organization` (mínimos) e "o dono segue" na `follower` genérica de `access` (ADR 0005, D1–D3, no lugar de `deal_follower`), R-031, §10.1 `deal.created`/`person.created`/`organization.created`, T-037, T-038, T-039; `reviews/0-12.md` N8 | leve | 1-06, 1-11 | — |
 | 1-13 | O quadro no backend: colunas, ordem padrão, estado do próximo passo, valor ponderado, apodrecimento, fechados | B | qa, dev | RF-ACT-02, RF-BRD-01, RF-BRD-04, RF-BRD-06, RF-PIP-05, §12 (unitário), T-001 a T-005, T-007 a T-009 | leve | 1-12 | — |
 | 1-14 | O quadro (S-001) | F | qa, dev | §8.1 (barra, colunas, card C-001, indicador C-002), RF-BRD-04, RF-BRD-06, RF-BRD-07, RF-PIP-05, RF-UI-07, Q-004, T-001, T-007 a T-009 | leve | 1-13, 1-10 | — |
 | 1-15 | Novo negócio pelo quadro: selo NOVA, padrões, confirmação e o card no topo | F | qa, dev | RF-DEA-01 a RF-DEA-04, RF-BRD-02 (mudança do próprio usuário), C-007, T-006 (parcial), T-037 a T-040 | leve | 1-14, 1-12 | — |
-| 1-16 | Atividades no backend: criar, editar, concluir, a próxima atividade, as sugestões, o contador e a agenda do dia | B | qa, dev | RF-ACT-01, 02, 06, 09, 11, 13, 16 (sem recorrência e campos personalizados), RF-PIP-06 (atividade concluída), §6.3 `activity`/`activity_participant`, §5.4 (atividades), §10.1 `activity.*`, `deal.next_step_missing`, T-012, T-016, T-019 | leve | 1-13 | — |
+| 1-16 | Atividades no backend: criar, editar, concluir, a próxima atividade, as sugestões, o contador e a agenda do dia | B | qa, dev | RF-ACT-01, 02, 06, 09, 11, 13, 16 (sem recorrência e campos personalizados), RF-PIP-06 (atividade concluída), §6.3 `activity`/`activity_participant`, §5.4 (atividades), §10.1 `activity.*`, `deal.next_step_missing`, T-012, T-016, T-019 | leve | 1-13 | — (Q4 aceita; ADR 0005: D6, pergunta de produto 6 com a hipótese) |
 | 1-17 | Formulário de atividade (C-003) e popover do card | F | qa, dev | RF-ACT-07, RF-ACT-16, RF-BRD-05, RF-DEA-05, T-010, T-017 | leve | 1-16, 1-15 | — |
 | 1-18 | Concluir atividade: risca, ou abre "Agendar próxima atividade"; contador na navegação | F | qa, dev | RF-ACT-03, 04 (popover e Foco), 05, 06, 08, 13, RNF-04, RF-BRD-02, T-012 a T-016, T-018 | leve | 1-17 | — |
-| 1-19 | Mover de etapa (com campos obrigatórios) e de funil; barra de etapas | B | qa, dev | RF-DEA-06 a RF-DEA-09, RF-PIP-06 (mudança de etapa), RF-API-04 (`422`), §10.1 `deal.stage_changed`/`deal.pipeline_changed`, T-030, T-031 | leve | 1-16 | — (hipótese Q3) |
+| 1-19 | Mover de etapa (com campos obrigatórios) e de funil; barra de etapas | B | qa, dev | RF-DEA-06 a RF-DEA-09, RF-PIP-06 (mudança de etapa), RF-API-04 (`422`), §10.1 `deal.stage_changed`/`deal.pipeline_changed`, T-030, T-031 | leve | 1-16 | — (Q3 aceita) |
 | 1-20 | Motivos de perda, configurações da empresa e a preferência de celebração | B | qa, dev | §6.3 `lost_reason`/`company.settings`/`user_preference`, RF-DEA-13 (configuração), RF-DEA-16 (configuração), RF-DEA-12 ("não mostrar novamente"), §5.5 `metadata.manage` | leve | 1-05 | — |
 | 1-21 | Ganho, perda e reabertura no backend, com a pergunta sobre atividades abertas | B | qa, dev | RF-DEA-10, 11, 13, 14, 15, 16, 17, §6.3 `note` (mínima), §10.1 `deal.won`/`lost`/`reopened`, `note.created`, T-022, T-024 a T-029 | leve | 1-20, 1-19 | — |
 | 1-22 | A página do negócio no backend: detalhe, edição na página, troca de dono, Foco e Histórico | B | qa, dev | §8.5, RF-DEA-18, RF-ACT-10, §5.5 `deal.edit_*`/`deal.changeOwner_*`, §10.1 `deal.updated`/`deal.owner_changed`, T-020, T-021 | leve | 1-21 | — (C8: provisório) |
 | 1-23 | A página do negócio (S-002), a barra de etapas (C-006) e arrastar entre etapas | F | qa, dev | §8.5, RF-DEA-06 a 09, 18, 19, RF-ACT-04 (Foco), RF-ACT-05, RF-ACT-10, §8.1 (arrastar entre colunas), T-015, T-020, T-021, T-030, T-031 | leve | 1-22, 1-18 | — |
 | 1-24 | Configurações: motivos de perda e regras da empresa | F | qa, dev | RF-DEA-13 e RF-DEA-16 (configuração), `metadata.manage` | leve | 1-20, 1-23 | — |
 | 1-25 | Ganho, perda e reabertura na tela; zonas Ganho, Perdido e Mover para | F | qa, dev | RF-DEA-10 a 17, C-004, C-005, §8.1 (R-011, parte), T-011 (parte), T-022 a T-029 | leve | 1-21, 1-24 | — |
-| 1-26 | Excluir negócio, atividade e nota para a lixeira; restaurar o negócio pela página | B | qa, dev | RF-TRS-01, RF-TRS-02, RF-TRS-03, Q-002 (com o negócio), RF-SEC-05 (exclusões), §10.1 `deal.deleted`/`restored`, `activity.deleted`, `note.deleted`, T-032 a T-034 | **completo (TRS)** | 1-22 | — (hipótese Q7) |
-| 1-27 | Excluir etapa e funil, com escolha explícita do destino dos negócios | B | qa, dev | RF-PIP-03, RF-PIP-04, RF-TRS-04, Q-005, T-035, T-043 | **completo (TRS)** | 1-26 | — |
+| 1-26 | Excluir negócio, atividade e nota para a lixeira; restaurar o negócio pela página | B | qa, dev | RF-TRS-01, RF-TRS-02, RF-TRS-03, Q-002 (com o negócio), RF-SEC-05 (exclusões), §10.1 `deal.deleted`/`restored`, `activity.deleted`, `note.deleted`, T-032 a T-034 | **completo (TRS)** | 1-22 | — (Q7 aceita; ADR 0005: D5, perguntas de produto 5 e 6 com a hipótese) |
+| 1-27 | Excluir etapa e funil, com escolha explícita do destino dos negócios | B | qa, dev | RF-PIP-03, RF-PIP-04, RF-TRS-04, Q-005, T-035, T-043 | **completo (TRS)** | 1-26 | — (ADR 0005: D5, D10, perguntas de produto 3 e 4 com a hipótese) |
 | 1-28 | Exclusão na tela: diálogos, página do negócio excluído, Restaurar, zona Excluir | F | qa, dev | RF-TRS-01 a 04, C-008, Q-005 (aviso), §8.1 (zona Excluir), T-011 (resto), T-032 a T-035, T-043 | **completo (TRS)** | 1-27, 1-25 | — |
 | 1-29 | Ponta a ponta: FL-001 a FL-004 e o login só para convidados | F | qa, dev | §12 (ponta a ponta), FL-001 a FL-004, RF-IAM-03, RNF-11 (parcial) | leve | 1-28, 1-04 | — |
 | 1-30 | Conjuntos Gestor, Vendedor e Visualizador; sincronizar `/Perfis/*`; trocar o conjunto de um usuário | B + F | qa, dev | RF-IAM-02 (sincronia), §5.5 (conjuntos padrão), RF-USR-01 (editar), D-09 | **completo** | 1-10 | **P-19, C5, C7** (C6 sensível) |
@@ -100,7 +106,8 @@ trabalham juntos em arquivos diferentes e fazem commit em sequência (`decisoes 
 **Manifesto de dependências (`COLHEITA.md` 13).** Toda story diz, em "Manifesto", se muda o
 `backend/pom.xml` ou o `frontend/package.json`. Os dois são do **Dev**, mesmo quando quem precisa é o
 QA ou o Arquiteto: nesse caso o Dev entra primeiro só com a dependência, antes do QA. As previstas:
-1-03 (jOOQ codegen, se o ADR 0005 decidir), 1-07 (`react-hook-form`, `zod`, `@hookform/resolvers`,
+~~1-03 (jOOQ codegen, se o ADR 0005 decidir)~~ (*substituído em 2026-11-30:* o ADR 0005 decidiu jOOQ
+sem geração de código; nenhuma mudança no `pom.xml` por causa dele), 1-07 (`react-hook-form`, `zod`, `@hookform/resolvers`,
 `@dnd-kit/*`), 1-14 e 1-17 (componentes Radix que faltarem, ex.: `@radix-ui/react-popover`). Nenhuma
 outra é prevista; se aparecer, o papel abre `conflitos/<papel>-<story>-manifesto.md`.
 
@@ -143,7 +150,7 @@ Rodadas sugeridas (na mesma linha, podem rodar juntas):
 
 | Rodada | R | B | F | Em paralelo | Observação |
 |---|---|---|---|---|---|
-| 1 | 1-01 | — | 1-02 | 2 | B espera o ADR 0005 aceito |
+| 1 | 1-01 | — | 1-02 | 2 | B esperava o ADR 0005 aceito (aceito em 30/11) |
 | 2 | — | 1-03 | (1-02, se não fechou) | 1–2 | 1-03 tem Arquiteto (módulos novos e `@NamedInterface`) e QA juntos; o Arquiteto commita também no raiz (`SISTEMA.md`, `modulos.md`), por isso R fica parada |
 | 3 | 1-04 | 1-05 | — | 2 | 1-04 sobe a homologação: não junto com o `suite_backend` da 1-05 |
 | 4 | — | 1-06 | — | 1 | F espera o contrato de funis |
@@ -174,13 +181,45 @@ do convite; nesse caso 1-10 desce na trilha F.
 **Arquivos que mais de uma story toca (sempre na mesma trilha, nunca juntas):**
 `backend/src/main/resources/db/migration/**` (toda B); `backend/openapi/openapi.json` (toda B com
 API); `frontend/openapi/openapi.json` e `frontend/src/api/schema.ts` (toda F que consome contrato);
-`backend/src/main/java/br/com/akeel/crm/access/**` (1-03, 1-05, 1-11, 1-30 a 1-32);
-`…/identity/**` (1-03, 1-08, 1-09); `…/deals/**` (1-12, 1-13, 1-16, 1-19, 1-21, 1-22, 1-26, 1-27);
-`…/pipelines/**` (1-06, 1-19, 1-27); `…/activities/**` (1-16, 1-21, 1-26); o `ArchitectureTest` e o
-`ModularityTest` (1-03, 1-11); `frontend/src/design/**` (1-02, 1-07, 1-14, 1-17, 1-25, 1-28);
+`backend/src/main/java/br/com/akeel/crm/access/**` (1-03, 1-05, 1-08, 1-11, 1-12, 1-16, 1-22, 1-30 a
+1-32); `…/identity/**` (1-03, 1-05, 1-08, 1-09, 1-12, 1-13, 1-16, 1-20, 1-22, 1-26, 1-27);
+`…/deals/**` (1-12, 1-13, 1-16, 1-19, 1-20, 1-21, 1-22, 1-26, 1-27); `…/pipelines/**` (1-06, 1-12,
+1-13, 1-16, 1-19, 1-27); `…/activities/**` (1-06, 1-13, 1-16, 1-21, 1-22, 1-26); `…/contacts/**`
+(1-12, 1-16, 1-22); `…/timeline/**` (1-21, 1-22, 1-26); `…/audit/**` (1-03, 1-08, 1-09, 1-26, 1-27);
+`…/platform/events/**` (1-03, 1-12); `…/platform/web/**` (1-05); o `ArchitectureTest` e o
+`ModularityTest` (1-03, 1-11). *Atualizado em 2026-11-30* pelos caminhos que o ADR 0005 acrescentou
+("Consequências") e por `reviews/1-01.md` N3; todos na trilha B, que já é em série; `frontend/src/design/**` (1-02, 1-07, 1-14, 1-17, 1-25, 1-28);
 `frontend/src/App.tsx` e as rotas (toda F); `frontend/src/i18n/locales/pt-BR.json` (toda F);
 `frontend/package.json` (1-07, 1-14, 1-17); `frontend/playwright.config.ts` (1-02, 1-29);
 `compose.yaml` e `deploy/**` (só 1-04).
+
+## ADR 0005 na onda
+
+Aceito pelo Pedro em 30/11 com D1–D10 (`decisoes/2026-11-30.md §3`). Onde a story cita a spec num
+ponto que um desvio muda, ela segue o ADR e cita o desvio.
+
+| Desvio | O que muda na onda | Stories |
+|---|---|---|
+| D1, D2, D3 | Seguidores numa tabela só, `follower(entity_type, entity_id, user_id, followed_at)`, dona `access`, também para o negócio (sem `deal_follower`) | 1-11, 1-12, 1-22 |
+| D4 | Colunas "enum" como `text` com `check` | 1-03 em diante (1-03, 1-06, 1-11, 1-12, 1-16, 1-19 citam) |
+| D5 | `deletion_id` em `deal`, `activity`, `note`, `pipeline`; restaurar por operação | 1-16, 1-21, 1-26, 1-27 |
+| D6 | `deals` → `activities` (porta "item com atividades" em `activities`) | 1-12, 1-16, 1-21, 1-26 |
+| D7 | `/api/session` e `/logout` fora de `/api/v1/` (lista fechada no teste) | 1-03 |
+| D8 | Coleções limitadas: lista simples; as que crescem: `{ items, next_cursor }` com `next_cursor` nulo até o limite | 1-06, 1-08, 1-13, 1-16, 1-20 |
+| D9 | Dinheiro no `payload` do evento como número lido como `BigDecimal`; na API, string | 1-12, 1-21 |
+| D10 | Etapa sem negócios é apagada de fato | 1-27 |
+
+| Pergunta de produto do ADR | Hipótese seguida | Stories |
+|---|---|---|
+| 1. `_team` inclui subgrupos? | Não | 1-05 (critério 3) |
+| 2. Usuário muda de grupo: os itens vão junto? | Sim (não acontece nesta onda) | 1-11 (critério 4, só a leitura da coluna); resposta antes do RF-USR-02 ou da 1-30 |
+| 3. Restaurar negócio excluído com o funil | Restaura a operação inteira | 1-27 (critério 5), 1-28 (critério 2) |
+| 4. Etapa só com negócios na lixeira conta como "com negócios"? | Sim | 1-27 (critérios 1 e 2), 1-28 (critério 6) |
+| 5. Quem exclui uma nota | Autor, `deal.edit` no escopo, administrador | 1-26 (critério 6) |
+| 6. Dono da atividade para `_own` | `owner_id` ou `assignee_id` | 1-16 (critério 8), 1-26 (critério 8) |
+
+Resposta do Pedro que contrarie uma hipótese depois do QA da story vai para `conflitos/` dela
+(`decisoes/2026-11-30.md §3`).
 
 ## Cobertura
 
@@ -246,7 +285,7 @@ API); `frontend/openapi/openapi.json` e `frontend/src/api/schema.ts` (toda F que
 | RF-TRS-06 (Lixeira, purga) | — | TRS 🟡 (restauração), onda seguinte |
 | RF-TRS-07 a RF-TRS-09 | — | TRS 🟡 (auditoria). 1-03 cria a tabela `security_log` e as stories gravam nela (RF-SEC-05); a consulta é RF-TRS-08 |
 | RF-SEC-02 | 1-04 | — |
-| RF-SEC-05 | 1-03 (login não convidado), 1-08 (convites), 1-09 (desativação), 1-26, 1-27 (exclusões) | login e falhas pelo Keycloak (RF-TRS-09); mudança de permissão: 1-30 |
+| RF-SEC-05 | 1-03 (login não convidado), 1-08 (convites), 1-09 (desativação), 1-16 (atividade excluída sozinha; acrescentado em 30/11, ADR 0005 item 1), 1-26, 1-27 (exclusões) | login e falhas pelo Keycloak (RF-TRS-09); mudança de permissão: 1-30 |
 | RF-UI-07, 08, 09 | toda story F (Revisor confere); 1-02 (erro geral) | — |
 | §8.5 menu: duplicar, mesclar, arquivar, ver alterações | — | duplicar: sem RF nem T (entra se o Pedro pedir); mesclar: sem RF de negócio; arquivar: RF-BRD-10 🟡; ver alterações: RF-TRS-07 🟡 |
 | §8.5 compositor: Nota, WhatsApp, Arquivo, Proposta | — | só a aba Atividade nesta onda. Nota: módulo `timeline` (nesta onda a nota só nasce do comentário de perda, RF-DEA-17); os demais: WPP, TIM, PRP |
@@ -350,7 +389,7 @@ pelo `worker` sem ouvinte (ADR 0002). Cada story confere o envelope que grava.
 | Teste de `BigDecimal` para dinheiro no payload do evento (`reviews/0-12.md` N8) | **1-12** (`deal.created` com valor), repetido em 1-21 (ganho e perda levam o valor) |
 | Tela de erro geral e sessão relida (`decisoes §30.4`; `reviews/0-19.md` N6, N7) | **1-02**; o 401 em `ISO-8859-1` (`decisoes §31.5`) é do backend: **1-03** |
 | Suíte do backend com `caffeinate -i`, nunca duas juntas | "Tabela de colisão" (a suíte é recurso exclusivo) e o "Como verificar" de toda story B |
-| Gatilho "primeira story que tocar `platform.events`": `correlation_id` com `randomUUID`, `WorkerEventStaleness` relendo `crm.mode` (`atalhos.md`) | **1-01** decide se muda; se mudar, entra na **1-03** |
+| Gatilho "primeira story que tocar `platform.events`": `correlation_id` com `randomUUID`, `WorkerEventStaleness` relendo `crm.mode` (`atalhos.md`) | **1-01** decidiu: **não muda** (ADR 0005 item 8, gatilhos novos em `atalhos.md`); a 1-03, critério 11, não toca nenhum dos dois |
 | Gatilho "portão da Onda 1": `ObjectStorage` com uma implementação só (`decisoes §31.4`) | Portão desta onda |
 
 ## As decisões da parte 3 da sessão 5 e o que cada uma toca
@@ -384,20 +423,24 @@ uma story nova (ou um `conflitos/`, se a story já tiver congelado).
 Dúvidas da spec que esta onda não decide. Cada uma tem a hipótese com que a story segue se não houver
 resposta antes do QA dela; a resposta que contrariar a hipótese depois disso vai para `conflitos/`.
 
-| # | Pergunta | Hipótese da onda | Story | Trava o QA? |
+**Estado em 2026-11-30:** Q1–Q10 e Q13 **aceitas** como estão (`decisoes/2026-11-30.md §1`); Q11
+**respondida** (ADR 0005 aceito com D1–D10, §3); só **Q12** continua aberta. As 6 perguntas de produto
+do ADR 0005 seguem a hipótese dele (seção "ADR 0005 na onda").
+
+| # | Pergunta | Hipótese da onda | Story | Trava o QA? · Estado em 30/11 |
 |---|---|---|---|---|
-| Q1 | Quem é o **primeiro administrador**, se todo usuário entra por convite de um administrador (D-08)? A spec não diz | Um e-mail por configuração (`CRM_BOOTSTRAP_ADMIN_EMAIL`): na primeira subida sem nenhum administrador, o CRM cria a empresa, o grupo raiz, o conjunto Administrador e esse usuário como `INVITED` com `is_admin`; o primeiro login o vincula. Sem a variável, nada é criado | 1-03, 1-04 | não |
-| Q2 | O negócio exige pessoa ou organização (RF-DEA-01), mas CON é 🟡 e não está nesta onda. Pode haver pessoa e organização **mínimas** (só nome, dono e visibilidade), criadas pelo formulário do negócio (RF-DEA-02), sem página, lista nem deduplicação? | Sim | 1-12, 1-15 | não |
-| Q3 | Os campos obrigatórios por etapa (RF-DEA-06) podem ser, nesta onda, só os campos padrão do negócio (valor, data prevista, probabilidade, pessoa, organização), ficando os personalizados para o FLD? | Sim | 1-06, 1-19, 1-23 | não |
-| Q4 | A nota da atividade e o comentário da perda podem ser **texto simples** nesta onda (a §6.3 diz "HTML sanitizado")? | Sim: texto simples, exibido escapado. *Depois, se* entrar um editor rico: o sanitizador | 1-16, 1-21 | não |
-| Q5 | Qual o nome do grupo de visibilidade raiz em que entram todos até existir a tela de grupos (RF-USR-02)? | "Akeel" (trocável depois) | 1-03 | não |
-| Q6 | `app_user.is_admin` e o conjunto Administrador são a mesma coisa? (a §6.3 tem os dois; liga com C6) | `is_admin` é verdadeiro **se e só se** o conjunto do usuário é o Administrador padrão; o CRM o mantém, ninguém o edita à parte | 1-03, 1-05, 1-08 | não |
-| Q7 | Nesta onda o negócio excluído se restaura pela página dele (RF-TRS-01), mas a Lixeira (RF-TRS-06) e a purga ficam para a onda seguinte: nota e atividade excluídas sozinhas ficam guardadas sem tela de restauração até lá. Pode? | Sim | 1-26 | não |
-| Q8 | "Criar projeto" no ganho (RF-DEA-10, RF-DEA-12) some até o PRJ (🔴 P-05). Ciência | — | 1-25 | não |
-| Q9 | O tempo real (RF-UI-05: mudanças de outros usuários no quadro, na página e no contador) fica para a onda seguinte. Ciência | — | 1-14, 1-18 | não |
-| Q10 | Desativar sem o assistente de transferência (RF-USR-08): os negócios abertos do desativado ficam com ele até o assistente existir (onda seguinte). Pode? | Sim (não há produção) | 1-09 | não |
-| Q13 | Quem edita as configurações da empresa (motivo livre, acompanhamento pós-ganho)? A §5.5 não tem chave para isso | O administrador (`is_admin`) | 1-20, 1-24 | não |
-| Q11 | **ADR 0005** (1-01) precisa do seu aceite, como os ADRs 0002 e 0003 | — | 1-01 | **sim, o da 1-03** |
+| Q1 | Quem é o **primeiro administrador**, se todo usuário entra por convite de um administrador (D-08)? A spec não diz | Um e-mail por configuração (`CRM_BOOTSTRAP_ADMIN_EMAIL`): na primeira subida sem nenhum administrador, o CRM cria a empresa, o grupo raiz, o conjunto Administrador e esse usuário como `INVITED` com `is_admin`; o primeiro login o vincula. Sem a variável, nada é criado | 1-03, 1-04 | não · **aceita** (§1) |
+| Q2 | O negócio exige pessoa ou organização (RF-DEA-01), mas CON é 🟡 e não está nesta onda. Pode haver pessoa e organização **mínimas** (só nome, dono e visibilidade), criadas pelo formulário do negócio (RF-DEA-02), sem página, lista nem deduplicação? | Sim | 1-12, 1-15 | não · **aceita** (§1) |
+| Q3 | Os campos obrigatórios por etapa (RF-DEA-06) podem ser, nesta onda, só os campos padrão do negócio (valor, data prevista, probabilidade, pessoa, organização), ficando os personalizados para o FLD? | Sim | 1-06, 1-19, 1-23 | não · **aceita** (§1) |
+| Q4 | A nota da atividade e o comentário da perda podem ser **texto simples** nesta onda (a §6.3 diz "HTML sanitizado")? | Sim: texto simples, exibido escapado. *Depois, se* entrar um editor rico: o sanitizador | 1-16, 1-21 | não · **aceita** (§1) |
+| Q5 | Qual o nome do grupo de visibilidade raiz em que entram todos até existir a tela de grupos (RF-USR-02)? | "Akeel" (trocável depois) | 1-03 | não · **aceita** (§1) |
+| Q6 | `app_user.is_admin` e o conjunto Administrador são a mesma coisa? (a §6.3 tem os dois; liga com C6) | `is_admin` é verdadeiro **se e só se** o conjunto do usuário é o Administrador padrão; o CRM o mantém, ninguém o edita à parte | 1-03, 1-05, 1-08 | não · **aceita** (§1) |
+| Q7 | Nesta onda o negócio excluído se restaura pela página dele (RF-TRS-01), mas a Lixeira (RF-TRS-06) e a purga ficam para a onda seguinte: nota e atividade excluídas sozinhas ficam guardadas sem tela de restauração até lá. Pode? | Sim | 1-26 | não · **aceita** (§1) |
+| Q8 | "Criar projeto" no ganho (RF-DEA-10, RF-DEA-12) some até o PRJ (🔴 P-05). Ciência | — | 1-25 | não · **aceita** (§1) |
+| Q9 | O tempo real (RF-UI-05: mudanças de outros usuários no quadro, na página e no contador) fica para a onda seguinte. Ciência | — | 1-14, 1-18 | não · **aceita** (§1) |
+| Q10 | Desativar sem o assistente de transferência (RF-USR-08): os negócios abertos do desativado ficam com ele até o assistente existir (onda seguinte). Pode? | Sim (não há produção) | 1-09 | não · **aceita** (§1) |
+| Q13 | Quem edita as configurações da empresa (motivo livre, acompanhamento pós-ganho)? A §5.5 não tem chave para isso | O administrador (`is_admin`) | 1-20, 1-24 | não · **aceita** (§1) |
+| Q11 | **ADR 0005** (1-01) precisa do seu aceite, como os ADRs 0002 e 0003 | — | 1-01 | ~~sim, o da 1-03~~ · **respondida em 30/11**: "Aceito o ADR", com D1–D10 e as 6 hipóteses (§3). Destrava o QA da 1-03 |
 | Q12 | A **parte 3 da sessão 5** (C1–C12, B-012–B-014, P-19) | — | 1-30 a 1-34 | **sim, o delas** |
 
 ## Pendências que esta onda não resolve
