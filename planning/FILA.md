@@ -18,12 +18,16 @@ muda na ativação, nas revisões de segunda e no fim.
 - **Prazo duro:** 20/01/2027 (virada do núcleo). **Revisão:** toda segunda; a primeira é 07/12.
 - **Escopo:** resto da Onda 1, 1-30–1-34 (após a sessão 5), CON, FLD, IMP/MIG, deploy.
 - **Zona A** (método normal): IAM, USR, TRS, MIG, API, LGPD. **Zona B** (selvagem): o resto do escopo.
-- **Onda 1:** 1-01, 1-02, 1-03 ✅. Próxima: rodada 3, **1-04** (DevOps) e **1-05** (zona A), quando o
-  Arquiteto terminar a medição do PIT/Stryker.
+- **Onda 1:** 1-01, 1-02, 1-03 ✅. **Rodada 3 em voo (30/11, noite):** 1-04 com o DevOps (trilha R) e
+  1-05 com o QA (trilha B, zona A, ritual manual até o Pedro decidir a mutação). Medição PIT/Stryker
+  entregue: `planning/arquivo/onda-1/mutacao-medicao/README.md`.
 
 ### Para mostrar ao humano
 - **Push:** raiz → `origin` (`akeel-dev`); backend e frontend → remoto `pessoal` (repos privados do Pedro) até a
   transferência para a `akeel-dev`. Revogar os tokens colados na conversa (26/11 e 30/11) quando trocarmos.
+- **Mutação por ferramenta (decidir):** recomendo adotar PIT na zona A por story (classes alteradas, testes do
+  módulo, `timeoutConstant=180000`, ~10–12 min) e Stryker `--incremental`; aceitar o ADR 0006 proposto e gravar
+  `comandos.mutacao_*` no `time.yml` (é seu). Até lá, ritual manual.
 - **Parte 3 da sessão 5:** trava 1-30–1-34. **P-06 e P-07** com a Akeel: travam a migração.
 - **Revogar o token do GitHub** exposto na sessão de 26/11.
 

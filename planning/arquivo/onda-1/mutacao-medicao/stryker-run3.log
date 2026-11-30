@@ -1,0 +1,236 @@
+[32m17:59:44 (28866) INFO ProjectReader[39m Found 1 of 50 file(s) to be mutated using incremental report with 77 mutant(s), and 68 test(s).
+[32m17:59:44 (28866) INFO Instrumenter[39m Instrumented 1 source file(s) with 77 mutant(s)
+[32m17:59:44 (28866) INFO ConcurrencyTokenProvider[39m Creating 7 test runner process(es).
+[32m17:59:45 (28866) INFO BroadcastReporter[39m Detected that current console does not support the "progress" reporter, downgrading to "progress-append-only" reporter
+[32m17:59:45 (28866) INFO DryRunExecutor[39m Starting initial test run (vitest test runner with "perTest" coverage analysis). This may take a while.
+[32m17:59:57 (28866) INFO DryRunExecutor[39m Initial test run succeeded. Ran 68 tests in 12 seconds (net 6311.340786999999 ms, overhead 5886.659213000001 ms).
+[32m17:59:57 (28866) INFO IncrementalDiffer[39m Incremental report:
+	Mutants:	0 files changed (+0 -0)
+	Tests:		0 files changed (+0 -0)
+	Result:		77 of 77 mutant result(s) are reused.
+
+All tests
+  api-client.test.tsx
+    ✘ API client > exposes a default client [line 21] (covered 0)
+    ~ API client > reads the session with a typed response [line 26] (covered 22)
+    ~ API client > sends the session request to the same origin as the SPA [line 43] (covered 22)
+    ~ API client > includes cookie credentials and no Authorization header [line 58] (covered 22)
+    ~ API client > sends logout as a same-origin POST with cookies and no Authorization header [line 71] (covered 22)
+  app-routes.test.tsx
+    ~ App shell routes (story 0-14) > criterion 3: root route shows a text taken from the pt-BR catalog [line 63] (covered 34)
+    ~ App shell routes (story 0-14) > criterion 4: an unknown route shows the pt-BR "not found" page from the catalog [line 73] (covered 34)
+  session-refresh.test.tsx
+    ~ the session is read again when the window regains focus after an interval > after an hour away, regaining focus asks the backend for the session again [line 40] (covered 34)
+    ~ the session is read again when the window regains focus after an interval > if the session read again answers 401, the browser goes to the login and the route is restored afterwards [line 56] (covered 42)
+    ✓ the session is read again when any API call answers 401 > a GET answered 401 makes the shell read the session again; still signed in, it stays [line 78] (killed 4)
+    ~ the session is read again when any API call answers 401 > a write answered 401 whose session read also answers 401 goes to the login and the route is restored afterwards [line 94] (covered 46)
+    ~ the session is read again when any API call answers 401 > twin: a GET answered 404 does not read the session again [line 111] (covered 39)
+  session.test.tsx
+    ~ without a session the SPA sends the browser to the BFF login > a protected route answered 401 navigates the whole page to the login start, on the same origin [line 75] (covered 41)
+    ~ without a session the SPA sends the browser to the BFF login > the login start is never fetched, only navigated to [line 85] (covered 41)
+    ~ without a session the SPA sends the browser to the BFF login > the root route is protected as well [line 94] (covered 41)
+    ✓ without a session the SPA sends the browser to the BFF login > the requested route is restored when the BFF brings the browser back to the SPA root [line 101] (killed 6)
+    ~ without a session the SPA sends the browser to the BFF login > the restored route is used once: opening the root again later stays on the root [line 112] (covered 42)
+    ~ the remembered route never leaves the SPA origin > a hostile remembered route //evil.example/x is ignored and the SPA stays on the root [line 143] (covered 35)
+    ~ the remembered route never leaves the SPA origin > a hostile remembered route /\evil.example is ignored and the SPA stays on the root [line 143] (covered 35)
+    ~ the remembered route never leaves the SPA origin > a hostile remembered route /%5Cevil.example is ignored and the SPA stays on the root [line 143] (covered 35)
+    ~ the remembered route never leaves the SPA origin > a hostile remembered route https://evil.example is ignored and the SPA stays on the root [line 143] (covered 35)
+    ~ the remembered route never leaves the SPA origin > a hostile remembered route javascript:alert(1) is ignored and the SPA stays on the root [line 143] (covered 35)
+    ~ the remembered route never leaves the SPA origin > twin: a remembered route inside the SPA is restored [line 152] (covered 35)
+    ~ with a session the SPA shows who is signed in > shows the name from the session and a sign-out button named from the pt-BR catalog [line 161] (covered 34)
+    ~ with a session the SPA shows who is signed in > twin: the same route with a 401 shows no name and goes to the login [line 171] (covered 41)
+    ~ the refusal address shows the pt-BR refusal page > shows the refusal heading from the catalog and does not go to the login, even with a 401 [line 181] (covered 18)
+    ~ the refusal address shows the pt-BR refusal page > twin: a route other than the refusal address, with the same 401, goes to the login [line 191] (covered 41)
+    ✘ the refusal address shows the pt-BR refusal page > the refusal heading is not the not-found page [line 198] (covered 0)
+    ✓ every write sent by the API client carries the CSRF header from the cookie > POST carries the header with the cookie value [line 216] (killed 5)
+    ~ every write sent by the API client carries the CSRF header from the cookie > PUT carries the header with the cookie value [line 216] (covered 46)
+    ~ every write sent by the API client carries the CSRF header from the cookie > PATCH carries the header with the cookie value [line 216] (covered 46)
+    ~ every write sent by the API client carries the CSRF header from the cookie > DELETE carries the header with the cookie value [line 216] (covered 46)
+    ~ every write sent by the API client carries the CSRF header from the cookie > the header follows the cookie at send time, not at load time [line 227] (covered 46)
+    ✓ every write sent by the API client carries the CSRF header from the cookie > the header carries the cookie value even when other cookies come first [line 240] (killed 2)
+    ~ sign-out is a full-page form POST to the BFF with the CSRF token > clicking the button submits a POST form to /logout on the same origin with the raw token from the cookie [line 260] (covered 35)
+    ~ sign-out is a full-page form POST to the BFF with the CSRF token > the sign-out is not sent by fetch [line 274] (covered 35)
+    ~ sign-out is a full-page form POST to the BFF with the CSRF token > back from the identity provider, the SPA root without a session goes to the login and shows no name [line 284] (covered 42)
+    ~ no token in the browser > after login redirect, refusal, return, a write and sign-out, no storage or script cookie holds a token [line 297] (covered 55)
+    ✘ no token in the browser > twin: the same checker accuses a JWT planted in localStorage [line 322] (covered 0)
+    ✘ no token in the browser > twin: the same checker accuses a token-named key in sessionStorage and a token-named script cookie [line 328] (covered 0)
+    ✘ no token in the browser > twin: the session answer stored in localStorage is accused [line 338] (covered 0)
+    ✘ no token in the browser > twin: the CSRF cookie alone is not accused [line 345] (covered 0)
+  shell-errors.test.tsx
+    ~ when the session read fails, the shell shows a general error screen instead of a blank page > 500 shows a heading, a message and a retry button, and does not go to the login [line 23] (covered 39)
+    ~ when the session read fails, the shell shows a general error screen instead of a blank page > 502 shows a heading, a message and a retry button, and does not go to the login [line 23] (covered 39)
+    ~ when the session read fails, the shell shows a general error screen instead of a blank page > 503 shows a heading, a message and a retry button, and does not go to the login [line 23] (covered 39)
+    ~ when the session read fails, the shell shows a general error screen instead of a blank page > network failure shows a heading, a message and a retry button, and does not go to the login [line 23] (covered 31)
+    ~ when the session read fails, the shell shows a general error screen instead of a blank page > the retry button reads the session again and, when it answers 200, the shell shows the name [line 40] (covered 39)
+    ~ when the session read fails, the shell shows a general error screen instead of a blank page > a retry that fails again keeps the error screen, never a blank page [line 54] (covered 39)
+    ~ twin: a 401 on the session read keeps going to the login, without the error screen > remembers the route, goes to the login and shows no retry button [line 70] (covered 41)
+  shell-loading.test.tsx
+    ~ while the shell waits for the session, a named loading indicator appears only after 300 ms > a session read that takes 900 ms shows nothing at first, then a named indicator, then the shell [line 67] (covered 34)
+    ~ while the shell waits for the session, a named loading indicator appears only after 300 ms > twin: a session read that takes 100 ms never shows the indicator [line 90] (covered 34)
+  shell-navigation.test.tsx
+    ~ the signed-in shell has an accessible main navigation > there is a navigation region with a name [line 20] (covered 34)
+    ~ the signed-in shell has an accessible main navigation > every link in it has text, and one of them goes to the home page [line 28] (covered 34)
+    ~ the signed-in shell has an accessible main navigation > no link points to a route that does not exist [line 37] (covered 34)
+    ~ the signed-in shell has an accessible main navigation > twin: an unknown route does show the not-found page in the same shell [line 51] (covered 34)
+  write-errors.test.tsx
+    ✓ a write answered with Problem Details shows a short notice with the message from the body > POST answered 409 shows the detail that came in the body [line 50] (killed 32)
+    ✓ a write answered with Problem Details shows a short notice with the message from the body > PUT answered 422 shows the detail that came in the body [line 50] (killed 1)
+    ✓ a write answered with Problem Details shows a short notice with the message from the body > PATCH answered 404 shows the detail that came in the body [line 50] (killed 1)
+    ✓ a write answered with Problem Details shows a short notice with the message from the body > DELETE answered 403 shows the detail that came in the body [line 50] (killed 1)
+    ~ a write answered with Problem Details shows a short notice with the message from the body > POST answered 500 shows the detail that came in the body [line 50] (covered 67)
+    ~ a write answered with Problem Details shows a short notice with the message from the body > the code is not shown to the person, only the detail [line 60] (covered 67)
+    ✓ a write answered without a body shows a general message for the class of error > 403 without a body shows a general message [line 76] (killed 1)
+    ~ a write answered without a body shows a general message for the class of error > 404 without a body shows a general message [line 76] (covered 49)
+    ~ a write answered without a body shows a general message for the class of error > 500 without a body shows a general message [line 76] (covered 49)
+    ~ a write answered without a body shows a general message for the class of error > 502 without a body shows a general message [line 76] (covered 49)
+    ~ a write answered without a body shows a general message for the class of error > 503 without a body shows a general message [line 76] (covered 49)
+    ~ a write answered without a body shows a general message for the class of error > the general messages for 403, 404 and 5xx are different from each other [line 84] (covered 49)
+    ✓ a write answered without a body shows a general message for the class of error > twin: a write answered 2xx shows no error notice [line 94] (killed 1)
+
+[Survived] ConditionalExpression
+src/api/client.ts:27:7
+-     if (!response.headers.get('Content-Type')?.includes('json')) return undefined;
++     if (false) return undefined;
+Tests ran:
+    a write answered with Problem Details shows a short notice with the message from the body > POST answered 409 shows the detail that came in the body
+    a write answered with Problem Details shows a short notice with the message from the body > PUT answered 422 shows the detail that came in the body
+    a write answered with Problem Details shows a short notice with the message from the body > PATCH answered 404 shows the detail that came in the body
+  and 16 more tests!
+
+
+[Survived] StringLiteral
+src/api/client.ts:27:55
+-     if (!response.headers.get('Content-Type')?.includes('json')) return undefined;
++     if (!response.headers.get('Content-Type')?.includes("")) return undefined;
+Tests ran:
+    a write answered with Problem Details shows a short notice with the message from the body > POST answered 409 shows the detail that came in the body
+    a write answered with Problem Details shows a short notice with the message from the body > PUT answered 422 shows the detail that came in the body
+    a write answered with Problem Details shows a short notice with the message from the body > PATCH answered 404 shows the detail that came in the body
+  and 3 more tests!
+
+
+[Survived] ConditionalExpression
+src/api/client.ts:30:20
+-       const detail = body && typeof body === 'object' ? (body as { detail?: unknown }).detail : undefined;
++       const detail = true ? (body as { detail?: unknown }).detail : undefined;
+Tests ran:
+    a write answered with Problem Details shows a short notice with the message from the body > POST answered 409 shows the detail that came in the body
+    a write answered with Problem Details shows a short notice with the message from the body > PUT answered 422 shows the detail that came in the body
+    a write answered with Problem Details shows a short notice with the message from the body > PATCH answered 404 shows the detail that came in the body
+  and 3 more tests!
+
+
+[Survived] LogicalOperator
+src/api/client.ts:30:20
+-       const detail = body && typeof body === 'object' ? (body as { detail?: unknown }).detail : undefined;
++       const detail = body || typeof body === 'object' ? (body as { detail?: unknown }).detail : undefined;
+Tests ran:
+    a write answered with Problem Details shows a short notice with the message from the body > POST answered 409 shows the detail that came in the body
+    a write answered with Problem Details shows a short notice with the message from the body > PUT answered 422 shows the detail that came in the body
+    a write answered with Problem Details shows a short notice with the message from the body > PATCH answered 404 shows the detail that came in the body
+  and 3 more tests!
+
+
+[Survived] ConditionalExpression
+src/api/client.ts:30:28
+-       const detail = body && typeof body === 'object' ? (body as { detail?: unknown }).detail : undefined;
++       const detail = body && true ? (body as { detail?: unknown }).detail : undefined;
+Tests ran:
+    a write answered with Problem Details shows a short notice with the message from the body > POST answered 409 shows the detail that came in the body
+    a write answered with Problem Details shows a short notice with the message from the body > PUT answered 422 shows the detail that came in the body
+    a write answered with Problem Details shows a short notice with the message from the body > PATCH answered 404 shows the detail that came in the body
+  and 3 more tests!
+
+
+[Survived] ConditionalExpression
+src/api/client.ts:31:12
+-       return typeof detail === 'string' && detail.trim() !== '' ? detail : undefined;
++       return true ? detail : undefined;
+Tests ran:
+    a write answered with Problem Details shows a short notice with the message from the body > POST answered 409 shows the detail that came in the body
+    a write answered with Problem Details shows a short notice with the message from the body > PUT answered 422 shows the detail that came in the body
+    a write answered with Problem Details shows a short notice with the message from the body > PATCH answered 404 shows the detail that came in the body
+  and 3 more tests!
+
+
+[Survived] LogicalOperator
+src/api/client.ts:31:12
+-       return typeof detail === 'string' && detail.trim() !== '' ? detail : undefined;
++       return typeof detail === 'string' || detail.trim() !== '' ? detail : undefined;
+Tests ran:
+    a write answered with Problem Details shows a short notice with the message from the body > POST answered 409 shows the detail that came in the body
+    a write answered with Problem Details shows a short notice with the message from the body > PUT answered 422 shows the detail that came in the body
+    a write answered with Problem Details shows a short notice with the message from the body > PATCH answered 404 shows the detail that came in the body
+  and 3 more tests!
+
+
+[Survived] ConditionalExpression
+src/api/client.ts:31:12
+-       return typeof detail === 'string' && detail.trim() !== '' ? detail : undefined;
++       return true && detail.trim() !== '' ? detail : undefined;
+Tests ran:
+    a write answered with Problem Details shows a short notice with the message from the body > POST answered 409 shows the detail that came in the body
+    a write answered with Problem Details shows a short notice with the message from the body > PUT answered 422 shows the detail that came in the body
+    a write answered with Problem Details shows a short notice with the message from the body > PATCH answered 404 shows the detail that came in the body
+  and 3 more tests!
+
+
+[Survived] ConditionalExpression
+src/api/client.ts:31:42
+-       return typeof detail === 'string' && detail.trim() !== '' ? detail : undefined;
++       return typeof detail === 'string' && true ? detail : undefined;
+Tests ran:
+    a write answered with Problem Details shows a short notice with the message from the body > POST answered 409 shows the detail that came in the body
+    a write answered with Problem Details shows a short notice with the message from the body > PUT answered 422 shows the detail that came in the body
+    a write answered with Problem Details shows a short notice with the message from the body > PATCH answered 404 shows the detail that came in the body
+  and 3 more tests!
+
+
+[Survived] MethodExpression
+src/api/client.ts:31:42
+-       return typeof detail === 'string' && detail.trim() !== '' ? detail : undefined;
++       return typeof detail === 'string' && detail !== '' ? detail : undefined;
+Tests ran:
+    a write answered with Problem Details shows a short notice with the message from the body > POST answered 409 shows the detail that came in the body
+    a write answered with Problem Details shows a short notice with the message from the body > PUT answered 422 shows the detail that came in the body
+    a write answered with Problem Details shows a short notice with the message from the body > PATCH answered 404 shows the detail that came in the body
+  and 3 more tests!
+
+
+[Survived] StringLiteral
+src/api/client.ts:31:60
+-       return typeof detail === 'string' && detail.trim() !== '' ? detail : undefined;
++       return typeof detail === 'string' && detail.trim() !== "Stryker was here!" ? detail : undefined;
+Tests ran:
+    a write answered with Problem Details shows a short notice with the message from the body > POST answered 409 shows the detail that came in the body
+    a write answered with Problem Details shows a short notice with the message from the body > PUT answered 422 shows the detail that came in the body
+    a write answered with Problem Details shows a short notice with the message from the body > PATCH answered 404 shows the detail that came in the body
+  and 3 more tests!
+
+
+[NoCoverage] BlockStatement
+src/api/client.ts:32:11
+-     } catch {
+-       return undefined;
+-     }
++     } catch {}
+
+[NoCoverage] StringLiteral
+src/api/client.ts:47:45
+-       baseUrl: globalThis.location?.origin ?? '',
++       baseUrl: globalThis.location?.origin ?? "Stryker was here!",
+
+Ran 6.64 tests per mutant on average.
+-----------|------------------|----------|-----------|------------|----------|----------|
+           | % Mutation score |          |           |            |          |          |
+File       |  total | covered | # killed | # timeout | # survived | # no cov | # errors |
+-----------|--------|---------|----------|-----------|------------|----------|----------|
+All files  |  83.12 |   85.33 |       54 |        10 |         11 |        2 |        0 |
+ client.ts |  83.12 |   85.33 |       54 |        10 |         11 |        2 |        0 |
+-----------|--------|---------|----------|-----------|------------|----------|----------|
+[32m17:59:57 (28866) INFO JsonReporter[39m Your report can be found at: file:///private/tmp/claude-503/-Users-pedro/da136a33-1ef0-460f-8ed5-d78bece6fa3f/scratchpad/arq-mutacao/frontend/reports/mutation/client.json
+[32m17:59:57 (28866) INFO HtmlReporter[39m Your report can be found at: file:///private/tmp/claude-503/-Users-pedro/da136a33-1ef0-460f-8ed5-d78bece6fa3f/scratchpad/arq-mutacao/frontend/reports/mutation/client.html
+[32m17:59:57 (28866) INFO MutationTestExecutor[39m Done in 14 seconds.
+real 15,94
+user 17,70
+sys 2,79
