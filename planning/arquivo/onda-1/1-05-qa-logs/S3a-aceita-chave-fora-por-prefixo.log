@@ -1,0 +1,177 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------------------< br.com.akeel:crm >--------------------------
+[INFO] Building crm 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.6.3:enforce (require-java-25) @ crm ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.version.RequireJavaVersion passed
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ crm ---
+[INFO] Copying 2 resources from src/main/resources to target/classes
+[INFO] Copying 12 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ crm ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 64 source files with javac [debug parameters release 25] to target/classes
+[INFO] /private/tmp/claude-503/-Users-pedro/da136a33-1ef0-460f-8ed5-d78bece6fa3f/scratchpad/skel/backend/src/main/java/br/com/akeel/crm/platform/jobs/JobsConfig.java: /private/tmp/claude-503/-Users-pedro/da136a33-1ef0-460f-8ed5-d78bece6fa3f/scratchpad/skel/backend/src/main/java/br/com/akeel/crm/platform/jobs/JobsConfig.java uses or overrides a deprecated API.
+[INFO] /private/tmp/claude-503/-Users-pedro/da136a33-1ef0-460f-8ed5-d78bece6fa3f/scratchpad/skel/backend/src/main/java/br/com/akeel/crm/platform/jobs/JobsConfig.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ crm ---
+[INFO] Copying 8 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ crm ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 82 source files with javac [debug parameters release 25] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ crm ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running br.com.akeel.crm.access.PermissionCatalogTest
+22:10:25.929 [main] INFO org.testcontainers.images.PullPolicy -- Image pull policy will be performed by: DefaultPullPolicy()
+22:10:25.949 [main] INFO org.testcontainers.utility.ImageNameSubstitutor -- Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+22:10:25.980 [main] INFO org.testcontainers.DockerClientFactory -- Testcontainers version: 2.0.5
+22:10:27.183 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Found Docker environment with Docker accessed via Unix socket (/Users/pedro/.docker/run/docker.sock)
+22:10:27.189 [main] INFO org.testcontainers.DockerClientFactory -- Docker host IP address is localhost
+22:10:27.247 [main] INFO org.testcontainers.DockerClientFactory -- Connected to docker: 
+  Server Version: 29.7.2
+  API Version: 1.55
+  Operating System: Docker Desktop
+  Total Memory: 3916 MB
+  Labels: 
+    com.docker.desktop.address=unix:///Users/pedro/Library/Containers/com.docker.docker/Data/docker-cli.sock
+22:10:28.110 [main] INFO tc.testcontainers/ryuk:0.14.0 -- Creating container for image: testcontainers/ryuk:0.14.0
+22:10:28.339 [main] INFO org.testcontainers.utility.RegistryAuthLocator -- Credential helper/store (docker-credential-desktop) does not have credentials for https://index.docker.io/v1/
+22:10:28.725 [main] INFO tc.testcontainers/ryuk:0.14.0 -- Container testcontainers/ryuk:0.14.0 is starting: bf17f3f80a7400a77ecc3e475967dfcd330efb746b09f9bfe6c87ed469857495
+22:10:29.789 [main] INFO tc.testcontainers/ryuk:0.14.0 -- Container testcontainers/ryuk:0.14.0 started in PT1.678216S
+22:10:29.801 [main] INFO org.testcontainers.utility.RyukResourceReaper -- Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+22:10:29.802 [main] INFO org.testcontainers.DockerClientFactory -- Checking the system...
+22:10:29.804 [main] INFO org.testcontainers.DockerClientFactory -- ✔︎ Docker server version should be at least 1.6.0
+22:10:29.807 [main] INFO tc.postgres:18 -- Creating container for image: postgres:18
+22:10:30.091 [main] INFO tc.postgres:18 -- Container postgres:18 is starting: 898eabe0ab6d56a8ed0dcbb4ef42ce3c9e159bf819e749709cf3921ec88caa28
+22:10:33.140 [main] INFO tc.postgres:18 -- Container postgres:18 started in PT3.331923S
+22:10:33.152 [main] INFO tc.postgres:18 -- Container is started (JDBC URL: jdbc:postgresql://localhost:55299/test?loggerLevel=OFF)
+22:10:33.508 [main] INFO tc.quay.io/keycloak/keycloak:26.8.2 -- Creating container for image: quay.io/keycloak/keycloak:26.8.2
+22:10:33.668 [main] INFO org.testcontainers.utility.RegistryAuthLocator -- Credential helper/store (docker-credential-desktop) does not have credentials for quay.io
+22:10:33.873 [main] INFO tc.quay.io/keycloak/keycloak:26.8.2 -- Container quay.io/keycloak/keycloak:26.8.2 is starting: b2e74736d2bc2ea04fa4cdac21c0cc0dc2c91756a37cc25ae625920ab777428a
+22:10:34.284 [main] INFO org.testcontainers.containers.wait.strategy.HttpWaitStrategy -- /youthful_keldysh: Waiting for 240 seconds for URL: http://localhost:55303/realms/crm/.well-known/openid-configuration (where port 55303 maps to container port 8080)
+22:11:53.681 [main] INFO tc.quay.io/keycloak/keycloak:26.8.2 -- Container quay.io/keycloak/keycloak:26.8.2 started in PT1M20.171672S
+2026-11-30T22:12:00.269Z  INFO 42553 --- [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.6.1 using Java 25.0.5.1 with PID 42553 (started by pedro in /private/tmp/claude-503/-Users-pedro/da136a33-1ef0-460f-8ed5-d78bece6fa3f/scratchpad/skel/backend)
+2026-11-30T22:12:00.271Z  INFO 42553 --- [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-30T22:12:02.607Z  INFO 42553 --- [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 0 (http)
+2026-11-30T22:12:02.632Z  INFO 42553 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-30T22:12:02.633Z  INFO 42553 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-11-30T22:12:02.984Z  INFO 42553 --- [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 2602 ms
+2026-11-30T22:12:03.429Z  INFO 42553 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-11-30T22:12:03.932Z  INFO 42553 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@43735ea0
+2026-11-30T22:12:03.933Z  INFO 42553 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-11-30T22:12:03.972Z  INFO 42553 --- [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:55299/test?loggerLevel=OFF (PostgreSQL 18.7)
+2026-11-30T22:12:04.196Z  INFO 42553 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-11-30T22:12:04.198Z  INFO 42553 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 9 migrations (execution time 00:00.054s)
+2026-11-30T22:12:04.275Z  INFO 42553 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-11-30T22:12:04.398Z  INFO 42553 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-11-30T22:12:04.406Z  INFO 42553 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - extensions"
+2026-11-30T22:12:04.736Z  INFO 42553 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - spring session"
+2026-11-30T22:12:04.808Z  INFO 42553 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "3 - scheduled tasks"
+2026-11-30T22:12:04.845Z  INFO 42553 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "4 - mail delivery"
+2026-11-30T22:12:04.885Z  INFO 42553 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "5 - domain events"
+2026-11-30T22:12:04.932Z  INFO 42553 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "6 - company"
+2026-11-30T22:12:04.949Z  INFO 42553 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "7 - access"
+2026-11-30T22:12:04.971Z  INFO 42553 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "8 - app user"
+2026-11-30T22:12:04.999Z  INFO 42553 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "9 - security log"
+2026-11-30T22:12:05.035Z  INFO 42553 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 9 migrations to schema "public", now at version v9 (execution time 00:00.405s)
+2026-11-30T22:12:07.402Z  INFO 42553 --- [           main] c.g.k.s.b.a.DbSchedulerAutoConfiguration : Creating db-scheduler using tasks from Spring context: [OneTimeTask name=system-mail, RecurringTask name=domain-events-relay, onComplete=OnCompleteReschedule with FixedDelay duration=PT1S, RecurringTask name=domain-events-resubmission, onComplete=OnCompleteReschedule with FixedDelay duration=PT1M]
+2026-11-30T22:12:07.416Z  INFO 42553 --- [           main] c.g.k.s.j.AutodetectJdbcCustomization    : Detected database PostgreSQL.
+2026-11-30T22:12:07.417Z  INFO 42553 --- [           main] c.g.k.s.j.AutodetectJdbcCustomization    : Using PostgreSQL jdbc-overrides.
+2026-11-30T22:12:07.422Z  INFO 42553 --- [           main] c.g.k.scheduler.SchedulerBuilder         : Creating scheduler with configuration: threads=10, pollInterval=1s, heartbeat=300s, enable-immediate-execution=false, enable-priority=false, table-name=scheduled_tasks, name=crm
+2026-11-30T22:12:07.430Z  INFO 42553 --- [           main] c.g.kagkarlsson.scheduler.Scheduler      : Using polling-strategy: type=FETCH, lowerLimit=0.5, upperLimit=3.0
+2026-11-30T22:12:08.918Z  INFO 42553 --- [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-11-30T22:12:09.043Z  INFO 42553 --- [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 55550 (http) with context path '/'
+2026-11-30T22:12:09.083Z  INFO 42553 --- [           main] o.s.s.config.TaskSchedulerRouter         : No TaskScheduler/ScheduledExecutorService bean found for scheduled processing
+2026-11-30T22:12:09.090Z  INFO 42553 --- [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 9.314 seconds (process running for 104.999)
+2026-11-30T22:12:09.226Z  WARN 42553 --- [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-11-30T22:12:10.435Z  INFO 42553 --- [o-auto-1-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-11-30T22:12:10.438Z  INFO 42553 --- [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-11-30T22:12:10.446Z  INFO 42553 --- [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 8 ms
+2026-11-30T22:12:15.258Z  INFO 42553 --- [o-auto-1-exec-2] org.jooq.Constants                       : 
+                                      
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@  @@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@  @@  @@    @@@@@@@@@@
+@@@@@@@@@@  @@@@  @@  @@    @@@@@@@@@@
+@@@@@@@@@@        @@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@        @@        @@@@@@@@@@
+@@@@@@@@@@    @@  @@  @@@@  @@@@@@@@@@
+@@@@@@@@@@    @@  @@  @@@@  @@@@@@@@@@
+@@@@@@@@@@        @@  @  @  @@@@@@@@@@
+@@@@@@@@@@        @@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@  @@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@  Thank you for using jOOQ 3.21.9 (Build date: 2026-09-24T13:35:23Z)
+                                      
+2026-11-30T22:12:15.260Z  INFO 42553 --- [o-auto-1-exec-2] org.jooq.Constants                       : 
+
+jOOQ tip of the day: Want to hide some legacy columns from your queries? Use jOOQ's hidden column support: https://www.jooq.org/doc/latest/manual/code-generation/codegen-advanced/codegen-config-database/codegen-database-hidden-columns/
+
+2026-11-30T22:12:15.390Z  INFO 42553 --- [o-auto-1-exec-2] o.j.i.D.logVersionSupport                : Version                  : Database version is supported by dialect SQLDialect.POSTGRES: 18.7 (Debian 18.7-1.pgdg13+5)
+2026-11-30T22:12:21.972Z  INFO 42553 --- [           main] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-11-30T22:12:21.980Z  INFO 42553 --- [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-11-30T22:12:22.005Z  INFO 42553 --- [           main] .s.m.e.c.DefaultEventPublicationRegistry : No publications outstanding!
+2026-11-30T22:12:22.014Z  INFO 42553 --- [           main] c.g.kagkarlsson.scheduler.Scheduler      : Shutting down Scheduler.
+2026-11-30T22:12:22.014Z  INFO 42553 --- [           main] c.github.kagkarlsson.scheduler.Executor  : Letting running executions finish. Will wait up to 2xPT30M.
+2026-11-30T22:12:22.015Z  INFO 42553 --- [           main] c.github.kagkarlsson.scheduler.Executor  : Scheduler stopped.
+2026-11-30T22:12:22.018Z  INFO 42553 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-11-30T22:12:22.022Z  INFO 42553 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+[ERROR] Tests run: 6, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 116.3 s <<< FAILURE! -- in br.com.akeel.crm.access.PermissionCatalogTest
+[ERROR] br.com.akeel.crm.access.PermissionCatalogTest.anOwnershipKeyWithoutScopeIsIgnored -- Time elapsed: 1.483 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+[deal.edit without scope, on the member's own deal: POST http://localhost:55550/api/v1/probe/owned/deal.edit?owner=01a22e84-0f0a-7491-8918-5a67fb9f35c6&group=01a22e83-f423-74f9-a0dc-bd444e6a74ff -> 204 {cache-control=[no-cache, no-store, max-age=0, must-revalidate], date=[Mon, 30 Nov 2026 22:12:17 GMT], expires=[0], pragma=[no-cache], x-content-type-options=[nosniff], x-frame-options=[DENY], x-xss-protection=[0]} ] 
+expected: 403
+ but was: 204
+	at br.com.akeel.crm.access.PermissionCatalogTest.anOwnershipKeyWithoutScopeIsIgnored(PermissionCatalogTest.java:97)
+
+[ERROR] br.com.akeel.crm.access.PermissionCatalogTest.anOwnershipKeyWithAScopeOutsideTheCatalogueIsIgnored -- Time elapsed: 2.084 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+[deal.edit_all is not a scope: POST http://localhost:55550/api/v1/probe/owned/deal.edit?owner=01a22e84-1827-735a-9961-e9f6d3be020f&group=01a22e83-f423-74f9-a0dc-bd444e6a74ff -> 204 {cache-control=[no-cache, no-store, max-age=0, must-revalidate], date=[Mon, 30 Nov 2026 22:12:20 GMT], expires=[0], pragma=[no-cache], x-content-type-options=[nosniff], x-frame-options=[DENY], x-xss-protection=[0]} ] 
+expected: 403
+ but was: 204
+	at br.com.akeel.crm.access.PermissionCatalogTest.anOwnershipKeyWithAScopeOutsideTheCatalogueIsIgnored(PermissionCatalogTest.java:107)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   PermissionCatalogTest.anOwnershipKeyWithAScopeOutsideTheCatalogueIsIgnored:107 [deal.edit_all is not a scope: POST http://localhost:55550/api/v1/probe/owned/deal.edit?owner=01a22e84-1827-735a-9961-e9f6d3be020f&group=01a22e83-f423-74f9-a0dc-bd444e6a74ff -> 204 {cache-control=[no-cache, no-store, max-age=0, must-revalidate], date=[Mon, 30 Nov 2026 22:12:20 GMT], expires=[0], pragma=[no-cache], x-content-type-options=[nosniff], x-frame-options=[DENY], x-xss-protection=[0]} ] 
+expected: 403
+ but was: 204
+[ERROR]   PermissionCatalogTest.anOwnershipKeyWithoutScopeIsIgnored:97 [deal.edit without scope, on the member's own deal: POST http://localhost:55550/api/v1/probe/owned/deal.edit?owner=01a22e84-0f0a-7491-8918-5a67fb9f35c6&group=01a22e83-f423-74f9-a0dc-bd444e6a74ff -> 204 {cache-control=[no-cache, no-store, max-age=0, must-revalidate], date=[Mon, 30 Nov 2026 22:12:17 GMT], expires=[0], pragma=[no-cache], x-content-type-options=[nosniff], x-frame-options=[DENY], x-xss-protection=[0]} ] 
+expected: 403
+ but was: 204
+[INFO] 
+[ERROR] Tests run: 6, Failures: 2, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  02:12 min
+[INFO] Finished at: 2026-11-30T19:12:22-03:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.6.1:test (default-test) on project crm: There are test failures.
+[ERROR] 
+[ERROR] See /private/tmp/claude-503/-Users-pedro/da136a33-1ef0-460f-8ed5-d78bece6fa3f/scratchpad/skel/backend/target/surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

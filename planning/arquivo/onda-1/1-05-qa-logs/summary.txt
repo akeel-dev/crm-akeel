@@ -1,0 +1,49 @@
+=== S1-escopo-invertido (OwnershipScopeCheckTest)
+[ERROR]   OwnershipScopeCheckTest.eachScopeOfEachOwnershipKeyFollowsTheSameRule:151 [deal.edit_own, same group] 
+[ERROR]   OwnershipScopeCheckTest.ownScopeOfTheOwnerDoesNotDependOnTheGroupPassedForTheDeal:84 [own deal whose owner group reads differently] 
+[ERROR]   OwnershipScopeCheckTest.ownScopeRefusesSomeoneElsesDealEvenInTheSameGroup:75 [a colleague's deal in the same group] 
+[ERROR]   OwnershipScopeCheckTest.teamScopeLetsThroughForAnOwnerInTheSameGroupIncludingTheMemberHimself:92 [a colleague's deal in the same group] 
+[ERROR] Tests run: 10, Failures: 4, Errors: 0, Skipped: 0
+[INFO] BUILD FAILURE
+=== S2-ignora-is_admin (AdministratorPermissionTest)
+[ERROR]   AdministratorPermissionTest.anAdministratorPassesEvenWhenTheSetHeHoldsGrantsNothing:69->assertEveryCatalogueKey:47 [deal.create: POST http://localhost:55256/api/v1/probe/global/deal.create -> 403 {cache-control=[no-cache, no-store, max-age=0, must-revalidate], content-disposition=[inline;filename=f.txt], content-type=[application/problem+json], date=[Mon, 30 Nov 2026 22:09:56 GMT], expires=[0], pragma=[no-cache], transfer-encoding=[chunked], x-content-type-options=[nosniff], x-frame-options=[DENY], x-xss-protection=[0]} {"detail":"Você não tem permissão para esta ação (deal.create).","status":403,"title":"Forbidden","code":"permission.denied"}] 
+[ERROR]   AdministratorPermissionTest.anAdministratorWithTheAdministratorSetPassesEveryCatalogueKey:60->assertEveryCatalogueKey:47 [deal.create: POST http://localhost:55256/api/v1/probe/global/deal.create -> 403 {cache-control=[no-cache, no-store, max-age=0, must-revalidate], content-disposition=[inline;filename=f.txt], content-type=[application/problem+json], date=[Mon, 30 Nov 2026 22:09:59 GMT], expires=[0], pragma=[no-cache], transfer-encoding=[chunked], x-content-type-options=[nosniff], x-frame-options=[DENY], x-xss-protection=[0]} {"detail":"Você não tem permissão para esta ação (deal.create).","status":403,"title":"Forbidden","code":"permission.denied"}] 
+[ERROR] Tests run: 4, Failures: 2, Errors: 0, Skipped: 0
+[INFO] BUILD FAILURE
+=== S3a-aceita-chave-fora-por-prefixo (PermissionCatalogTest)
+[ERROR]   PermissionCatalogTest.anOwnershipKeyWithAScopeOutsideTheCatalogueIsIgnored:107 [deal.edit_all is not a scope: POST http://localhost:55550/api/v1/probe/owned/deal.edit?owner=01a22e84-1827-735a-9961-e9f6d3be020f&group=01a22e83-f423-74f9-a0dc-bd444e6a74ff -> 204 {cache-control=[no-cache, no-store, max-age=0, must-revalidate], date=[Mon, 30 Nov 2026 22:12:20 GMT], expires=[0], pragma=[no-cache], x-content-type-options=[nosniff], x-frame-options=[DENY], x-xss-protection=[0]} ] 
+[ERROR]   PermissionCatalogTest.anOwnershipKeyWithoutScopeIsIgnored:97 [deal.edit without scope, on the member's own deal: POST http://localhost:55550/api/v1/probe/owned/deal.edit?owner=01a22e84-0f0a-7491-8918-5a67fb9f35c6&group=01a22e83-f423-74f9-a0dc-bd444e6a74ff -> 204 {cache-control=[no-cache, no-store, max-age=0, must-revalidate], date=[Mon, 30 Nov 2026 22:12:17 GMT], expires=[0], pragma=[no-cache], x-content-type-options=[nosniff], x-frame-options=[DENY], x-xss-protection=[0]} ] 
+[ERROR] Tests run: 6, Failures: 2, Errors: 0, Skipped: 0
+[INFO] BUILD FAILURE
+=== S3b-aceita-chave-fora-sem-caixa (PermissionCatalogTest)
+[ERROR]   PermissionCatalogTest.aGlobalKeyWrittenWithAnotherCaseIsIgnored:86 [Pipeline.Manage is not pipeline.manage: POST http://localhost:55836/api/v1/probe/pipelines -> 204 {cache-control=[no-cache, no-store, max-age=0, must-revalidate], date=[Mon, 30 Nov 2026 22:14:15 GMT], expires=[0], pragma=[no-cache], x-content-type-options=[nosniff], x-frame-options=[DENY], x-xss-protection=[0]} ] 
+[ERROR] Tests run: 6, Failures: 1, Errors: 0, Skipped: 0
+[INFO] BUILD FAILURE
+=== S4-team-aceita-grupo-pai (OwnershipScopeCheckTest)
+[ERROR]   OwnershipScopeCheckTest.eachScopeOfEachOwnershipKeyFollowsTheSameRule:153 [deal.edit_team, parent group] 
+[ERROR]   OwnershipScopeCheckTest.teamScopeRefusesAnOwnerInTheParentGroup:110 [owner in the parent of the member's group] 
+[ERROR] Tests run: 10, Failures: 2, Errors: 0, Skipped: 0
+[INFO] BUILD FAILURE
+=== S5-inactive-passa (InactiveUserIsRefusedOnEveryRequestTest)
+[ERROR]   InactiveUserIsRefusedOnEveryRequestTest.anInactiveAdministratorIsRefusedToo:82 [inactive administrator: POST http://localhost:56513/api/v1/probe/owned/deal.edit?owner=d437cf9c-868f-4fb4-9e92-f03d89828ae2&group=01a22e89-30ad-754c-9af0-2a522a001e54 -> 204 {cache-control=[no-cache, no-store, max-age=0, must-revalidate], date=[Mon, 30 Nov 2026 22:17:58 GMT], expires=[0], pragma=[no-cache], x-content-type-options=[nosniff], x-frame-options=[DENY], x-xss-protection=[0]} ] 
+[ERROR]   InactiveUserIsRefusedOnEveryRequestTest.anInactiveUserAskingForAGuardedActionGets401AndTheSessionIsDropped:54 [guarded action of an inactive user: POST http://localhost:56513/api/v1/probe/pipelines -> 204 {cache-control=[no-cache, no-store, max-age=0, must-revalidate], date=[Mon, 30 Nov 2026 22:17:59 GMT], expires=[0], pragma=[no-cache], x-content-type-options=[nosniff], x-frame-options=[DENY], x-xss-protection=[0]} ] 
+[ERROR]   InactiveUserIsRefusedOnEveryRequestTest.anInactiveUserAskingForAnActionThatChecksNoPermissionGets401AndTheSessionIsDropped:68 [action without permission check, inactive user: POST http://localhost:56513/api/v1/probe/plain -> 204 {cache-control=[no-cache, no-store, max-age=0, must-revalidate], date=[Mon, 30 Nov 2026 22:17:57 GMT], expires=[0], pragma=[no-cache], x-content-type-options=[nosniff], x-frame-options=[DENY], x-xss-protection=[0]} ] 
+[ERROR] Tests run: 4, Failures: 3, Errors: 0, Skipped: 0
+[INFO] BUILD FAILURE
+=== S6-500-vaza-mensagem (ErrorResponseFormatTest)
+[ERROR]   ErrorResponseFormatTest.anUnexpectedFailureAnswers500WithAGenericPortugueseDetailAndNothingFromInside:114 [the same generic detail for every unexpected failure] 
+[ERROR] Tests run: 6, Failures: 1, Errors: 0, Skipped: 0
+[INFO] BUILD FAILURE
+=== S7-422-nome-java (ErrorResponseFormatTest)
+[ERROR]   ErrorResponseFormatTest.anInvalidRequestBodyAnswers422WithTheFieldsNamedAsInTheJson:97 
+[ERROR] Tests run: 6, Failures: 1, Errors: 0, Skipped: 0
+[INFO] BUILD FAILURE
+=== S8-sem-problem-json (ErrorResponseFormatTest)
+[ERROR]   ErrorResponseFormatTest.aMissingItemAnswers404NotFound:65 [Content-Type of GET http://localhost:57321/api/v1/probe/errors/not-found -> 404 {cache-control=[no-cache, no-store, max-age=0, must-revalidate], content-type=[application/json], date=[Mon, 30 Nov 2026 22:23:50 GMT], expires=[0], pragma=[no-cache], transfer-encoding=[chunked], x-content-type-options=[nosniff], x-frame-options=[DENY], x-xss-protection=[0]}] 
+[ERROR]   ErrorResponseFormatTest.aMissingPermissionAnswers403PermissionDenied:58 [Content-Type of POST http://localhost:57321/api/v1/probe/pipelines -> 403 {cache-control=[no-cache, no-store, max-age=0, must-revalidate], content-type=[application/json], date=[Mon, 30 Nov 2026 22:23:49 GMT], expires=[0], pragma=[no-cache], transfer-encoding=[chunked], x-content-type-options=[nosniff], x-frame-options=[DENY], x-xss-protection=[0]}] 
+[ERROR]   ErrorResponseFormatTest.aStateThatForbidsTheActionAnswers409WithTheStateCodeAndTheAccentedDetailIntact:72 [Content-Type of GET http://localhost:57321/api/v1/probe/errors/conflict -> 409 {cache-control=[no-cache, no-store, max-age=0, must-revalidate], content-type=[application/json], date=[Mon, 30 Nov 2026 22:23:49 GMT], expires=[0], pragma=[no-cache], transfer-encoding=[chunked], x-content-type-options=[nosniff], x-frame-options=[DENY], x-xss-protection=[0]}] 
+[ERROR]   ErrorResponseFormatTest.aValidationErrorAnswers422WithEachFieldCodeAndMessage:80 [Content-Type of GET http://localhost:57321/api/v1/probe/errors/validation -> 422 {cache-control=[no-cache, no-store, max-age=0, must-revalidate], content-type=[application/json], date=[Mon, 30 Nov 2026 22:23:48 GMT], expires=[0], pragma=[no-cache], transfer-encoding=[chunked], x-content-type-options=[nosniff], x-frame-options=[DENY], x-xss-protection=[0]}] 
+[ERROR]   ErrorResponseFormatTest.anInvalidRequestBodyAnswers422WithTheFieldsNamedAsInTheJson:91 [Content-Type of POST http://localhost:57321/api/v1/probe/errors/body-validation -> 422 {cache-control=[no-cache, no-store, max-age=0, must-revalidate], content-type=[application/json], date=[Mon, 30 Nov 2026 22:23:47 GMT], expires=[0], pragma=[no-cache], transfer-encoding=[chunked], x-content-type-options=[nosniff], x-frame-options=[DENY], x-xss-protection=[0]}] 
+[ERROR]   ErrorResponseFormatTest.anUnexpectedFailureAnswers500WithAGenericPortugueseDetailAndNothingFromInside:111 [Content-Type of GET http://localhost:57321/api/v1/probe/errors/unexpected -> 500 {cache-control=[no-cache, no-store, max-age=0, must-revalidate], connection=[close], content-type=[application/json], date=[Mon, 30 Nov 2026 22:23:47 GMT], expires=[0], pragma=[no-cache], transfer-encoding=[chunked], x-content-type-options=[nosniff], x-frame-options=[DENY], x-xss-protection=[0]}] 
+[ERROR] Tests run: 6, Failures: 6, Errors: 0, Skipped: 0
+[INFO] BUILD FAILURE

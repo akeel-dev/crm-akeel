@@ -18,9 +18,13 @@ muda na ativação, nas revisões de segunda e no fim.
 - **Prazo duro:** 20/01/2027 (virada do núcleo). **Revisão:** toda segunda; a primeira é 07/12.
 - **Escopo:** resto da Onda 1, 1-30–1-34 (após a sessão 5), CON, FLD, IMP/MIG, deploy.
 - **Zona A** (método normal): IAM, USR, TRS, MIG, API, LGPD. **Zona B** (selvagem): o resto do escopo.
-- **Onda 1:** 1-01, 1-02, 1-03 ✅. **Rodada 3 em voo (30/11, noite):** 1-04 com o DevOps (trilha R) e
-  1-05 com o QA (trilha B, zona A, ritual manual até o Pedro decidir a mutação). Medição PIT/Stryker
-  entregue: `planning/arquivo/onda-1/mutacao-medicao/README.md`.
+- **Onda 1:** 1-01, 1-02, 1-03 ✅. **Rodada 3 parada no fim de 30/11 (pedido do Pedro):**
+  - **1-04** DevOps entregue (raiz `175152e`): critérios 2–6 ✅; critério 1 com e2e 3 vermelhos (nome do 1º admin)
+    → `conflitos/devops-1-04-nome-do-primeiro-administrador-no-e2e.md`. Falta: decisão do conflito, Revisor.
+  - **1-05** QA vermelho (backend `39aa1d8`, só no ramo `1-05-vermelho` do `pessoal`): **o `main` do backend não
+    compila os testes até o Dev** → `conflitos/qa-1-05-esqueleto-fora-do-caminho-do-qa.md`. Próximo: despachar o Dev
+    (cria `access.Viewer`, `access.Permissions`, exceções de `platform.web`, faz o verde), depois QA refaz o ritual, Revisor.
+  - Medição PIT/Stryker: `planning/arquivo/onda-1/mutacao-medicao/README.md`.
 
 ### Para mostrar ao humano
 - **Push:** raiz → `origin` (`akeel-dev`); backend e frontend → remoto `pessoal` (repos privados do Pedro) até a

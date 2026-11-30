@@ -1,0 +1,543 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------------------< br.com.akeel:crm >--------------------------
+[INFO] Building crm 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.6.3:enforce (require-java-25) @ crm ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.version.RequireJavaVersion passed
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ crm ---
+[INFO] Copying 2 resources from src/main/resources to target/classes
+[INFO] Copying 12 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ crm ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 64 source files with javac [debug parameters release 25] to target/classes
+[INFO] /private/tmp/claude-503/-Users-pedro/da136a33-1ef0-460f-8ed5-d78bece6fa3f/scratchpad/skel/backend/src/main/java/br/com/akeel/crm/platform/jobs/JobsConfig.java: /private/tmp/claude-503/-Users-pedro/da136a33-1ef0-460f-8ed5-d78bece6fa3f/scratchpad/skel/backend/src/main/java/br/com/akeel/crm/platform/jobs/JobsConfig.java uses or overrides a deprecated API.
+[INFO] /private/tmp/claude-503/-Users-pedro/da136a33-1ef0-460f-8ed5-d78bece6fa3f/scratchpad/skel/backend/src/main/java/br/com/akeel/crm/platform/jobs/JobsConfig.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ crm ---
+[INFO] Copying 8 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ crm ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 82 source files with javac [debug parameters release 25] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ crm ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running br.com.akeel.crm.identity.InactiveUserIsRefusedOnEveryRequestTest
+21:55:53.449 [main] INFO org.testcontainers.images.PullPolicy -- Image pull policy will be performed by: DefaultPullPolicy()
+21:55:53.461 [main] INFO org.testcontainers.utility.ImageNameSubstitutor -- Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+21:55:53.482 [main] INFO org.testcontainers.DockerClientFactory -- Testcontainers version: 2.0.5
+21:55:54.452 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Found Docker environment with Docker accessed via Unix socket (/Users/pedro/.docker/run/docker.sock)
+21:55:54.455 [main] INFO org.testcontainers.DockerClientFactory -- Docker host IP address is localhost
+21:55:54.480 [main] INFO org.testcontainers.DockerClientFactory -- Connected to docker: 
+  Server Version: 29.7.2
+  API Version: 1.55
+  Operating System: Docker Desktop
+  Total Memory: 3916 MB
+  Labels: 
+    com.docker.desktop.address=unix:///Users/pedro/Library/Containers/com.docker.docker/Data/docker-cli.sock
+21:55:54.813 [main] INFO tc.testcontainers/ryuk:0.14.0 -- Creating container for image: testcontainers/ryuk:0.14.0
+21:55:54.973 [main] INFO org.testcontainers.utility.RegistryAuthLocator -- Credential helper/store (docker-credential-desktop) does not have credentials for https://index.docker.io/v1/
+21:55:55.117 [main] INFO tc.testcontainers/ryuk:0.14.0 -- Container testcontainers/ryuk:0.14.0 is starting: ce6185cda1bfad10fc9bb7acb76a4a98c93eccbbb5ea4e7fc58b7cdbc3003a72
+21:55:55.696 [main] INFO tc.testcontainers/ryuk:0.14.0 -- Container testcontainers/ryuk:0.14.0 started in PT0.882436S
+21:55:55.724 [main] INFO org.testcontainers.utility.RyukResourceReaper -- Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+21:55:55.725 [main] INFO org.testcontainers.DockerClientFactory -- Checking the system...
+21:55:55.727 [main] INFO org.testcontainers.DockerClientFactory -- ✔︎ Docker server version should be at least 1.6.0
+21:55:55.730 [main] INFO tc.postgres:18 -- Creating container for image: postgres:18
+21:55:55.962 [main] INFO tc.postgres:18 -- Container postgres:18 is starting: fbdba6e269bdab71ac4e1266d2359cdc2757cc71238e32d0748827f4d534f4a0
+21:55:58.919 [main] INFO tc.postgres:18 -- Container postgres:18 started in PT3.188768S
+21:55:58.926 [main] INFO tc.postgres:18 -- Container is started (JDBC URL: jdbc:postgresql://localhost:52262/test?loggerLevel=OFF)
+21:55:59.211 [main] INFO tc.quay.io/keycloak/keycloak:26.8.2 -- Creating container for image: quay.io/keycloak/keycloak:26.8.2
+21:55:59.303 [main] INFO org.testcontainers.utility.RegistryAuthLocator -- Credential helper/store (docker-credential-desktop) does not have credentials for quay.io
+21:55:59.504 [main] INFO tc.quay.io/keycloak/keycloak:26.8.2 -- Container quay.io/keycloak/keycloak:26.8.2 is starting: 0f4676cb9bdcfb9a7befbdcd6c8d3307708864aef76c4b770e0710a2afc0d8af
+21:56:00.076 [main] INFO org.testcontainers.containers.wait.strategy.HttpWaitStrategy -- /epic_kilby: Waiting for 240 seconds for URL: http://localhost:52292/realms/crm/.well-known/openid-configuration (where port 52292 maps to container port 8080)
+21:57:16.060 [main] INFO tc.quay.io/keycloak/keycloak:26.8.2 -- Container quay.io/keycloak/keycloak:26.8.2 started in PT1M16.844012S
+2026-11-30T21:57:21.715Z  INFO 35482 --- [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.6.1 using Java 25.0.5.1 with PID 35482 (started by pedro in /private/tmp/claude-503/-Users-pedro/da136a33-1ef0-460f-8ed5-d78bece6fa3f/scratchpad/skel/backend)
+2026-11-30T21:57:21.718Z  INFO 35482 --- [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-30T21:57:24.054Z  INFO 35482 --- [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 0 (http)
+2026-11-30T21:57:24.077Z  INFO 35482 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-30T21:57:24.078Z  INFO 35482 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-11-30T21:57:24.164Z  INFO 35482 --- [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 2378 ms
+2026-11-30T21:57:24.802Z  INFO 35482 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-11-30T21:57:25.055Z  INFO 35482 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@26bbbe9e
+2026-11-30T21:57:25.057Z  INFO 35482 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-11-30T21:57:25.135Z  INFO 35482 --- [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:52262/test?loggerLevel=OFF (PostgreSQL 18.7)
+2026-11-30T21:57:25.273Z  INFO 35482 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-11-30T21:57:25.294Z  INFO 35482 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 9 migrations (execution time 00:00.042s)
+2026-11-30T21:57:25.344Z  INFO 35482 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-11-30T21:57:25.538Z  INFO 35482 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-11-30T21:57:25.551Z  INFO 35482 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - extensions"
+2026-11-30T21:57:25.739Z  INFO 35482 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - spring session"
+2026-11-30T21:57:25.786Z  INFO 35482 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "3 - scheduled tasks"
+2026-11-30T21:57:25.816Z  INFO 35482 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "4 - mail delivery"
+2026-11-30T21:57:25.836Z  INFO 35482 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "5 - domain events"
+2026-11-30T21:57:25.870Z  INFO 35482 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "6 - company"
+2026-11-30T21:57:25.889Z  INFO 35482 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "7 - access"
+2026-11-30T21:57:25.907Z  INFO 35482 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "8 - app user"
+2026-11-30T21:57:25.927Z  INFO 35482 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "9 - security log"
+2026-11-30T21:57:25.944Z  INFO 35482 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 9 migrations to schema "public", now at version v9 (execution time 00:00.278s)
+2026-11-30T21:57:27.849Z  INFO 35482 --- [           main] c.g.k.s.b.a.DbSchedulerAutoConfiguration : Creating db-scheduler using tasks from Spring context: [OneTimeTask name=system-mail, RecurringTask name=domain-events-relay, onComplete=OnCompleteReschedule with FixedDelay duration=PT1S, RecurringTask name=domain-events-resubmission, onComplete=OnCompleteReschedule with FixedDelay duration=PT1M]
+2026-11-30T21:57:27.888Z  INFO 35482 --- [           main] c.g.k.s.j.AutodetectJdbcCustomization    : Detected database PostgreSQL.
+2026-11-30T21:57:27.889Z  INFO 35482 --- [           main] c.g.k.s.j.AutodetectJdbcCustomization    : Using PostgreSQL jdbc-overrides.
+2026-11-30T21:57:27.899Z  INFO 35482 --- [           main] c.g.k.scheduler.SchedulerBuilder         : Creating scheduler with configuration: threads=10, pollInterval=1s, heartbeat=300s, enable-immediate-execution=false, enable-priority=false, table-name=scheduled_tasks, name=crm
+2026-11-30T21:57:27.906Z  INFO 35482 --- [           main] c.g.kagkarlsson.scheduler.Scheduler      : Using polling-strategy: type=FETCH, lowerLimit=0.5, upperLimit=3.0
+2026-11-30T21:57:29.245Z  INFO 35482 --- [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-11-30T21:57:29.342Z  INFO 35482 --- [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 52542 (http) with context path '/'
+2026-11-30T21:57:29.373Z  INFO 35482 --- [           main] o.s.s.config.TaskSchedulerRouter         : No TaskScheduler/ScheduledExecutorService bean found for scheduled processing
+2026-11-30T21:57:29.381Z  INFO 35482 --- [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 8.181 seconds (process running for 96.908)
+2026-11-30T21:57:29.472Z  WARN 35482 --- [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-11-30T21:57:30.460Z  INFO 35482 --- [o-auto-1-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-11-30T21:57:30.463Z  INFO 35482 --- [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-11-30T21:57:30.469Z  INFO 35482 --- [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 6 ms
+2026-11-30T21:57:33.172Z  INFO 35482 --- [o-auto-1-exec-2] org.jooq.Constants                       : 
+                                      
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@  @@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@  @@  @@    @@@@@@@@@@
+@@@@@@@@@@  @@@@  @@  @@    @@@@@@@@@@
+@@@@@@@@@@        @@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@        @@        @@@@@@@@@@
+@@@@@@@@@@    @@  @@  @@@@  @@@@@@@@@@
+@@@@@@@@@@    @@  @@  @@@@  @@@@@@@@@@
+@@@@@@@@@@        @@  @  @  @@@@@@@@@@
+@@@@@@@@@@        @@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@  @@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@  Thank you for using jOOQ 3.21.9 (Build date: 2026-09-24T13:35:23Z)
+                                      
+2026-11-30T21:57:33.174Z  INFO 35482 --- [o-auto-1-exec-2] org.jooq.Constants                       : 
+
+jOOQ tip of the day: Kotlin users can profit from a variety of convenient extension functions available from the jooq-kotlin module
+
+2026-11-30T21:57:33.221Z  INFO 35482 --- [o-auto-1-exec-2] o.j.i.D.logVersionSupport                : Version                  : Database version is supported by dialect SQLDialect.POSTGRES: 18.7 (Debian 18.7-1.pgdg13+5)
+2026-11-30T21:57:38.463Z  INFO 35482 --- [           main] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-11-30T21:57:38.467Z  INFO 35482 --- [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-11-30T21:57:38.487Z  INFO 35482 --- [           main] .s.m.e.c.DefaultEventPublicationRegistry : No publications outstanding!
+2026-11-30T21:57:38.495Z  INFO 35482 --- [           main] c.g.kagkarlsson.scheduler.Scheduler      : Shutting down Scheduler.
+2026-11-30T21:57:38.496Z  INFO 35482 --- [           main] c.github.kagkarlsson.scheduler.Executor  : Letting running executions finish. Will wait up to 2xPT30M.
+2026-11-30T21:57:38.496Z  INFO 35482 --- [           main] c.github.kagkarlsson.scheduler.Executor  : Scheduler stopped.
+2026-11-30T21:57:38.499Z  INFO 35482 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-11-30T21:57:38.502Z  INFO 35482 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 105.2 s -- in br.com.akeel.crm.identity.InactiveUserIsRefusedOnEveryRequestTest
+[INFO] Running br.com.akeel.crm.access.OwnershipScopeCheckTest
+2026-11-30T21:57:38.575Z  INFO 35482 --- [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.6.1 using Java 25.0.5.1 with PID 35482 (started by pedro in /private/tmp/claude-503/-Users-pedro/da136a33-1ef0-460f-8ed5-d78bece6fa3f/scratchpad/skel/backend)
+2026-11-30T21:57:38.575Z  INFO 35482 --- [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-30T21:57:39.473Z  INFO 35482 --- [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 0 (http)
+2026-11-30T21:57:39.480Z  INFO 35482 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-30T21:57:39.481Z  INFO 35482 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-11-30T21:57:39.556Z  INFO 35482 --- [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 978 ms
+2026-11-30T21:57:39.669Z  INFO 35482 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2026-11-30T21:57:39.778Z  INFO 35482 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection org.postgresql.jdbc.PgConnection@2cd9488b
+2026-11-30T21:57:39.779Z  INFO 35482 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+2026-11-30T21:57:39.792Z  INFO 35482 --- [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:52262/test?loggerLevel=OFF (PostgreSQL 18.7)
+2026-11-30T21:57:39.845Z  INFO 35482 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 9 migrations (execution time 00:00.026s)
+2026-11-30T21:57:39.866Z  INFO 35482 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": 9
+2026-11-30T21:57:39.867Z  INFO 35482 --- [           main] o.f.core.internal.command.DbMigrate      : Schema "public" is up to date. No migration necessary.
+2026-11-30T21:57:40.169Z  INFO 35482 --- [           main] c.g.k.s.b.a.DbSchedulerAutoConfiguration : Creating db-scheduler using tasks from Spring context: [OneTimeTask name=system-mail, RecurringTask name=domain-events-relay, onComplete=OnCompleteReschedule with FixedDelay duration=PT1S, RecurringTask name=domain-events-resubmission, onComplete=OnCompleteReschedule with FixedDelay duration=PT1M]
+2026-11-30T21:57:40.171Z  INFO 35482 --- [           main] c.g.k.s.j.AutodetectJdbcCustomization    : Detected database PostgreSQL.
+2026-11-30T21:57:40.171Z  INFO 35482 --- [           main] c.g.k.s.j.AutodetectJdbcCustomization    : Using PostgreSQL jdbc-overrides.
+2026-11-30T21:57:40.172Z  INFO 35482 --- [           main] c.g.k.scheduler.SchedulerBuilder         : Creating scheduler with configuration: threads=10, pollInterval=1s, heartbeat=300s, enable-immediate-execution=false, enable-priority=false, table-name=scheduled_tasks, name=crm
+2026-11-30T21:57:40.173Z  INFO 35482 --- [           main] c.g.kagkarlsson.scheduler.Scheduler      : Using polling-strategy: type=FETCH, lowerLimit=0.5, upperLimit=3.0
+2026-11-30T21:57:40.431Z  INFO 35482 --- [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-11-30T21:57:40.474Z  INFO 35482 --- [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 52596 (http) with context path '/'
+2026-11-30T21:57:40.478Z  INFO 35482 --- [           main] o.s.s.config.TaskSchedulerRouter         : No TaskScheduler/ScheduledExecutorService bean found for scheduled processing
+2026-11-30T21:57:40.480Z  INFO 35482 --- [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 1.947 seconds (process running for 108.007)
+2026-11-30T21:57:40.482Z  WARN 35482 --- [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-11-30T21:57:41.603Z  INFO 35482 --- [o-auto-2-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-11-30T21:57:41.606Z  INFO 35482 --- [o-auto-2-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-11-30T21:57:41.618Z  INFO 35482 --- [o-auto-2-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 11 ms
+2026-11-30T21:58:16.041Z  INFO 35482 --- [           main] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-11-30T21:58:16.048Z  INFO 35482 --- [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-11-30T21:58:16.060Z  INFO 35482 --- [           main] .s.m.e.c.DefaultEventPublicationRegistry : No publications outstanding!
+2026-11-30T21:58:16.064Z  INFO 35482 --- [           main] c.g.kagkarlsson.scheduler.Scheduler      : Shutting down Scheduler.
+2026-11-30T21:58:16.065Z  INFO 35482 --- [           main] c.github.kagkarlsson.scheduler.Executor  : Letting running executions finish. Will wait up to 2xPT30M.
+2026-11-30T21:58:16.065Z  INFO 35482 --- [           main] c.github.kagkarlsson.scheduler.Executor  : Scheduler stopped.
+2026-11-30T21:58:16.068Z  INFO 35482 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Shutdown initiated...
+2026-11-30T21:58:16.069Z  INFO 35482 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Shutdown completed.
+[ERROR] Tests run: 10, Failures: 5, Errors: 0, Skipped: 0, Time elapsed: 37.55 s <<< FAILURE! -- in br.com.akeel.crm.access.OwnershipScopeCheckTest
+[ERROR] br.com.akeel.crm.access.OwnershipScopeCheckTest.theScopeOfAnotherOwnershipKeyDoesNotGrantThisOne -- Time elapsed: 1.507 s <<< FAILURE!
+java.lang.AssertionError: 
+[problem body {"detail":"Você não tem permissão para esta ação (deal.edit).","status":403,"title":"Forbidden","code":"permission.denied"}] 
+Expecting actual:
+  {"code"="permission.denied", "detail"="Você não tem permissão para esta ação (deal.edit).", "status"=403, "title"="Forbidden"}
+to contain key:
+  "type"
+	at br.com.akeel.crm.support.ProblemResponse.problem(ProblemResponse.java:30)
+	at br.com.akeel.crm.access.OwnershipScopeCheckTest.editDeal(OwnershipScopeCheckTest.java:58)
+	at br.com.akeel.crm.access.OwnershipScopeCheckTest.theScopeOfAnotherOwnershipKeyDoesNotGrantThisOne(OwnershipScopeCheckTest.java:139)
+
+[ERROR] br.com.akeel.crm.access.OwnershipScopeCheckTest.ownScopeRefusesSomeoneElsesDealEvenInTheSameGroup -- Time elapsed: 1.193 s <<< FAILURE!
+java.lang.AssertionError: 
+[problem body {"detail":"Você não tem permissão para esta ação (deal.edit).","status":403,"title":"Forbidden","code":"permission.denied"}] 
+Expecting actual:
+  {"code"="permission.denied", "detail"="Você não tem permissão para esta ação (deal.edit).", "status"=403, "title"="Forbidden"}
+to contain key:
+  "type"
+	at br.com.akeel.crm.support.ProblemResponse.problem(ProblemResponse.java:30)
+	at br.com.akeel.crm.access.OwnershipScopeCheckTest.editDeal(OwnershipScopeCheckTest.java:58)
+	at br.com.akeel.crm.access.OwnershipScopeCheckTest.ownScopeRefusesSomeoneElsesDealEvenInTheSameGroup(OwnershipScopeCheckTest.java:75)
+
+[ERROR] br.com.akeel.crm.access.OwnershipScopeCheckTest.teamScopeRefusesAnOwnerInAnotherGroup -- Time elapsed: 1.207 s <<< FAILURE!
+java.lang.AssertionError: 
+[problem body {"detail":"Você não tem permissão para esta ação (deal.edit).","status":403,"title":"Forbidden","code":"permission.denied"}] 
+Expecting actual:
+  {"code"="permission.denied", "detail"="Você não tem permissão para esta ação (deal.edit).", "status"=403, "title"="Forbidden"}
+to contain key:
+  "type"
+	at br.com.akeel.crm.support.ProblemResponse.problem(ProblemResponse.java:30)
+	at br.com.akeel.crm.access.OwnershipScopeCheckTest.editDeal(OwnershipScopeCheckTest.java:58)
+	at br.com.akeel.crm.access.OwnershipScopeCheckTest.teamScopeRefusesAnOwnerInAnotherGroup(OwnershipScopeCheckTest.java:101)
+
+[ERROR] br.com.akeel.crm.access.OwnershipScopeCheckTest.teamScopeRefusesAnOwnerInAChildGroup -- Time elapsed: 1.300 s <<< FAILURE!
+java.lang.AssertionError: 
+[problem body {"detail":"Você não tem permissão para esta ação (deal.edit).","status":403,"title":"Forbidden","code":"permission.denied"}] 
+Expecting actual:
+  {"code"="permission.denied", "detail"="Você não tem permissão para esta ação (deal.edit).", "status"=403, "title"="Forbidden"}
+to contain key:
+  "type"
+	at br.com.akeel.crm.support.ProblemResponse.problem(ProblemResponse.java:30)
+	at br.com.akeel.crm.access.OwnershipScopeCheckTest.editDeal(OwnershipScopeCheckTest.java:58)
+	at br.com.akeel.crm.access.OwnershipScopeCheckTest.teamScopeRefusesAnOwnerInAChildGroup(OwnershipScopeCheckTest.java:119)
+
+[ERROR] br.com.akeel.crm.access.OwnershipScopeCheckTest.teamScopeRefusesAnOwnerInTheParentGroup -- Time elapsed: 1.364 s <<< FAILURE!
+java.lang.AssertionError: 
+[problem body {"detail":"Você não tem permissão para esta ação (deal.edit).","status":403,"title":"Forbidden","code":"permission.denied"}] 
+Expecting actual:
+  {"code"="permission.denied", "detail"="Você não tem permissão para esta ação (deal.edit).", "status"=403, "title"="Forbidden"}
+to contain key:
+  "type"
+	at br.com.akeel.crm.support.ProblemResponse.problem(ProblemResponse.java:30)
+	at br.com.akeel.crm.access.OwnershipScopeCheckTest.editDeal(OwnershipScopeCheckTest.java:58)
+	at br.com.akeel.crm.access.OwnershipScopeCheckTest.teamScopeRefusesAnOwnerInTheParentGroup(OwnershipScopeCheckTest.java:110)
+
+[INFO] Running br.com.akeel.crm.access.PermissionCatalogTest
+2026-11-30T21:58:16.148Z  INFO 35482 --- [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.6.1 using Java 25.0.5.1 with PID 35482 (started by pedro in /private/tmp/claude-503/-Users-pedro/da136a33-1ef0-460f-8ed5-d78bece6fa3f/scratchpad/skel/backend)
+2026-11-30T21:58:16.149Z  INFO 35482 --- [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-30T21:58:16.672Z  INFO 35482 --- [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 0 (http)
+2026-11-30T21:58:16.675Z  INFO 35482 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-30T21:58:16.675Z  INFO 35482 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-11-30T21:58:16.737Z  INFO 35482 --- [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 582 ms
+2026-11-30T21:58:16.810Z  INFO 35482 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Starting...
+2026-11-30T21:58:16.841Z  INFO 35482 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-3 - Added connection org.postgresql.jdbc.PgConnection@7e24d565
+2026-11-30T21:58:16.842Z  INFO 35482 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Start completed.
+2026-11-30T21:58:16.846Z  INFO 35482 --- [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:52262/test?loggerLevel=OFF (PostgreSQL 18.7)
+2026-11-30T21:58:16.868Z  INFO 35482 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 9 migrations (execution time 00:00.009s)
+2026-11-30T21:58:16.882Z  INFO 35482 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": 9
+2026-11-30T21:58:16.883Z  INFO 35482 --- [           main] o.f.core.internal.command.DbMigrate      : Schema "public" is up to date. No migration necessary.
+2026-11-30T21:58:17.060Z  INFO 35482 --- [           main] c.g.k.s.b.a.DbSchedulerAutoConfiguration : Creating db-scheduler using tasks from Spring context: [OneTimeTask name=system-mail, RecurringTask name=domain-events-relay, onComplete=OnCompleteReschedule with FixedDelay duration=PT1S, RecurringTask name=domain-events-resubmission, onComplete=OnCompleteReschedule with FixedDelay duration=PT1M]
+2026-11-30T21:58:17.061Z  INFO 35482 --- [           main] c.g.k.s.j.AutodetectJdbcCustomization    : Detected database PostgreSQL.
+2026-11-30T21:58:17.061Z  INFO 35482 --- [           main] c.g.k.s.j.AutodetectJdbcCustomization    : Using PostgreSQL jdbc-overrides.
+2026-11-30T21:58:17.061Z  INFO 35482 --- [           main] c.g.k.scheduler.SchedulerBuilder         : Creating scheduler with configuration: threads=10, pollInterval=1s, heartbeat=300s, enable-immediate-execution=false, enable-priority=false, table-name=scheduled_tasks, name=crm
+2026-11-30T21:58:17.061Z  INFO 35482 --- [           main] c.g.kagkarlsson.scheduler.Scheduler      : Using polling-strategy: type=FETCH, lowerLimit=0.5, upperLimit=3.0
+2026-11-30T21:58:17.209Z  INFO 35482 --- [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-11-30T21:58:17.265Z  INFO 35482 --- [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 52881 (http) with context path '/'
+2026-11-30T21:58:17.270Z  INFO 35482 --- [           main] o.s.s.config.TaskSchedulerRouter         : No TaskScheduler/ScheduledExecutorService bean found for scheduled processing
+2026-11-30T21:58:17.273Z  INFO 35482 --- [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 1.19 seconds (process running for 144.799)
+2026-11-30T21:58:17.276Z  WARN 35482 --- [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-11-30T21:58:18.267Z  INFO 35482 --- [o-auto-3-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-11-30T21:58:18.270Z  INFO 35482 --- [o-auto-3-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-11-30T21:58:18.285Z  INFO 35482 --- [o-auto-3-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 13 ms
+2026-11-30T21:58:25.939Z  INFO 35482 --- [           main] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-11-30T21:58:25.945Z  INFO 35482 --- [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-11-30T21:58:25.964Z  INFO 35482 --- [           main] .s.m.e.c.DefaultEventPublicationRegistry : No publications outstanding!
+2026-11-30T21:58:25.967Z  INFO 35482 --- [           main] c.g.kagkarlsson.scheduler.Scheduler      : Shutting down Scheduler.
+2026-11-30T21:58:25.968Z  INFO 35482 --- [           main] c.github.kagkarlsson.scheduler.Executor  : Letting running executions finish. Will wait up to 2xPT30M.
+2026-11-30T21:58:25.968Z  INFO 35482 --- [           main] c.github.kagkarlsson.scheduler.Executor  : Scheduler stopped.
+2026-11-30T21:58:25.970Z  INFO 35482 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Shutdown initiated...
+2026-11-30T21:58:25.975Z  INFO 35482 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Shutdown completed.
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 9.902 s -- in br.com.akeel.crm.access.PermissionCatalogTest
+[INFO] Running br.com.akeel.crm.access.AdministratorPermissionTest
+2026-11-30T21:58:26.028Z  INFO 35482 --- [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.6.1 using Java 25.0.5.1 with PID 35482 (started by pedro in /private/tmp/claude-503/-Users-pedro/da136a33-1ef0-460f-8ed5-d78bece6fa3f/scratchpad/skel/backend)
+2026-11-30T21:58:26.029Z  INFO 35482 --- [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-30T21:58:26.758Z  INFO 35482 --- [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 0 (http)
+2026-11-30T21:58:26.764Z  INFO 35482 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-30T21:58:26.765Z  INFO 35482 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-11-30T21:58:26.825Z  INFO 35482 --- [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 794 ms
+2026-11-30T21:58:26.906Z  INFO 35482 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-4 - Starting...
+2026-11-30T21:58:26.963Z  INFO 35482 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-4 - Added connection org.postgresql.jdbc.PgConnection@50bac431
+2026-11-30T21:58:26.963Z  INFO 35482 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-4 - Start completed.
+2026-11-30T21:58:26.967Z  INFO 35482 --- [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:52262/test?loggerLevel=OFF (PostgreSQL 18.7)
+2026-11-30T21:58:26.997Z  INFO 35482 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 9 migrations (execution time 00:00.013s)
+2026-11-30T21:58:27.024Z  INFO 35482 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": 9
+2026-11-30T21:58:27.026Z  INFO 35482 --- [           main] o.f.core.internal.command.DbMigrate      : Schema "public" is up to date. No migration necessary.
+2026-11-30T21:58:27.449Z  INFO 35482 --- [           main] c.g.k.s.b.a.DbSchedulerAutoConfiguration : Creating db-scheduler using tasks from Spring context: [OneTimeTask name=system-mail, RecurringTask name=domain-events-relay, onComplete=OnCompleteReschedule with FixedDelay duration=PT1S, RecurringTask name=domain-events-resubmission, onComplete=OnCompleteReschedule with FixedDelay duration=PT1M]
+2026-11-30T21:58:27.452Z  INFO 35482 --- [           main] c.g.k.s.j.AutodetectJdbcCustomization    : Detected database PostgreSQL.
+2026-11-30T21:58:27.453Z  INFO 35482 --- [           main] c.g.k.s.j.AutodetectJdbcCustomization    : Using PostgreSQL jdbc-overrides.
+2026-11-30T21:58:27.455Z  INFO 35482 --- [           main] c.g.k.scheduler.SchedulerBuilder         : Creating scheduler with configuration: threads=10, pollInterval=1s, heartbeat=300s, enable-immediate-execution=false, enable-priority=false, table-name=scheduled_tasks, name=crm
+2026-11-30T21:58:27.456Z  INFO 35482 --- [           main] c.g.kagkarlsson.scheduler.Scheduler      : Using polling-strategy: type=FETCH, lowerLimit=0.5, upperLimit=3.0
+2026-11-30T21:58:27.656Z  INFO 35482 --- [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-11-30T21:58:27.695Z  INFO 35482 --- [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 52929 (http) with context path '/'
+2026-11-30T21:58:27.701Z  INFO 35482 --- [           main] o.s.s.config.TaskSchedulerRouter         : No TaskScheduler/ScheduledExecutorService bean found for scheduled processing
+2026-11-30T21:58:27.704Z  INFO 35482 --- [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 1.715 seconds (process running for 155.23)
+2026-11-30T21:58:27.708Z  WARN 35482 --- [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-11-30T21:58:28.507Z  INFO 35482 --- [o-auto-4-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-11-30T21:58:28.509Z  INFO 35482 --- [o-auto-4-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-11-30T21:58:28.517Z  INFO 35482 --- [o-auto-4-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 8 ms
+2026-11-30T21:58:35.965Z  INFO 35482 --- [           main] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-11-30T21:58:35.970Z  INFO 35482 --- [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-11-30T21:58:35.984Z  INFO 35482 --- [           main] .s.m.e.c.DefaultEventPublicationRegistry : No publications outstanding!
+2026-11-30T21:58:35.990Z  INFO 35482 --- [           main] c.g.kagkarlsson.scheduler.Scheduler      : Shutting down Scheduler.
+2026-11-30T21:58:35.991Z  INFO 35482 --- [           main] c.github.kagkarlsson.scheduler.Executor  : Letting running executions finish. Will wait up to 2xPT30M.
+2026-11-30T21:58:35.991Z  INFO 35482 --- [           main] c.github.kagkarlsson.scheduler.Executor  : Scheduler stopped.
+2026-11-30T21:58:35.994Z  INFO 35482 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-4 - Shutdown initiated...
+2026-11-30T21:58:35.996Z  INFO 35482 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-4 - Shutdown completed.
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 10.02 s -- in br.com.akeel.crm.access.AdministratorPermissionTest
+[INFO] Running br.com.akeel.crm.access.GlobalPermissionCheckTest
+2026-11-30T21:58:36.115Z  INFO 35482 --- [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.6.1 using Java 25.0.5.1 with PID 35482 (started by pedro in /private/tmp/claude-503/-Users-pedro/da136a33-1ef0-460f-8ed5-d78bece6fa3f/scratchpad/skel/backend)
+2026-11-30T21:58:36.117Z  INFO 35482 --- [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-30T21:58:36.921Z  INFO 35482 --- [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 0 (http)
+2026-11-30T21:58:36.926Z  INFO 35482 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-30T21:58:36.926Z  INFO 35482 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-11-30T21:58:36.997Z  INFO 35482 --- [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 878 ms
+2026-11-30T21:58:37.154Z  INFO 35482 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-5 - Starting...
+2026-11-30T21:58:37.207Z  INFO 35482 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-5 - Added connection org.postgresql.jdbc.PgConnection@77aa566a
+2026-11-30T21:58:37.208Z  INFO 35482 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-5 - Start completed.
+2026-11-30T21:58:37.227Z  INFO 35482 --- [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:52262/test?loggerLevel=OFF (PostgreSQL 18.7)
+2026-11-30T21:58:37.307Z  INFO 35482 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 9 migrations (execution time 00:00.023s)
+2026-11-30T21:58:37.336Z  INFO 35482 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": 9
+2026-11-30T21:58:37.337Z  INFO 35482 --- [           main] o.f.core.internal.command.DbMigrate      : Schema "public" is up to date. No migration necessary.
+2026-11-30T21:58:37.721Z  INFO 35482 --- [           main] c.g.k.s.b.a.DbSchedulerAutoConfiguration : Creating db-scheduler using tasks from Spring context: [OneTimeTask name=system-mail, RecurringTask name=domain-events-relay, onComplete=OnCompleteReschedule with FixedDelay duration=PT1S, RecurringTask name=domain-events-resubmission, onComplete=OnCompleteReschedule with FixedDelay duration=PT1M]
+2026-11-30T21:58:37.722Z  INFO 35482 --- [           main] c.g.k.s.j.AutodetectJdbcCustomization    : Detected database PostgreSQL.
+2026-11-30T21:58:37.723Z  INFO 35482 --- [           main] c.g.k.s.j.AutodetectJdbcCustomization    : Using PostgreSQL jdbc-overrides.
+2026-11-30T21:58:37.723Z  INFO 35482 --- [           main] c.g.k.scheduler.SchedulerBuilder         : Creating scheduler with configuration: threads=10, pollInterval=1s, heartbeat=300s, enable-immediate-execution=false, enable-priority=false, table-name=scheduled_tasks, name=crm
+2026-11-30T21:58:37.723Z  INFO 35482 --- [           main] c.g.kagkarlsson.scheduler.Scheduler      : Using polling-strategy: type=FETCH, lowerLimit=0.5, upperLimit=3.0
+2026-11-30T21:58:37.929Z  INFO 35482 --- [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-11-30T21:58:38.079Z  INFO 35482 --- [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 52982 (http) with context path '/'
+2026-11-30T21:58:38.089Z  INFO 35482 --- [           main] o.s.s.config.TaskSchedulerRouter         : No TaskScheduler/ScheduledExecutorService bean found for scheduled processing
+2026-11-30T21:58:38.101Z  INFO 35482 --- [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 2.079 seconds (process running for 165.626)
+2026-11-30T21:58:38.104Z  WARN 35482 --- [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-11-30T21:58:41.232Z  INFO 35482 --- [o-auto-5-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-11-30T21:58:41.252Z  INFO 35482 --- [o-auto-5-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-11-30T21:58:41.284Z  INFO 35482 --- [o-auto-5-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 29 ms
+2026-11-30T21:59:27.390Z  INFO 35482 --- [           main] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-11-30T21:59:27.402Z  INFO 35482 --- [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-11-30T21:59:27.436Z  INFO 35482 --- [           main] .s.m.e.c.DefaultEventPublicationRegistry : No publications outstanding!
+2026-11-30T21:59:27.445Z  INFO 35482 --- [           main] c.g.kagkarlsson.scheduler.Scheduler      : Shutting down Scheduler.
+2026-11-30T21:59:27.446Z  INFO 35482 --- [           main] c.github.kagkarlsson.scheduler.Executor  : Letting running executions finish. Will wait up to 2xPT30M.
+2026-11-30T21:59:27.446Z  INFO 35482 --- [           main] c.github.kagkarlsson.scheduler.Executor  : Scheduler stopped.
+2026-11-30T21:59:27.447Z  INFO 35482 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-5 - Shutdown initiated...
+2026-11-30T21:59:27.451Z  INFO 35482 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-5 - Shutdown completed.
+[ERROR] Tests run: 5, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 51.47 s <<< FAILURE! -- in br.com.akeel.crm.access.GlobalPermissionCheckTest
+[ERROR] br.com.akeel.crm.access.GlobalPermissionCheckTest.aMemberWhoseSetLacksTheKeyIsRefusedWithAPortugueseProblemNamingTheMissingAction -- Time elapsed: 1.352 s <<< FAILURE!
+java.lang.AssertionError: 
+[problem body {"detail":"Você não tem permissão para esta ação (pipeline.manage).","status":403,"title":"Forbidden","code":"permission.denied"}] 
+Expecting actual:
+  {"code"="permission.denied", "detail"="Você não tem permissão para esta ação (pipeline.manage).", "status"=403, "title"="Forbidden"}
+to contain key:
+  "type"
+	at br.com.akeel.crm.support.ProblemResponse.problem(ProblemResponse.java:30)
+	at br.com.akeel.crm.access.GlobalPermissionCheckTest.aMemberWhoseSetLacksTheKeyIsRefusedWithAPortugueseProblemNamingTheMissingAction(GlobalPermissionCheckTest.java:57)
+
+[ERROR] br.com.akeel.crm.access.GlobalPermissionCheckTest.aKeyGrantedAsFalseIsNotGranted -- Time elapsed: 0.866 s <<< FAILURE!
+java.lang.AssertionError: 
+[problem body {"detail":"Você não tem permissão para esta ação (pipeline.manage).","status":403,"title":"Forbidden","code":"permission.denied"}] 
+Expecting actual:
+  {"code"="permission.denied", "detail"="Você não tem permissão para esta ação (pipeline.manage).", "status"=403, "title"="Forbidden"}
+to contain key:
+  "type"
+	at br.com.akeel.crm.support.ProblemResponse.problem(ProblemResponse.java:30)
+	at br.com.akeel.crm.access.GlobalPermissionCheckTest.aKeyGrantedAsFalseIsNotGranted(GlobalPermissionCheckTest.java:74)
+
+[INFO] Running br.com.akeel.crm.platform.web.ErrorResponseFormatTest
+2026-11-30T21:59:27.541Z  INFO 35482 --- [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.6.1 using Java 25.0.5.1 with PID 35482 (started by pedro in /private/tmp/claude-503/-Users-pedro/da136a33-1ef0-460f-8ed5-d78bece6fa3f/scratchpad/skel/backend)
+2026-11-30T21:59:27.542Z  INFO 35482 --- [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-30T21:59:28.319Z  INFO 35482 --- [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 0 (http)
+2026-11-30T21:59:28.321Z  INFO 35482 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-30T21:59:28.321Z  INFO 35482 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-11-30T21:59:28.375Z  INFO 35482 --- [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 829 ms
+2026-11-30T21:59:28.423Z  INFO 35482 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-6 - Starting...
+2026-11-30T21:59:28.447Z  INFO 35482 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-6 - Added connection org.postgresql.jdbc.PgConnection@7bde45d8
+2026-11-30T21:59:28.447Z  INFO 35482 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-6 - Start completed.
+2026-11-30T21:59:28.448Z  INFO 35482 --- [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:52262/test?loggerLevel=OFF (PostgreSQL 18.7)
+2026-11-30T21:59:28.476Z  INFO 35482 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 9 migrations (execution time 00:00.014s)
+2026-11-30T21:59:28.488Z  INFO 35482 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": 9
+2026-11-30T21:59:28.489Z  INFO 35482 --- [           main] o.f.core.internal.command.DbMigrate      : Schema "public" is up to date. No migration necessary.
+2026-11-30T21:59:28.713Z  INFO 35482 --- [           main] c.g.k.s.b.a.DbSchedulerAutoConfiguration : Creating db-scheduler using tasks from Spring context: [OneTimeTask name=system-mail, RecurringTask name=domain-events-relay, onComplete=OnCompleteReschedule with FixedDelay duration=PT1S, RecurringTask name=domain-events-resubmission, onComplete=OnCompleteReschedule with FixedDelay duration=PT1M]
+2026-11-30T21:59:28.719Z  INFO 35482 --- [           main] c.g.k.s.j.AutodetectJdbcCustomization    : Detected database PostgreSQL.
+2026-11-30T21:59:28.721Z  INFO 35482 --- [           main] c.g.k.s.j.AutodetectJdbcCustomization    : Using PostgreSQL jdbc-overrides.
+2026-11-30T21:59:28.721Z  INFO 35482 --- [           main] c.g.k.scheduler.SchedulerBuilder         : Creating scheduler with configuration: threads=10, pollInterval=1s, heartbeat=300s, enable-immediate-execution=false, enable-priority=false, table-name=scheduled_tasks, name=crm
+2026-11-30T21:59:28.722Z  INFO 35482 --- [           main] c.g.kagkarlsson.scheduler.Scheduler      : Using polling-strategy: type=FETCH, lowerLimit=0.5, upperLimit=3.0
+2026-11-30T21:59:28.873Z  INFO 35482 --- [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-11-30T21:59:28.895Z  INFO 35482 --- [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 53196 (http) with context path '/'
+2026-11-30T21:59:28.897Z  INFO 35482 --- [           main] o.s.s.config.TaskSchedulerRouter         : No TaskScheduler/ScheduledExecutorService bean found for scheduled processing
+2026-11-30T21:59:28.898Z  INFO 35482 --- [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 1.403 seconds (process running for 216.422)
+2026-11-30T21:59:28.899Z  WARN 35482 --- [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-11-30T21:59:29.309Z  INFO 35482 --- [o-auto-6-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-11-30T21:59:29.311Z  INFO 35482 --- [o-auto-6-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-11-30T21:59:29.318Z  INFO 35482 --- [o-auto-6-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 7 ms
+2026-11-30T21:59:31.261Z  INFO 35482 --- [           main] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-11-30T21:59:31.265Z  INFO 35482 --- [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-11-30T21:59:31.271Z  INFO 35482 --- [           main] .s.m.e.c.DefaultEventPublicationRegistry : No publications outstanding!
+2026-11-30T21:59:31.272Z  INFO 35482 --- [           main] c.g.kagkarlsson.scheduler.Scheduler      : Shutting down Scheduler.
+2026-11-30T21:59:31.273Z  INFO 35482 --- [           main] c.github.kagkarlsson.scheduler.Executor  : Letting running executions finish. Will wait up to 2xPT30M.
+2026-11-30T21:59:31.273Z  INFO 35482 --- [           main] c.github.kagkarlsson.scheduler.Executor  : Scheduler stopped.
+2026-11-30T21:59:31.273Z  INFO 35482 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-6 - Shutdown initiated...
+2026-11-30T21:59:31.274Z  INFO 35482 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-6 - Shutdown completed.
+[ERROR] Tests run: 6, Failures: 6, Errors: 0, Skipped: 0, Time elapsed: 3.798 s <<< FAILURE! -- in br.com.akeel.crm.platform.web.ErrorResponseFormatTest
+[ERROR] br.com.akeel.crm.platform.web.ErrorResponseFormatTest.anUnexpectedFailureAnswers500WithAGenericPortugueseDetailAndNothingFromInside -- Time elapsed: 0.582 s <<< FAILURE!
+java.lang.AssertionError: 
+[problem body {"detail":"Algo deu errado do nosso lado. Tente de novo em instantes.","status":500,"title":"Internal Server Error","code":"internal.error"}] 
+Expecting actual:
+  {"code"="internal.error", "detail"="Algo deu errado do nosso lado. Tente de novo em instantes.", "status"=500, "title"="Internal Server Error"}
+to contain key:
+  "type"
+	at br.com.akeel.crm.support.ProblemResponse.problem(ProblemResponse.java:30)
+	at br.com.akeel.crm.platform.web.ErrorResponseFormatTest.anUnexpectedFailureAnswers500WithAGenericPortugueseDetailAndNothingFromInside(ErrorResponseFormatTest.java:111)
+
+[ERROR] br.com.akeel.crm.platform.web.ErrorResponseFormatTest.anInvalidRequestBodyAnswers422WithTheFieldsNamedAsInTheJson -- Time elapsed: 0.276 s <<< FAILURE!
+java.lang.AssertionError: 
+[problem body {"detail":"Há campos inválidos.","status":422,"title":"Unprocessable Content","code":"validation.failed","errors":[{"code":"field.invalid","field":"lost_reason","message":"não deve estar em branco"},{"code":"field.invalid","field":"pipeline_id","message":"não deve ser nulo"}]}] 
+Expecting actual:
+  {"code"="validation.failed", "detail"="Há campos inválidos.", "errors"=[{"code"="field.invalid", "field"="lost_reason", "message"="não deve estar em branco"},
+    {"code"="field.invalid", "field"="pipeline_id", "message"="não deve ser nulo"}], "status"=422, "title"="Unprocessable Content"}
+to contain key:
+  "type"
+	at br.com.akeel.crm.support.ProblemResponse.problem(ProblemResponse.java:30)
+	at br.com.akeel.crm.platform.web.ErrorResponseFormatTest.anInvalidRequestBodyAnswers422WithTheFieldsNamedAsInTheJson(ErrorResponseFormatTest.java:91)
+
+[ERROR] br.com.akeel.crm.platform.web.ErrorResponseFormatTest.aValidationErrorAnswers422WithEachFieldCodeAndMessage -- Time elapsed: 0.301 s <<< FAILURE!
+java.lang.AssertionError: 
+[problem body {"detail":"Há campos inválidos.","status":422,"title":"Unprocessable Content","code":"validation.failed","errors":[{"code":"date.in_past","field":"expected_close_date","message":"A data prevista não pode ficar no passado."},{"code":"money.negative","field":"value","message":"O valor não pode ser negativo."}]}] 
+Expecting actual:
+  {"code"="validation.failed", "detail"="Há campos inválidos.", "errors"=[{"code"="date.in_past", "field"="expected_close_date", "message"="A data prevista não pode ficar no passado."},
+    {"code"="money.negative", "field"="value", "message"="O valor não pode ser negativo."}], "status"=422, "title"="Unprocessable Content"}
+to contain key:
+  "type"
+	at br.com.akeel.crm.support.ProblemResponse.problem(ProblemResponse.java:30)
+	at br.com.akeel.crm.platform.web.ErrorResponseFormatTest.aValidationErrorAnswers422WithEachFieldCodeAndMessage(ErrorResponseFormatTest.java:80)
+
+[ERROR] br.com.akeel.crm.platform.web.ErrorResponseFormatTest.aMissingPermissionAnswers403PermissionDenied -- Time elapsed: 0.403 s <<< FAILURE!
+java.lang.AssertionError: 
+[problem body {"detail":"Você não tem permissão para esta ação (pipeline.manage).","status":403,"title":"Forbidden","code":"permission.denied"}] 
+Expecting actual:
+  {"code"="permission.denied", "detail"="Você não tem permissão para esta ação (pipeline.manage).", "status"=403, "title"="Forbidden"}
+to contain key:
+  "type"
+	at br.com.akeel.crm.support.ProblemResponse.problem(ProblemResponse.java:30)
+	at br.com.akeel.crm.platform.web.ErrorResponseFormatTest.aMissingPermissionAnswers403PermissionDenied(ErrorResponseFormatTest.java:58)
+
+[ERROR] br.com.akeel.crm.platform.web.ErrorResponseFormatTest.aStateThatForbidsTheActionAnswers409WithTheStateCodeAndTheAccentedDetailIntact -- Time elapsed: 0.336 s <<< FAILURE!
+java.lang.AssertionError: 
+[problem body {"detail":"Este negócio já está fechado; reabra-o antes de marcá-lo como ganho.","status":409,"title":"Conflict","code":"deal.closed"}] 
+Expecting actual:
+  {"code"="deal.closed", "detail"="Este negócio já está fechado; reabra-o antes de marcá-lo como ganho.", "status"=409, "title"="Conflict"}
+to contain key:
+  "type"
+	at br.com.akeel.crm.support.ProblemResponse.problem(ProblemResponse.java:30)
+	at br.com.akeel.crm.platform.web.ErrorResponseFormatTest.aStateThatForbidsTheActionAnswers409WithTheStateCodeAndTheAccentedDetailIntact(ErrorResponseFormatTest.java:72)
+
+[ERROR] br.com.akeel.crm.platform.web.ErrorResponseFormatTest.aMissingItemAnswers404NotFound -- Time elapsed: 0.412 s <<< FAILURE!
+java.lang.AssertionError: 
+[problem body {"detail":"Item não encontrado.","status":404,"title":"Not Found","code":"not_found"}] 
+Expecting actual:
+  {"code"="not_found", "detail"="Item não encontrado.", "status"=404, "title"="Not Found"}
+to contain key:
+  "type"
+	at br.com.akeel.crm.support.ProblemResponse.problem(ProblemResponse.java:30)
+	at br.com.akeel.crm.platform.web.ErrorResponseFormatTest.aMissingItemAnswers404NotFound(ErrorResponseFormatTest.java:65)
+
+[INFO] Running br.com.akeel.crm.platform.web.ProblemDetailsInTheContractTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in br.com.akeel.crm.platform.web.ProblemDetailsInTheContractTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   GlobalPermissionCheckTest.aKeyGrantedAsFalseIsNotGranted:74 [problem body {"detail":"Você não tem permissão para esta ação (pipeline.manage).","status":403,"title":"Forbidden","code":"permission.denied"}] 
+Expecting actual:
+  {"code"="permission.denied", "detail"="Você não tem permissão para esta ação (pipeline.manage).", "status"=403, "title"="Forbidden"}
+to contain key:
+  "type"
+[ERROR]   GlobalPermissionCheckTest.aMemberWhoseSetLacksTheKeyIsRefusedWithAPortugueseProblemNamingTheMissingAction:57 [problem body {"detail":"Você não tem permissão para esta ação (pipeline.manage).","status":403,"title":"Forbidden","code":"permission.denied"}] 
+Expecting actual:
+  {"code"="permission.denied", "detail"="Você não tem permissão para esta ação (pipeline.manage).", "status"=403, "title"="Forbidden"}
+to contain key:
+  "type"
+[ERROR]   OwnershipScopeCheckTest.ownScopeRefusesSomeoneElsesDealEvenInTheSameGroup:75->editDeal:58 [problem body {"detail":"Você não tem permissão para esta ação (deal.edit).","status":403,"title":"Forbidden","code":"permission.denied"}] 
+Expecting actual:
+  {"code"="permission.denied", "detail"="Você não tem permissão para esta ação (deal.edit).", "status"=403, "title"="Forbidden"}
+to contain key:
+  "type"
+[ERROR]   OwnershipScopeCheckTest.teamScopeRefusesAnOwnerInAChildGroup:119->editDeal:58 [problem body {"detail":"Você não tem permissão para esta ação (deal.edit).","status":403,"title":"Forbidden","code":"permission.denied"}] 
+Expecting actual:
+  {"code"="permission.denied", "detail"="Você não tem permissão para esta ação (deal.edit).", "status"=403, "title"="Forbidden"}
+to contain key:
+  "type"
+[ERROR]   OwnershipScopeCheckTest.teamScopeRefusesAnOwnerInAnotherGroup:101->editDeal:58 [problem body {"detail":"Você não tem permissão para esta ação (deal.edit).","status":403,"title":"Forbidden","code":"permission.denied"}] 
+Expecting actual:
+  {"code"="permission.denied", "detail"="Você não tem permissão para esta ação (deal.edit).", "status"=403, "title"="Forbidden"}
+to contain key:
+  "type"
+[ERROR]   OwnershipScopeCheckTest.teamScopeRefusesAnOwnerInTheParentGroup:110->editDeal:58 [problem body {"detail":"Você não tem permissão para esta ação (deal.edit).","status":403,"title":"Forbidden","code":"permission.denied"}] 
+Expecting actual:
+  {"code"="permission.denied", "detail"="Você não tem permissão para esta ação (deal.edit).", "status"=403, "title"="Forbidden"}
+to contain key:
+  "type"
+[ERROR]   OwnershipScopeCheckTest.theScopeOfAnotherOwnershipKeyDoesNotGrantThisOne:139->editDeal:58 [problem body {"detail":"Você não tem permissão para esta ação (deal.edit).","status":403,"title":"Forbidden","code":"permission.denied"}] 
+Expecting actual:
+  {"code"="permission.denied", "detail"="Você não tem permissão para esta ação (deal.edit).", "status"=403, "title"="Forbidden"}
+to contain key:
+  "type"
+[ERROR]   ErrorResponseFormatTest.aMissingItemAnswers404NotFound:65 [problem body {"detail":"Item não encontrado.","status":404,"title":"Not Found","code":"not_found"}] 
+Expecting actual:
+  {"code"="not_found", "detail"="Item não encontrado.", "status"=404, "title"="Not Found"}
+to contain key:
+  "type"
+[ERROR]   ErrorResponseFormatTest.aMissingPermissionAnswers403PermissionDenied:58 [problem body {"detail":"Você não tem permissão para esta ação (pipeline.manage).","status":403,"title":"Forbidden","code":"permission.denied"}] 
+Expecting actual:
+  {"code"="permission.denied", "detail"="Você não tem permissão para esta ação (pipeline.manage).", "status"=403, "title"="Forbidden"}
+to contain key:
+  "type"
+[ERROR]   ErrorResponseFormatTest.aStateThatForbidsTheActionAnswers409WithTheStateCodeAndTheAccentedDetailIntact:72 [problem body {"detail":"Este negócio já está fechado; reabra-o antes de marcá-lo como ganho.","status":409,"title":"Conflict","code":"deal.closed"}] 
+Expecting actual:
+  {"code"="deal.closed", "detail"="Este negócio já está fechado; reabra-o antes de marcá-lo como ganho.", "status"=409, "title"="Conflict"}
+to contain key:
+  "type"
+[ERROR]   ErrorResponseFormatTest.aValidationErrorAnswers422WithEachFieldCodeAndMessage:80 [problem body {"detail":"Há campos inválidos.","status":422,"title":"Unprocessable Content","code":"validation.failed","errors":[{"code":"date.in_past","field":"expected_close_date","message":"A data prevista não pode ficar no passado."},{"code":"money.negative","field":"value","message":"O valor não pode ser negativo."}]}] 
+Expecting actual:
+  {"code"="validation.failed", "detail"="Há campos inválidos.", "errors"=[{"code"="date.in_past", "field"="expected_close_date", "message"="A data prevista não pode ficar no passado."},
+    {"code"="money.negative", "field"="value", "message"="O valor não pode ser negativo."}], "status"=422, "title"="Unprocessable Content"}
+to contain key:
+  "type"
+[ERROR]   ErrorResponseFormatTest.anInvalidRequestBodyAnswers422WithTheFieldsNamedAsInTheJson:91 [problem body {"detail":"Há campos inválidos.","status":422,"title":"Unprocessable Content","code":"validation.failed","errors":[{"code":"field.invalid","field":"lost_reason","message":"não deve estar em branco"},{"code":"field.invalid","field":"pipeline_id","message":"não deve ser nulo"}]}] 
+Expecting actual:
+  {"code"="validation.failed", "detail"="Há campos inválidos.", "errors"=[{"code"="field.invalid", "field"="lost_reason", "message"="não deve estar em branco"},
+    {"code"="field.invalid", "field"="pipeline_id", "message"="não deve ser nulo"}], "status"=422, "title"="Unprocessable Content"}
+to contain key:
+  "type"
+[ERROR]   ErrorResponseFormatTest.anUnexpectedFailureAnswers500WithAGenericPortugueseDetailAndNothingFromInside:111 [problem body {"detail":"Algo deu errado do nosso lado. Tente de novo em instantes.","status":500,"title":"Internal Server Error","code":"internal.error"}] 
+Expecting actual:
+  {"code"="internal.error", "detail"="Algo deu errado do nosso lado. Tente de novo em instantes.", "status"=500, "title"="Internal Server Error"}
+to contain key:
+  "type"
+[INFO] 
+[ERROR] Tests run: 36, Failures: 13, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  03:49 min
+[INFO] Finished at: 2026-11-30T18:59:32-03:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.6.1:test (default-test) on project crm: There are test failures.
+[ERROR] 
+[ERROR] See /private/tmp/claude-503/-Users-pedro/da136a33-1ef0-460f-8ed5-d78bece6fa3f/scratchpad/skel/backend/target/surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
