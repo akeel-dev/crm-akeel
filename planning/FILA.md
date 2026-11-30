@@ -9,7 +9,63 @@ commit de outro papel. Nesse caso, o artefato datado vence.
 
 ---
 
-## 2026-11-26 (15:10) — ⛳ LEIA ESTA SEÇÃO PRIMEIRO
+## 2026-11-30 — ⛳ LEIA ESTA SEÇÃO PRIMEIRO
+
+**Onde paramos:** Onda 1 em execução. **Rodada 1 fechada** (1-01 e 1-02). **Rodada 2 em voo:** 1-03, o
+Arquiteto escrevendo as regras de arquitetura no `backend/`; depois dele, o QA, o Dev e o Revisor.
+Decisões do Pedro de 30/11 em `planning/decisoes/2026-11-30.md`: §1, primeira rodada e hipóteses Q1–Q10 e
+Q13 aceitas; §3, **ADR 0005 aceito com D1–D10**.
+
+**Medição (30/11, macOS):** frontend em `6f238cb`, `npm test` 279/279 em 5 rodadas seguidas, `cmp` ok;
+num clone só do frontend, 275 passam e 4 são pulados; e2e 8/8. O backend não foi medido hoje (`46e767a`, sem mudança).
+
+**Achado de processo:** o `npm run e2e` estava quebrado desde `5e501d7` (25/11), e o portão da Onda 0 não
+viu, porque mediu o e2e pela homologação. Resolvido na 1-02 (`conflitos/dev-1-02-e2e-storage.md`). Vai
+para a COLHEITA: o portão mede o e2e pelos dois caminhos.
+
+### Stories
+
+| Story | Estado | Commits | Revisão |
+|---|---|---|---|
+| 1-01 | ✅ fechada; ADR 0005 aceito | raiz `080b64a`, `dd7238f`, `35cdba8` | `reviews/1-01.md`: passa com ressalvas; N3 e N6 resolvidos pelo Planejador em `16bf871` |
+| 1-02 | ✅ fechada | frontend `e478e95`, `a257ee7`, `e4a55a7`, `10dbd0b`, `69c3a87`, `eabd04e`, `6f238cb` | `reviews/1-02.md`: não passou (B1), reconferida e passa com ressalvas (`f9e6038`) |
+| 1-03 | em voo: Arquiteto (critérios 9 e 12) → QA → Dev → Revisor | — | — |
+
+### Para mostrar ao humano
+
+**Decisões pendentes com o Pedro (com recomendação):**
+- **Parte 3 da sessão 5** (C1–C12, B-012–B-014, P-19): trava as stories 1-30 a 1-34. Recomendações em
+  `planning/decisoes/2026-11-26-roteiro-sessao-5.md`.
+- **Funil padrão por pessoa (Q-005; pergunta 1 do Planejador):** nenhuma story grava o "último funil
+  aberto", e o critério 6 da 1-27 depende disso. Recomendo: a 1-20 passa a gravá-lo em `user_preference`.
+  Não trava nada antes da 1-14.
+- As 6 perguntas de produto do ADR 0005 seguem com hipótese (ver `planning/ondas/onda-1.md`, "ADR 0005 na onda").
+
+**Só o Pedro pode fazer:** iguais às da seção de 26/11 abaixo; mais o **Write na `akeel-dev`** para o push
+(os commits do raiz e do frontend desde 26/11 estão só locais). O e-mail do admin da sandbox é de baixa
+prioridade (decisoes 30/11 §2).
+
+### Próxima ação de cada papel
+
+| Papel | Próxima ação | Bloqueada por |
+|---|---|---|
+| arquiteto | 1-03, critérios 9 e 12 (em voo) | — |
+| qa → dev → revisor | 1-03 | o Arquiteto terminar (um escritor por repositório) |
+| devops | 1-04 | 1-03 |
+| planejador | preencher o Registro de 1-01 e 1-02 (`reviews/1-02.md` N7) | — |
+| orquestrador | `/colher` (o achado do e2e) | — |
+
+### Notas da Onda 1 (não bloqueantes)
+
+- `reviews/1-02.md` N2–N5: o indicador de carregamento de rota sem teste; escrita que falha por rede sem aviso;
+  barramento próprio de ouvintes; `CRM_STORAGE_*` literais no `playwright.config.ts`.
+- As sabotagens vêm no relatório de cada papel; o Orquestrador as grava em `planning/arquivo/<id>-sabotagens.md`
+  (pergunta 3 do Planejador; mesmo caminho da Onda 0, `d7cfb90`).
+- Pergunta 2 do Planejador (onde ficam as funções puras da 1-13): o Arquiteto responde no despacho da 1-03.
+
+---
+
+## 2026-11-26 (15:10) — seção anterior (substituída pela de 30/11)
 
 **Onde paramos:** Onda 0 fechada (25/11). Em 26/11 andou a **sessão de estudo 5** (permissões):
 sandbox validada, e a **parte 1 (inventário da produção) feita** pelo Orquestrador via Claude in Chrome,
