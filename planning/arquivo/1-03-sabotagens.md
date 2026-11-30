@@ -91,3 +91,17 @@ Linha de base, 9 classes (`FirstAdministratorTest`, `FirstLoginLinkTest`, `Acces
 Fechar pede um teste que abra a sessão de um ACTIVE, mude o `status` no banco e espere 401 em `GET /api/session`.
 
 `IdentitySchemaTest` (critério 1) fica fora do critério 10; a sabotagem SK do Revisor já o mostra vermelho.
+
+## QA — N1: a sessão de quem perdeu o acesso (backend `ab774c0`, 2026-11-30, macOS, JDK 25) — Emenda 1
+
+Procedência: ⚠️ relato do QA; logs e diffs em `onda-1/1-03-n1-logs/`. Classe nova
+`SessionOfSomeoneWhoLostAccessTest` (3 casos), verde no código real (3/0).
+
+| # | Sabotagem | Resultado |
+|---|---|---|
+| SJ | o `orElseThrow` de `SessionController.session` trocado por sessão montada do token (`SJ.diff` do B1) | 2 vermelhos por asserção (`expected: 401 but was: 200`); gêmeo verde |
+| SX | `CrmUsers.activeBySubject`: `eq(ACTIVE)` → `ne(ACTIVE)` | 3 vermelhos, gêmeo incluído (`expected: 200 but was: 401`) |
+| SK | sem `session.invalidate()` no `SessionController` | 2 vermelhos (`the session row once access is lost`: linha em `spring_session` ficou) |
+
+Restaurado: 3/0. Classes de sessão e login no repositório real: 39 testes, 0 falhas, 1 erro de ambiente
+(`FirstLoginLinkTest`: o contêiner do Keycloak não subiu com a máquina carregada; sozinha, 4/0).

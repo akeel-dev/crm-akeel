@@ -1,0 +1,13 @@
+diff --git a/src/main/java/br/com/akeel/crm/identity/CrmUsers.java b/src/main/java/br/com/akeel/crm/identity/CrmUsers.java
+index 718fe90..5764f5c 100644
+--- a/src/main/java/br/com/akeel/crm/identity/CrmUsers.java
++++ b/src/main/java/br/com/akeel/crm/identity/CrmUsers.java
+@@ -141,7 +141,7 @@ class CrmUsers {
+     public Optional<SessionView> activeBySubject(String subject) {
+         return database.select(USER_ID, USER_NAME, USER_EMAIL, USER_IS_ADMIN, USER_TIME_ZONE)
+                 .from(APP_USER)
+-                .where(USER_KEYCLOAK_SUB.eq(subject).and(USER_STATUS.eq(ACTIVE)))
++                .where(USER_KEYCLOAK_SUB.eq(subject).and(USER_STATUS.ne(ACTIVE)))
+                 .fetchOptional(r -> new SessionView(r.get(USER_ID), r.get(USER_NAME), r.get(USER_EMAIL), r.get(USER_IS_ADMIN),
+                         r.get(USER_TIME_ZONE)));
+     }

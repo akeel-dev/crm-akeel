@@ -16,7 +16,7 @@ Atualizado: 2026-11-30.
 | Id | Dívida | Gravidade | Dono | Destino | Estado |
 |---|---|---|---|---|---|
 | 1-03/B1 | Sabotagens dos critérios 2 a 8 sem registro (critério 10) | bloqueante | QA | correção da própria 1-03 | **paga** (`ea1c0ec`; reconferida pelo Revisor em 30/11) |
-| 1-03/N1 | Ramo 401 da sessão sem `app_user` ativo sem teste (sabotagem SJ sobreviveu, confirmada pelo Revisor e pelo QA) | média | QA | correção da 1-03 (decisões 30/11 §4) | em correção (QA) |
+| 1-03/N1 | Ramo 401 da sessão sem `app_user` ativo sem teste (sabotagem SJ sobreviveu, confirmada pelo Revisor e pelo QA) | média | QA | correção da 1-03 (decisões 30/11 §4) | **paga** (backend `ab774c0`) |
 | 1-03/N5 | `SISTEMA.md` e `docs/arquitetura/modulos.md` desatualizados | média | Arquiteto | próximo despacho do Arquiteto | aberta |
 | P1 | e2e medido por um só caminho no portão | média | Orquestrador | `/colher` e portão da Onda 1 | aberta |
 | P2 | Commits só locais, sem push | média | Pedro | permissão de escrita na `akeel-dev` | aberta |
