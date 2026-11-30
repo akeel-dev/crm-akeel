@@ -11,8 +11,8 @@ commit de outro papel. Nesse caso, o artefato datado vence.
 
 ## 2026-11-30 — ⛳ LEIA ESTA SEÇÃO PRIMEIRO
 
-**Onde paramos:** Onda 1 em execução. **Rodada 1 fechada** (1-01 e 1-02). **Rodada 2 em voo:** 1-03, o
-Arquiteto escrevendo as regras de arquitetura no `backend/`; depois dele, o QA, o Dev e o Revisor.
+**Onde paramos:** Onda 1 em execução. **Rodada 1 fechada** (1-01 e 1-02). **Rodada 2 em voo:** 1-03, Arquiteto,
+QA e Dev feitos e suíte completa verde no `main` (`ac8fbfe`); **o Revisor está revisando** (despachado em 30/11, retomada).
 Decisões do Pedro de 30/11 em `planning/decisoes/2026-11-30.md`: §1, primeira rodada e hipóteses Q1–Q10 e
 Q13 aceitas; §3, **ADR 0005 aceito com D1–D10**.
 
@@ -29,7 +29,7 @@ para a COLHEITA: o portão mede o e2e pelos dois caminhos.
 |---|---|---|---|
 | 1-01 | ✅ fechada; ADR 0005 aceito | raiz `080b64a`, `dd7238f`, `35cdba8` | `reviews/1-01.md`: passa com ressalvas; N3 e N6 resolvidos pelo Planejador em `16bf871` |
 | 1-02 | ✅ fechada | frontend `e478e95`, `a257ee7`, `e4a55a7`, `10dbd0b`, `69c3a87`, `eabd04e`, `6f238cb` | `reviews/1-02.md`: não passou (B1), reconferida e passa com ressalvas (`f9e6038`) |
-| 1-03 | em voo: Arquiteto (critérios 9 e 12) → QA → Dev → Revisor | — | — |
+| 1-03 | em voo: correção do B1 (QA mede e registra as sabotagens dos critérios 2–8) | backend `8cdc538`, `de797ce`, `5f39770`, `166f19e`; frontend `9655fe1`, `2667539`; raiz `bec008d`, `35db77f`, `9c04cde`, `a2ba5d1`, `ac8fbfe` | `reviews/1-03.md`: não passa, um bloqueante (B1, critério 10 sem evidência); N1–N7 não bloqueantes |
 
 ### Para mostrar ao humano
 
@@ -49,14 +49,15 @@ prioridade (decisoes 30/11 §2).
 
 | Papel | Próxima ação | Bloqueada por |
 |---|---|---|
-| arquiteto | 1-03, critérios 9 e 12 (em voo) | — |
-| qa → dev → revisor | 1-03 | o Arquiteto terminar (um escritor por repositório) |
+| qa | 1-03, B1: sabotagens dos critérios 2–8 | — |
+| revisor | reconferir o B1 da 1-03 | o QA |
 | devops | 1-04 | 1-03 |
-| planejador | preencher o Registro de 1-01 e 1-02 (`reviews/1-02.md` N7) | — |
 | orquestrador | `/colher` (o achado do e2e) | — |
 
 ### Notas da Onda 1 (não bloqueantes)
 
+- `reviews/1-03.md` N1 (ramo 401 de `SessionController.session` sem teste; sabotagem SJ sobreviveu), N2–N4, N6, N7;
+  N5 (`SISTEMA.md` e `docs/arquitetura/modulos.md` desatualizados) é do Arquiteto.
 - `reviews/1-02.md` N2–N5: o indicador de carregamento de rota sem teste; escrita que falha por rede sem aviso;
   barramento próprio de ouvintes; `CRM_STORAGE_*` literais no `playwright.config.ts`.
 - As sabotagens vêm no relatório de cada papel; o Orquestrador as grava em `planning/arquivo/<id>-sabotagens.md`
