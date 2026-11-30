@@ -1,0 +1,1295 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------------------< br.com.akeel:crm >--------------------------
+[INFO] Building crm 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.6.3:enforce (require-java-25) @ crm ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.version.RequireJavaVersion passed
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ crm ---
+[INFO] Copying 2 resources from src/main/resources to target/classes
+[INFO] Copying 8 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ crm ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ crm ---
+[INFO] Copying 8 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ crm ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ crm ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running br.com.akeel.crm.identity.FirstLoginLinkTest
+15:35:45.205 [main] INFO org.testcontainers.images.PullPolicy -- Image pull policy will be performed by: DefaultPullPolicy()
+15:35:45.213 [main] INFO org.testcontainers.utility.ImageNameSubstitutor -- Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+15:35:45.230 [main] INFO org.testcontainers.DockerClientFactory -- Testcontainers version: 2.0.5
+15:35:45.591 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Found Docker environment with Docker accessed via Unix socket (/Users/pedro/.docker/run/docker.sock)
+15:35:45.593 [main] INFO org.testcontainers.DockerClientFactory -- Docker host IP address is localhost
+15:35:45.605 [main] INFO org.testcontainers.DockerClientFactory -- Connected to docker: 
+  Server Version: 29.7.2
+  API Version: 1.55
+  Operating System: Docker Desktop
+  Total Memory: 3916 MB
+  Labels: 
+    com.docker.desktop.address=unix:///Users/pedro/Library/Containers/com.docker.docker/Data/docker-cli.sock
+15:35:45.717 [main] INFO tc.testcontainers/ryuk:0.14.0 -- Creating container for image: testcontainers/ryuk:0.14.0
+15:35:45.854 [main] INFO org.testcontainers.utility.RegistryAuthLocator -- Credential helper/store (docker-credential-desktop) does not have credentials for https://index.docker.io/v1/
+15:35:45.943 [main] INFO tc.testcontainers/ryuk:0.14.0 -- Container testcontainers/ryuk:0.14.0 is starting: e4ea242b698b840e451ea357f348a455fa127d98d40f87bef691c4826314f7ca
+15:35:46.219 [main] INFO tc.testcontainers/ryuk:0.14.0 -- Container testcontainers/ryuk:0.14.0 started in PT0.50205S
+15:35:46.224 [main] INFO org.testcontainers.utility.RyukResourceReaper -- Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+15:35:46.224 [main] INFO org.testcontainers.DockerClientFactory -- Checking the system...
+15:35:46.225 [main] INFO org.testcontainers.DockerClientFactory -- ✔︎ Docker server version should be at least 1.6.0
+15:35:46.226 [main] INFO tc.quay.io/keycloak/keycloak:26.8.2 -- Creating container for image: quay.io/keycloak/keycloak:26.8.2
+15:35:46.281 [main] INFO org.testcontainers.utility.RegistryAuthLocator -- Credential helper/store (docker-credential-desktop) does not have credentials for quay.io
+15:35:46.375 [main] INFO tc.quay.io/keycloak/keycloak:26.8.2 -- Container quay.io/keycloak/keycloak:26.8.2 is starting: 963207f8bf230066ee03a3af82786d50eb210f489faaa188713645c700baf149
+15:35:46.531 [main] INFO org.testcontainers.containers.wait.strategy.HttpWaitStrategy -- /unruffled_burnell: Waiting for 240 seconds for URL: http://localhost:49838/realms/crm/.well-known/openid-configuration (where port 49838 maps to container port 8080)
+15:36:09.961 [main] INFO tc.quay.io/keycloak/keycloak:26.8.2 -- Container quay.io/keycloak/keycloak:26.8.2 started in PT23.735347S
+15:36:10.893 [main] INFO tc.postgres:18 -- Creating container for image: postgres:18
+15:36:10.981 [main] INFO tc.postgres:18 -- Container postgres:18 is starting: 9c3ccdd53d6073b88a0b144501f54cf2db6facb7e4e9ac1ca10b2cf46f5444cd
+15:36:12.192 [main] INFO tc.postgres:18 -- Container postgres:18 started in PT1.29915S
+15:36:12.201 [main] INFO tc.postgres:18 -- Container is started (JDBC URL: jdbc:postgresql://localhost:49890/test?loggerLevel=OFF)
+2026-11-30T15:36:12.534Z  INFO 26898 --- [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.6.1 using Java 25.0.5.1 with PID 26898 (started by pedro in /Users/pedro/Desktop/crm-akeel/backend)
+2026-11-30T15:36:12.535Z  INFO 26898 --- [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-30T15:36:13.693Z  INFO 26898 --- [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 0 (http)
+2026-11-30T15:36:13.704Z  INFO 26898 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-30T15:36:13.705Z  INFO 26898 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-11-30T15:36:13.743Z  INFO 26898 --- [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 1181 ms
+2026-11-30T15:36:14.598Z  INFO 26898 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-11-30T15:36:14.704Z  INFO 26898 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@7314f4cb
+2026-11-30T15:36:14.705Z  INFO 26898 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-11-30T15:36:14.722Z  INFO 26898 --- [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:49890/test?loggerLevel=OFF (PostgreSQL 18.7)
+2026-11-30T15:36:14.766Z  INFO 26898 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-11-30T15:36:14.769Z  INFO 26898 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 5 migrations (execution time 00:00.012s)
+2026-11-30T15:36:14.788Z  INFO 26898 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-11-30T15:36:14.841Z  INFO 26898 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-11-30T15:36:14.847Z  INFO 26898 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - extensions"
+2026-11-30T15:36:14.912Z  INFO 26898 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - spring session"
+2026-11-30T15:36:14.940Z  INFO 26898 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "3 - scheduled tasks"
+2026-11-30T15:36:14.957Z  INFO 26898 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "4 - mail delivery"
+2026-11-30T15:36:14.973Z  INFO 26898 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "5 - domain events"
+2026-11-30T15:36:14.993Z  INFO 26898 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 5 migrations to schema "public", now at version v5 (execution time 00:00.076s)
+2026-11-30T15:36:15.605Z  INFO 26898 --- [           main] c.g.k.s.b.a.DbSchedulerAutoConfiguration : Creating db-scheduler using tasks from Spring context: [OneTimeTask name=system-mail, RecurringTask name=domain-events-relay, onComplete=OnCompleteReschedule with FixedDelay duration=PT1S, RecurringTask name=domain-events-resubmission, onComplete=OnCompleteReschedule with FixedDelay duration=PT1M]
+2026-11-30T15:36:15.614Z  INFO 26898 --- [           main] c.g.k.s.j.AutodetectJdbcCustomization    : Detected database PostgreSQL.
+2026-11-30T15:36:15.615Z  INFO 26898 --- [           main] c.g.k.s.j.AutodetectJdbcCustomization    : Using PostgreSQL jdbc-overrides.
+2026-11-30T15:36:15.618Z  INFO 26898 --- [           main] c.g.k.scheduler.SchedulerBuilder         : Creating scheduler with configuration: threads=10, pollInterval=1s, heartbeat=300s, enable-immediate-execution=false, enable-priority=false, table-name=scheduled_tasks, name=crm
+2026-11-30T15:36:15.621Z  INFO 26898 --- [           main] c.g.kagkarlsson.scheduler.Scheduler      : Using polling-strategy: type=FETCH, lowerLimit=0.5, upperLimit=3.0
+2026-11-30T15:36:16.409Z  INFO 26898 --- [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-11-30T15:36:16.455Z  INFO 26898 --- [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 49902 (http) with context path '/'
+2026-11-30T15:36:16.465Z  INFO 26898 --- [           main] o.s.s.config.TaskSchedulerRouter         : No TaskScheduler/ScheduledExecutorService bean found for scheduled processing
+2026-11-30T15:36:16.466Z  INFO 26898 --- [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 4.176 seconds (process running for 32.185)
+2026-11-30T15:36:16.517Z  WARN 26898 --- [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-11-30T15:36:16.649Z  INFO 26898 --- [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.6.1 using Java 25.0.5.1 with PID 26898 (started by pedro in /Users/pedro/Desktop/crm-akeel/backend)
+2026-11-30T15:36:16.649Z  INFO 26898 --- [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-30T15:36:16.855Z  INFO 26898 --- [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 0 (http)
+2026-11-30T15:36:16.855Z  INFO 26898 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-30T15:36:16.856Z  INFO 26898 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-11-30T15:36:16.867Z  INFO 26898 --- [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 217 ms
+2026-11-30T15:36:17.005Z  INFO 26898 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2026-11-30T15:36:17.016Z  INFO 26898 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection org.postgresql.jdbc.PgConnection@28c4cce2
+2026-11-30T15:36:17.016Z  INFO 26898 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+2026-11-30T15:36:17.018Z  INFO 26898 --- [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:49890/crm_1276e3a93599433f9154ff96198f358a (PostgreSQL 18.7)
+2026-11-30T15:36:17.027Z  INFO 26898 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-11-30T15:36:17.028Z  INFO 26898 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 5 migrations (execution time 00:00.004s)
+2026-11-30T15:36:17.035Z  INFO 26898 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-11-30T15:36:17.052Z  INFO 26898 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-11-30T15:36:17.054Z  INFO 26898 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - extensions"
+2026-11-30T15:36:17.079Z  INFO 26898 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - spring session"
+2026-11-30T15:36:17.090Z  INFO 26898 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "3 - scheduled tasks"
+2026-11-30T15:36:17.099Z  INFO 26898 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "4 - mail delivery"
+2026-11-30T15:36:17.107Z  INFO 26898 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "5 - domain events"
+2026-11-30T15:36:17.114Z  INFO 26898 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 5 migrations to schema "public", now at version v5 (execution time 00:00.032s)
+2026-11-30T15:36:17.175Z  INFO 26898 --- [           main] c.g.k.s.b.a.DbSchedulerAutoConfiguration : Creating db-scheduler using tasks from Spring context: [OneTimeTask name=system-mail, RecurringTask name=domain-events-relay, onComplete=OnCompleteReschedule with FixedDelay duration=PT1S, RecurringTask name=domain-events-resubmission, onComplete=OnCompleteReschedule with FixedDelay duration=PT1M]
+2026-11-30T15:36:17.175Z  INFO 26898 --- [           main] c.g.k.s.j.AutodetectJdbcCustomization    : Detected database PostgreSQL.
+2026-11-30T15:36:17.175Z  INFO 26898 --- [           main] c.g.k.s.j.AutodetectJdbcCustomization    : Using PostgreSQL jdbc-overrides.
+2026-11-30T15:36:17.175Z  INFO 26898 --- [           main] c.g.k.scheduler.SchedulerBuilder         : Creating scheduler with configuration: threads=10, pollInterval=1s, heartbeat=300s, enable-immediate-execution=false, enable-priority=false, table-name=scheduled_tasks, name=crm
+2026-11-30T15:36:17.176Z  INFO 26898 --- [           main] c.g.kagkarlsson.scheduler.Scheduler      : Using polling-strategy: type=FETCH, lowerLimit=0.5, upperLimit=3.0
+2026-11-30T15:36:17.291Z  INFO 26898 --- [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-11-30T15:36:17.357Z  INFO 26898 --- [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 49911 (http) with context path '/'
+2026-11-30T15:36:17.361Z  INFO 26898 --- [           main] o.s.s.config.TaskSchedulerRouter         : No TaskScheduler/ScheduledExecutorService bean found for scheduled processing
+2026-11-30T15:36:17.363Z  INFO 26898 --- [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.731 seconds (process running for 33.082)
+2026-11-30T15:36:17.364Z  WARN 26898 --- [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-11-30T15:36:17.652Z  INFO 26898 --- [           main] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-11-30T15:36:17.655Z  INFO 26898 --- [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-11-30T15:36:17.667Z  INFO 26898 --- [           main] .s.m.e.c.DefaultEventPublicationRegistry : No publications outstanding!
+2026-11-30T15:36:17.670Z  INFO 26898 --- [           main] c.g.kagkarlsson.scheduler.Scheduler      : Shutting down Scheduler.
+2026-11-30T15:36:17.670Z  INFO 26898 --- [           main] c.github.kagkarlsson.scheduler.Executor  : Letting running executions finish. Will wait up to 2xPT30M.
+2026-11-30T15:36:17.670Z  INFO 26898 --- [           main] c.github.kagkarlsson.scheduler.Executor  : Scheduler stopped.
+2026-11-30T15:36:17.671Z  INFO 26898 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Shutdown initiated...
+2026-11-30T15:36:17.672Z  INFO 26898 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Shutdown completed.
+2026-11-30T15:36:17.677Z  INFO 26898 --- [           main] o.apache.catalina.core.StandardService   : Stopping service [Tomcat]
+2026-11-30T15:36:17.907Z  INFO 26898 --- [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.6.1 using Java 25.0.5.1 with PID 26898 (started by pedro in /Users/pedro/Desktop/crm-akeel/backend)
+2026-11-30T15:36:17.908Z  INFO 26898 --- [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-30T15:36:18.081Z  INFO 26898 --- [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 0 (http)
+2026-11-30T15:36:18.082Z  INFO 26898 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-30T15:36:18.082Z  INFO 26898 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-11-30T15:36:18.091Z  INFO 26898 --- [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 182 ms
+2026-11-30T15:36:18.185Z  INFO 26898 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Starting...
+2026-11-30T15:36:18.201Z  INFO 26898 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-3 - Added connection org.postgresql.jdbc.PgConnection@729cb7b
+2026-11-30T15:36:18.201Z  INFO 26898 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Start completed.
+2026-11-30T15:36:18.203Z  INFO 26898 --- [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:49890/crm_c3ab18d3a40d43dc95f26167f61d64f2 (PostgreSQL 18.7)
+2026-11-30T15:36:18.212Z  INFO 26898 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-11-30T15:36:18.213Z  INFO 26898 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 5 migrations (execution time 00:00.002s)
+2026-11-30T15:36:18.219Z  INFO 26898 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-11-30T15:36:18.244Z  INFO 26898 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-11-30T15:36:18.246Z  INFO 26898 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - extensions"
+2026-11-30T15:36:18.273Z  INFO 26898 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - spring session"
+2026-11-30T15:36:18.289Z  INFO 26898 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "3 - scheduled tasks"
+2026-11-30T15:36:18.298Z  INFO 26898 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "4 - mail delivery"
+2026-11-30T15:36:18.307Z  INFO 26898 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "5 - domain events"
+2026-11-30T15:36:18.315Z  INFO 26898 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 5 migrations to schema "public", now at version v5 (execution time 00:00.039s)
+2026-11-30T15:36:18.369Z  INFO 26898 --- [           main] c.g.k.s.b.a.DbSchedulerAutoConfiguration : Creating db-scheduler using tasks from Spring context: [OneTimeTask name=system-mail, RecurringTask name=domain-events-relay, onComplete=OnCompleteReschedule with FixedDelay duration=PT1S, RecurringTask name=domain-events-resubmission, onComplete=OnCompleteReschedule with FixedDelay duration=PT1M]
+2026-11-30T15:36:18.369Z  INFO 26898 --- [           main] c.g.k.s.j.AutodetectJdbcCustomization    : Detected database PostgreSQL.
+2026-11-30T15:36:18.369Z  INFO 26898 --- [           main] c.g.k.s.j.AutodetectJdbcCustomization    : Using PostgreSQL jdbc-overrides.
+2026-11-30T15:36:18.370Z  INFO 26898 --- [           main] c.g.k.scheduler.SchedulerBuilder         : Creating scheduler with configuration: threads=10, pollInterval=1s, heartbeat=300s, enable-immediate-execution=false, enable-priority=false, table-name=scheduled_tasks, name=crm
+2026-11-30T15:36:18.370Z  INFO 26898 --- [           main] c.g.kagkarlsson.scheduler.Scheduler      : Using polling-strategy: type=FETCH, lowerLimit=0.5, upperLimit=3.0
+2026-11-30T15:36:18.464Z  INFO 26898 --- [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-11-30T15:36:18.484Z  INFO 26898 --- [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 49927 (http) with context path '/'
+2026-11-30T15:36:18.486Z  INFO 26898 --- [           main] o.s.s.config.TaskSchedulerRouter         : No TaskScheduler/ScheduledExecutorService bean found for scheduled processing
+2026-11-30T15:36:18.487Z  INFO 26898 --- [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.597 seconds (process running for 34.205)
+2026-11-30T15:36:18.488Z  WARN 26898 --- [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-11-30T15:36:18.571Z  INFO 26898 --- [           main] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-11-30T15:36:18.572Z  INFO 26898 --- [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-11-30T15:36:18.575Z  INFO 26898 --- [           main] .s.m.e.c.DefaultEventPublicationRegistry : No publications outstanding!
+2026-11-30T15:36:18.577Z  INFO 26898 --- [           main] c.g.kagkarlsson.scheduler.Scheduler      : Shutting down Scheduler.
+2026-11-30T15:36:18.577Z  INFO 26898 --- [           main] c.github.kagkarlsson.scheduler.Executor  : Letting running executions finish. Will wait up to 2xPT30M.
+2026-11-30T15:36:18.577Z  INFO 26898 --- [           main] c.github.kagkarlsson.scheduler.Executor  : Scheduler stopped.
+2026-11-30T15:36:18.577Z  INFO 26898 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Shutdown initiated...
+2026-11-30T15:36:18.595Z  INFO 26898 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Shutdown completed.
+2026-11-30T15:36:18.596Z  INFO 26898 --- [           main] o.apache.catalina.core.StandardService   : Stopping service [Tomcat]
+2026-11-30T15:36:18.601Z  INFO 26898 --- [           main] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-11-30T15:36:18.603Z  INFO 26898 --- [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-11-30T15:36:18.607Z  INFO 26898 --- [           main] .s.m.e.c.DefaultEventPublicationRegistry : No publications outstanding!
+2026-11-30T15:36:18.608Z  INFO 26898 --- [           main] c.g.kagkarlsson.scheduler.Scheduler      : Shutting down Scheduler.
+2026-11-30T15:36:18.609Z  INFO 26898 --- [           main] c.github.kagkarlsson.scheduler.Executor  : Letting running executions finish. Will wait up to 2xPT30M.
+2026-11-30T15:36:18.609Z  INFO 26898 --- [           main] c.github.kagkarlsson.scheduler.Executor  : Scheduler stopped.
+2026-11-30T15:36:18.609Z  INFO 26898 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-11-30T15:36:18.610Z  INFO 26898 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+[ERROR] Tests run: 4, Failures: 4, Errors: 0, Skipped: 0, Time elapsed: 33.80 s <<< FAILURE! -- in br.com.akeel.crm.identity.FirstLoginLinkTest
+[ERROR] br.com.akeel.crm.identity.FirstLoginLinkTest.whenTheEventCannotBeWrittenTheActivationIsNotKept -- Time elapsed: 1.169 s <<< FAILURE!
+java.lang.AssertionError: there is no app_user table to hold pessoa-15fea008@akeel.com.br
+	at br.com.akeel.crm.support.CrmPeople.add(CrmPeople.java:94)
+	at br.com.akeel.crm.identity.FirstLoginLinkTest.whenTheEventCannotBeWrittenTheActivationIsNotKept(FirstLoginLinkTest.java:109)
+
+[ERROR] br.com.akeel.crm.identity.FirstLoginLinkTest.theNextLoginPublishesNoSecondEventAndOnlyMovesLastSeenAt -- Time elapsed: 0.083 s <<< FAILURE!
+java.lang.AssertionError: there is no app_user table to hold pessoa-1a33b682@akeel.com.br
+	at br.com.akeel.crm.support.CrmPeople.add(CrmPeople.java:94)
+	at br.com.akeel.crm.identity.FirstLoginLinkTest.theNextLoginPublishesNoSecondEventAndOnlyMovesLastSeenAt(FirstLoginLinkTest.java:83)
+
+[ERROR] br.com.akeel.crm.identity.FirstLoginLinkTest.theFirstLoginOfAnInvitedPersonLinksTheSubActivatesAndPublishesUserActivated -- Time elapsed: 0.070 s <<< FAILURE!
+java.lang.AssertionError: there is no app_user table to hold pessoa-2013f5f9@akeel.com.br
+	at br.com.akeel.crm.support.CrmPeople.add(CrmPeople.java:94)
+	at br.com.akeel.crm.identity.FirstLoginLinkTest.theFirstLoginOfAnInvitedPersonLinksTheSubActivatesAndPublishesUserActivated(FirstLoginLinkTest.java:57)
+
+[ERROR] br.com.akeel.crm.identity.FirstLoginLinkTest.withTheEventWritableTheSameSetupActivates -- Time elapsed: 0.751 s <<< FAILURE!
+java.lang.AssertionError: there is no app_user table to hold pessoa-6bd4367b@akeel.com.br
+	at br.com.akeel.crm.support.CrmPeople.add(CrmPeople.java:94)
+	at br.com.akeel.crm.identity.FirstLoginLinkTest.withTheEventWritableTheSameSetupActivates(FirstLoginLinkTest.java:136)
+
+[INFO] Running br.com.akeel.crm.identity.NoRoleAuthorizationTest
+2026-11-30T15:36:18.634Z  INFO 26898 --- [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.6.1 using Java 25.0.5.1 with PID 26898 (started by pedro in /Users/pedro/Desktop/crm-akeel/backend)
+2026-11-30T15:36:18.635Z  INFO 26898 --- [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-30T15:36:18.800Z  INFO 26898 --- [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 0 (http)
+2026-11-30T15:36:18.801Z  INFO 26898 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-30T15:36:18.801Z  INFO 26898 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-11-30T15:36:18.809Z  INFO 26898 --- [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 173 ms
+2026-11-30T15:36:18.881Z  INFO 26898 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-4 - Starting...
+2026-11-30T15:36:18.889Z  INFO 26898 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-4 - Added connection org.postgresql.jdbc.PgConnection@67a84d80
+2026-11-30T15:36:18.890Z  INFO 26898 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-4 - Start completed.
+2026-11-30T15:36:18.891Z  INFO 26898 --- [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:49890/test?loggerLevel=OFF (PostgreSQL 18.7)
+2026-11-30T15:36:18.901Z  INFO 26898 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 5 migrations (execution time 00:00.003s)
+2026-11-30T15:36:18.913Z  INFO 26898 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": 5
+2026-11-30T15:36:18.914Z  INFO 26898 --- [           main] o.f.core.internal.command.DbMigrate      : Schema "public" is up to date. No migration necessary.
+2026-11-30T15:36:18.973Z  INFO 26898 --- [           main] c.g.k.s.b.a.DbSchedulerAutoConfiguration : Creating db-scheduler using tasks from Spring context: [OneTimeTask name=system-mail, RecurringTask name=domain-events-relay, onComplete=OnCompleteReschedule with FixedDelay duration=PT1S, RecurringTask name=domain-events-resubmission, onComplete=OnCompleteReschedule with FixedDelay duration=PT1M]
+2026-11-30T15:36:18.974Z  INFO 26898 --- [           main] c.g.k.s.j.AutodetectJdbcCustomization    : Detected database PostgreSQL.
+2026-11-30T15:36:18.974Z  INFO 26898 --- [           main] c.g.k.s.j.AutodetectJdbcCustomization    : Using PostgreSQL jdbc-overrides.
+2026-11-30T15:36:18.974Z  INFO 26898 --- [           main] c.g.k.scheduler.SchedulerBuilder         : Creating scheduler with configuration: threads=10, pollInterval=1s, heartbeat=300s, enable-immediate-execution=false, enable-priority=false, table-name=scheduled_tasks, name=crm
+2026-11-30T15:36:18.974Z  INFO 26898 --- [           main] c.g.kagkarlsson.scheduler.Scheduler      : Using polling-strategy: type=FETCH, lowerLimit=0.5, upperLimit=3.0
+2026-11-30T15:36:19.094Z  INFO 26898 --- [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-11-30T15:36:19.115Z  INFO 26898 --- [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 49938 (http) with context path '/'
+2026-11-30T15:36:19.117Z  INFO 26898 --- [           main] o.s.s.config.TaskSchedulerRouter         : No TaskScheduler/ScheduledExecutorService bean found for scheduled processing
+2026-11-30T15:36:19.118Z  INFO 26898 --- [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.499 seconds (process running for 34.836)
+2026-11-30T15:36:19.118Z  WARN 26898 --- [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-11-30T15:36:19.214Z  INFO 26898 --- [o-auto-4-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-11-30T15:36:19.215Z  INFO 26898 --- [o-auto-4-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-11-30T15:36:19.216Z  INFO 26898 --- [o-auto-4-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-11-30T15:36:20.387Z  INFO 26898 --- [           main] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-11-30T15:36:20.389Z  INFO 26898 --- [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-11-30T15:36:20.392Z  INFO 26898 --- [           main] .s.m.e.c.DefaultEventPublicationRegistry : No publications outstanding!
+2026-11-30T15:36:20.393Z  INFO 26898 --- [           main] c.g.kagkarlsson.scheduler.Scheduler      : Shutting down Scheduler.
+2026-11-30T15:36:20.394Z  INFO 26898 --- [           main] c.github.kagkarlsson.scheduler.Executor  : Letting running executions finish. Will wait up to 2xPT30M.
+2026-11-30T15:36:20.394Z  INFO 26898 --- [           main] c.github.kagkarlsson.scheduler.Executor  : Scheduler stopped.
+2026-11-30T15:36:20.394Z  INFO 26898 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-4 - Shutdown initiated...
+2026-11-30T15:36:20.395Z  INFO 26898 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-4 - Shutdown completed.
+[ERROR] Tests run: 3, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 1.779 s <<< FAILURE! -- in br.com.akeel.crm.identity.NoRoleAuthorizationTest
+[ERROR] br.com.akeel.crm.identity.NoRoleAuthorizationTest.anAdministratorAndSomeoneWithoutGroupGetTheSameKindOfSessionAndNoRoleAuthority -- Time elapsed: 1.191 s <<< FAILURE!
+java.lang.AssertionError: 
+
+Expecting actual:
+  {"email"="diana.administradora@akeel.com.br", "name"="Diana Administradora"}
+to contain only following keys:
+  ["id", "name", "email", "is_admin", "time_zone"]
+but could not find the following keys:
+  ["id", "is_admin", "time_zone"]
+
+	at br.com.akeel.crm.identity.NoRoleAuthorizationTest.anAdministratorAndSomeoneWithoutGroupGetTheSameKindOfSessionAndNoRoleAuthority(NoRoleAuthorizationTest.java:63)
+
+[INFO] Running br.com.akeel.crm.identity.BffLoginTest
+2026-11-30T15:36:20.420Z  INFO 26898 --- [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.6.1 using Java 25.0.5.1 with PID 26898 (started by pedro in /Users/pedro/Desktop/crm-akeel/backend)
+2026-11-30T15:36:20.420Z  INFO 26898 --- [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-30T15:36:20.586Z  INFO 26898 --- [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 0 (http)
+2026-11-30T15:36:20.587Z  INFO 26898 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-30T15:36:20.587Z  INFO 26898 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-11-30T15:36:20.597Z  INFO 26898 --- [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 176 ms
+2026-11-30T15:36:20.682Z  INFO 26898 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-5 - Starting...
+2026-11-30T15:36:20.710Z  INFO 26898 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-5 - Added connection org.postgresql.jdbc.PgConnection@40f2b5ae
+2026-11-30T15:36:20.711Z  INFO 26898 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-5 - Start completed.
+2026-11-30T15:36:20.714Z  INFO 26898 --- [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:49890/test?loggerLevel=OFF (PostgreSQL 18.7)
+2026-11-30T15:36:20.726Z  INFO 26898 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 5 migrations (execution time 00:00.004s)
+2026-11-30T15:36:20.743Z  INFO 26898 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": 5
+2026-11-30T15:36:20.743Z  INFO 26898 --- [           main] o.f.core.internal.command.DbMigrate      : Schema "public" is up to date. No migration necessary.
+2026-11-30T15:36:20.864Z  INFO 26898 --- [           main] c.g.k.s.b.a.DbSchedulerAutoConfiguration : Creating db-scheduler using tasks from Spring context: [OneTimeTask name=system-mail, RecurringTask name=domain-events-relay, onComplete=OnCompleteReschedule with FixedDelay duration=PT1S, RecurringTask name=domain-events-resubmission, onComplete=OnCompleteReschedule with FixedDelay duration=PT1M]
+2026-11-30T15:36:20.865Z  INFO 26898 --- [           main] c.g.k.s.j.AutodetectJdbcCustomization    : Detected database PostgreSQL.
+2026-11-30T15:36:20.865Z  INFO 26898 --- [           main] c.g.k.s.j.AutodetectJdbcCustomization    : Using PostgreSQL jdbc-overrides.
+2026-11-30T15:36:20.865Z  INFO 26898 --- [           main] c.g.k.scheduler.SchedulerBuilder         : Creating scheduler with configuration: threads=10, pollInterval=1s, heartbeat=300s, enable-immediate-execution=false, enable-priority=false, table-name=scheduled_tasks, name=crm
+2026-11-30T15:36:20.866Z  INFO 26898 --- [           main] c.g.kagkarlsson.scheduler.Scheduler      : Using polling-strategy: type=FETCH, lowerLimit=0.5, upperLimit=3.0
+2026-11-30T15:36:20.979Z  INFO 26898 --- [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-11-30T15:36:20.997Z  INFO 26898 --- [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 49958 (http) with context path '/'
+2026-11-30T15:36:20.999Z  INFO 26898 --- [           main] o.s.s.config.TaskSchedulerRouter         : No TaskScheduler/ScheduledExecutorService bean found for scheduled processing
+2026-11-30T15:36:21.000Z  INFO 26898 --- [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.597 seconds (process running for 36.719)
+2026-11-30T15:36:21.001Z  WARN 26898 --- [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-11-30T15:36:21.011Z  INFO 26898 --- [o-auto-5-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-11-30T15:36:21.012Z  INFO 26898 --- [o-auto-5-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-11-30T15:36:21.012Z  INFO 26898 --- [o-auto-5-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
+2026-11-30T15:36:22.551Z  INFO 26898 --- [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.6.1 using Java 25.0.5.1 with PID 26898 (started by pedro in /Users/pedro/Desktop/crm-akeel/backend)
+2026-11-30T15:36:22.552Z  INFO 26898 --- [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-30T15:36:22.884Z  INFO 26898 --- [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 0 (http)
+2026-11-30T15:36:22.885Z  INFO 26898 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-30T15:36:22.886Z  INFO 26898 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-11-30T15:36:22.935Z  INFO 26898 --- [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 382 ms
+2026-11-30T15:36:23.042Z  INFO 26898 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-6 - Starting...
+2026-11-30T15:36:23.057Z  INFO 26898 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-6 - Added connection org.postgresql.jdbc.PgConnection@449145a3
+2026-11-30T15:36:23.058Z  INFO 26898 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-6 - Start completed.
+2026-11-30T15:36:23.059Z  INFO 26898 --- [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:49890/test?loggerLevel=OFF (PostgreSQL 18.7)
+2026-11-30T15:36:23.071Z  INFO 26898 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 5 migrations (execution time 00:00.004s)
+2026-11-30T15:36:23.087Z  INFO 26898 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": 5
+2026-11-30T15:36:23.087Z  INFO 26898 --- [           main] o.f.core.internal.command.DbMigrate      : Schema "public" is up to date. No migration necessary.
+2026-11-30T15:36:23.163Z  INFO 26898 --- [           main] c.g.k.s.b.a.DbSchedulerAutoConfiguration : Creating db-scheduler using tasks from Spring context: [OneTimeTask name=system-mail, RecurringTask name=domain-events-relay, onComplete=OnCompleteReschedule with FixedDelay duration=PT1S, RecurringTask name=domain-events-resubmission, onComplete=OnCompleteReschedule with FixedDelay duration=PT1M]
+2026-11-30T15:36:23.163Z  INFO 26898 --- [           main] c.g.k.s.j.AutodetectJdbcCustomization    : Detected database PostgreSQL.
+2026-11-30T15:36:23.164Z  INFO 26898 --- [           main] c.g.k.s.j.AutodetectJdbcCustomization    : Using PostgreSQL jdbc-overrides.
+2026-11-30T15:36:23.164Z  INFO 26898 --- [           main] c.g.k.scheduler.SchedulerBuilder         : Creating scheduler with configuration: threads=10, pollInterval=1s, heartbeat=300s, enable-immediate-execution=false, enable-priority=false, table-name=scheduled_tasks, name=crm
+2026-11-30T15:36:23.164Z  INFO 26898 --- [           main] c.g.kagkarlsson.scheduler.Scheduler      : Using polling-strategy: type=FETCH, lowerLimit=0.5, upperLimit=3.0
+2026-11-30T15:36:23.261Z  INFO 26898 --- [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-11-30T15:36:23.289Z  INFO 26898 --- [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 49991 (http) with context path '/'
+2026-11-30T15:36:23.291Z  INFO 26898 --- [           main] o.s.s.config.TaskSchedulerRouter         : No TaskScheduler/ScheduledExecutorService bean found for scheduled processing
+2026-11-30T15:36:23.294Z  INFO 26898 --- [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.756 seconds (process running for 39.012)
+2026-11-30T15:36:23.296Z  WARN 26898 --- [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-11-30T15:36:23.301Z  INFO 26898 --- [o-auto-6-exec-1] o.a.c.c.C.[Tomcat-1].[localhost].[/]     : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-11-30T15:36:23.301Z  INFO 26898 --- [o-auto-6-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-11-30T15:36:23.302Z  INFO 26898 --- [o-auto-6-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-11-30T15:36:23.457Z  INFO 26898 --- [           main] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-11-30T15:36:23.460Z  INFO 26898 --- [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-11-30T15:36:23.467Z  INFO 26898 --- [           main] .s.m.e.c.DefaultEventPublicationRegistry : No publications outstanding!
+2026-11-30T15:36:23.469Z  INFO 26898 --- [           main] c.g.kagkarlsson.scheduler.Scheduler      : Shutting down Scheduler.
+2026-11-30T15:36:23.469Z  INFO 26898 --- [           main] c.github.kagkarlsson.scheduler.Executor  : Letting running executions finish. Will wait up to 2xPT30M.
+2026-11-30T15:36:23.469Z  INFO 26898 --- [           main] c.github.kagkarlsson.scheduler.Executor  : Scheduler stopped.
+2026-11-30T15:36:23.470Z  INFO 26898 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-6 - Shutdown initiated...
+2026-11-30T15:36:23.514Z  INFO 26898 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-6 - Shutdown completed.
+2026-11-30T15:36:23.516Z  INFO 26898 --- [           main] o.apache.catalina.core.StandardService   : Stopping service [Tomcat]
+2026-11-30T15:36:23.516Z  INFO 26898 --- [           main] o.a.c.c.C.[Tomcat-1].[localhost].[/]     : Destroying Spring FrameworkServlet 'dispatcherServlet'
+2026-11-30T15:36:23.542Z  INFO 26898 --- [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.6.1 using Java 25.0.5.1 with PID 26898 (started by pedro in /Users/pedro/Desktop/crm-akeel/backend)
+2026-11-30T15:36:23.543Z  INFO 26898 --- [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-30T15:36:23.724Z  INFO 26898 --- [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 0 (http)
+2026-11-30T15:36:23.725Z  INFO 26898 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-30T15:36:23.725Z  INFO 26898 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-11-30T15:36:23.733Z  INFO 26898 --- [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 189 ms
+2026-11-30T15:36:23.827Z  WARN 26898 --- [           main] ConfigServletWebServerApplicationContext : Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'securityFilterChain' defined in class path resource [br/com/akeel/crm/identity/SecurityConfig.class]: Unsatisfied dependency expressed through method 'securityFilterChain' parameter 0: Error creating bean with name 'org.springframework.security.config.annotation.web.configuration.HttpSecurityConfiguration': Unsatisfied dependency expressed through method 'setContentNegotiationStrategy' parameter 0: Error creating bean with name 'org.springframework.boot.webmvc.autoconfigure.WebMvcAutoConfiguration$EnableWebMvcConfiguration': Unsatisfied dependency expressed through method 'setConfigurers' parameter 0: Error creating bean with name 'org.springframework.security.config.annotation.web.configuration.OAuth2ClientConfiguration$OAuth2ClientWebMvcSecurityConfiguration': Failed to instantiate [org.springframework.security.config.annotation.web.configuration.OAuth2ClientConfiguration$OAuth2ClientWebMvcSecurityConfiguration]: Constructor threw exception
+2026-11-30T15:36:23.828Z  INFO 26898 --- [           main] o.apache.catalina.core.StandardService   : Stopping service [Tomcat]
+2026-11-30T15:36:23.832Z  INFO 26898 --- [           main] .s.b.a.l.ConditionEvaluationReportLogger : 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2026-11-30T15:36:23.843Z ERROR 26898 --- [           main] o.s.boot.SpringApplication               : Application run failed
+
+org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'securityFilterChain' defined in class path resource [br/com/akeel/crm/identity/SecurityConfig.class]: Unsatisfied dependency expressed through method 'securityFilterChain' parameter 0: Error creating bean with name 'org.springframework.security.config.annotation.web.configuration.HttpSecurityConfiguration': Unsatisfied dependency expressed through method 'setContentNegotiationStrategy' parameter 0: Error creating bean with name 'org.springframework.boot.webmvc.autoconfigure.WebMvcAutoConfiguration$EnableWebMvcConfiguration': Unsatisfied dependency expressed through method 'setConfigurers' parameter 0: Error creating bean with name 'org.springframework.security.config.annotation.web.configuration.OAuth2ClientConfiguration$OAuth2ClientWebMvcSecurityConfiguration': Failed to instantiate [org.springframework.security.config.annotation.web.configuration.OAuth2ClientConfiguration$OAuth2ClientWebMvcSecurityConfiguration]: Constructor threw exception
+	at org.springframework.beans.factory.support.ConstructorResolver.createArgumentArray(ConstructorResolver.java:804) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiateUsingFactoryMethod(ConstructorResolver.java:546) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.instantiateUsingFactoryMethod(AbstractAutowireCapableBeanFactory.java:1358) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1190) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:563) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:523) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:346) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:371) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:344) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:198) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.instantiateSingleton(DefaultListableBeanFactory.java:1222) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.preInstantiateSingleton(DefaultListableBeanFactory.java:1188) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.preInstantiateSingletons(DefaultListableBeanFactory.java:1118) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:995) ~[spring-context-7.1.0.jar:7.1.0]
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:622) ~[spring-context-7.1.0.jar:7.1.0]
+	at org.springframework.boot.web.server.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:131) ~[spring-boot-web-server-4.2.0.jar:4.2.0]
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:742) ~[spring-boot-4.2.0.jar:4.2.0]
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:431) ~[spring-boot-4.2.0.jar:4.2.0]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:309) ~[spring-boot-4.2.0.jar:4.2.0]
+	at org.springframework.boot.builder.SpringApplicationBuilder.run(SpringApplicationBuilder.java:142) ~[spring-boot-4.2.0.jar:4.2.0]
+	at br.com.akeel.crm.support.CrmInstance.start(CrmInstance.java:86) ~[test-classes/:na]
+	at br.com.akeel.crm.identity.BffLoginTest.theRealmComesFromConfigurationAndAnotherNameDoesNotLogIn(BffLoginTest.java:259) ~[test-classes/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[na:na]
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:700) ~[junit-platform-commons-6.1.3.jar:6.1.3]
+	at org.junit.platform.commons.support.ReflectionSupport.invokeMethod(ReflectionSupport.java:528) ~[junit-platform-commons-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.support.MethodReflectionUtils.invoke(MethodReflectionUtils.java:53) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:61) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:124) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:163) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:148) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:124) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:105) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:99) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:66) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:47) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:39) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:104) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:98) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invokeVoid(InterceptingExecutableInvoker.java:71) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$0(TestMethodTestDescriptor.java:219) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:215) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:157) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:70) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:176) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:139) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604) ~[na:na]
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:139) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604) ~[na:na]
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:139) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:36) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:52) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:58) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.executeEngine(EngineExecutionOrchestrator.java:256) ~[junit-platform-launcher-6.1.3.jar:6.1.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.failOrExecuteEngine(EngineExecutionOrchestrator.java:228) ~[junit-platform-launcher-6.1.3.jar:6.1.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:189) ~[junit-platform-launcher-6.1.3.jar:6.1.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:109) ~[junit-platform-launcher-6.1.3.jar:6.1.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:66) ~[junit-platform-launcher-6.1.3.jar:6.1.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:168) ~[junit-platform-launcher-6.1.3.jar:6.1.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:65) ~[junit-platform-launcher-6.1.3.jar:6.1.3]
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:137) ~[junit-platform-launcher-6.1.3.jar:6.1.3]
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:126) ~[junit-platform-launcher-6.1.3.jar:6.1.3]
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:71) ~[junit-platform-launcher-6.1.3.jar:6.1.3]
+	at org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$2(InterceptingLauncher.java:66) ~[junit-platform-launcher-6.1.3.jar:6.1.3]
+	at org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25) ~[junit-platform-launcher-6.1.3.jar:6.1.3]
+	at org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:65) ~[junit-platform-launcher-6.1.3.jar:6.1.3]
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:71) ~[junit-platform-launcher-6.1.3.jar:6.1.3]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[na:na]
+	at org.apache.maven.surefire.api.util.ReflectionUtils.invokeMethodWithArray(ReflectionUtils.java:125) ~[surefire-api-3.6.1.jar:3.6.1]
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.executeWithCancellationToken(LauncherAdapter.java:68) ~[surefire-junit-platform-3.6.1.jar:3.6.1]
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.execute(LauncherAdapter.java:54) ~[surefire-junit-platform-3.6.1.jar:3.6.1]
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:334) ~[surefire-junit-platform-3.6.1.jar:3.6.1]
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:304) ~[surefire-junit-platform-3.6.1.jar:3.6.1]
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:251) ~[surefire-junit-platform-3.6.1.jar:3.6.1]
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:409) ~[surefire-booter-3.6.1.jar:3.6.1]
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:190) ~[surefire-booter-3.6.1.jar:3.6.1]
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:547) ~[surefire-booter-3.6.1.jar:3.6.1]
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:535) ~[surefire-booter-3.6.1.jar:3.6.1]
+Caused by: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'org.springframework.security.config.annotation.web.configuration.HttpSecurityConfiguration': Unsatisfied dependency expressed through method 'setContentNegotiationStrategy' parameter 0: Error creating bean with name 'org.springframework.boot.webmvc.autoconfigure.WebMvcAutoConfiguration$EnableWebMvcConfiguration': Unsatisfied dependency expressed through method 'setConfigurers' parameter 0: Error creating bean with name 'org.springframework.security.config.annotation.web.configuration.OAuth2ClientConfiguration$OAuth2ClientWebMvcSecurityConfiguration': Failed to instantiate [org.springframework.security.config.annotation.web.configuration.OAuth2ClientConfiguration$OAuth2ClientWebMvcSecurityConfiguration]: Constructor threw exception
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredMethodElement.resolveMethodArguments(AutowiredAnnotationBeanPostProcessor.java:872) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredMethodElement.inject(AutowiredAnnotationBeanPostProcessor.java:827) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.annotation.InjectionMetadata.inject(InjectionMetadata.java:146) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor.postProcessProperties(AutowiredAnnotationBeanPostProcessor.java:493) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.populateBean(AbstractAutowireCapableBeanFactory.java:1442) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:600) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:523) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:346) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:371) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:344) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:198) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiateUsingFactoryMethod(ConstructorResolver.java:413) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.instantiateUsingFactoryMethod(AbstractAutowireCapableBeanFactory.java:1358) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1190) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:563) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:523) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:364) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:203) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.config.DependencyDescriptor.resolveCandidate(DependencyDescriptor.java:229) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doResolveDependency(DefaultListableBeanFactory.java:1768) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveDependency(DefaultListableBeanFactory.java:1657) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.ConstructorResolver.resolveAutowiredArgument(ConstructorResolver.java:912) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.ConstructorResolver.createArgumentArray(ConstructorResolver.java:791) ~[spring-beans-7.1.0.jar:7.1.0]
+	... 102 common frames omitted
+Caused by: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'org.springframework.boot.webmvc.autoconfigure.WebMvcAutoConfiguration$EnableWebMvcConfiguration': Unsatisfied dependency expressed through method 'setConfigurers' parameter 0: Error creating bean with name 'org.springframework.security.config.annotation.web.configuration.OAuth2ClientConfiguration$OAuth2ClientWebMvcSecurityConfiguration': Failed to instantiate [org.springframework.security.config.annotation.web.configuration.OAuth2ClientConfiguration$OAuth2ClientWebMvcSecurityConfiguration]: Constructor threw exception
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredMethodElement.resolveMethodArguments(AutowiredAnnotationBeanPostProcessor.java:872) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredMethodElement.inject(AutowiredAnnotationBeanPostProcessor.java:827) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.annotation.InjectionMetadata.inject(InjectionMetadata.java:146) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor.postProcessProperties(AutowiredAnnotationBeanPostProcessor.java:493) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.populateBean(AbstractAutowireCapableBeanFactory.java:1442) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:600) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:523) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:346) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:371) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:344) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:198) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiateUsingFactoryMethod(ConstructorResolver.java:413) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.instantiateUsingFactoryMethod(AbstractAutowireCapableBeanFactory.java:1358) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1190) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:563) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:523) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:346) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:371) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:344) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:203) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.config.DependencyDescriptor.resolveCandidate(DependencyDescriptor.java:229) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doResolveDependency(DefaultListableBeanFactory.java:1768) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveDependency(DefaultListableBeanFactory.java:1657) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredMethodElement.resolveMethodArguments(AutowiredAnnotationBeanPostProcessor.java:864) ~[spring-beans-7.1.0.jar:7.1.0]
+	... 124 common frames omitted
+Caused by: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'org.springframework.security.config.annotation.web.configuration.OAuth2ClientConfiguration$OAuth2ClientWebMvcSecurityConfiguration': Failed to instantiate [org.springframework.security.config.annotation.web.configuration.OAuth2ClientConfiguration$OAuth2ClientWebMvcSecurityConfiguration]: Constructor threw exception
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiate(ConstructorResolver.java:321) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.ConstructorResolver.autowireConstructor(ConstructorResolver.java:309) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.autowireConstructor(AbstractAutowireCapableBeanFactory.java:1378) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1217) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:563) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:523) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:346) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:371) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:344) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:203) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.config.DependencyDescriptor.resolveCandidate(DependencyDescriptor.java:229) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.addCandidateEntry(DefaultListableBeanFactory.java:2014) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.findAutowireCandidates(DefaultListableBeanFactory.java:1977) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveMultipleBeanCollection(DefaultListableBeanFactory.java:1869) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveMultipleBeans(DefaultListableBeanFactory.java:1839) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doResolveDependency(DefaultListableBeanFactory.java:1717) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveDependency(DefaultListableBeanFactory.java:1657) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredMethodElement.resolveMethodArguments(AutowiredAnnotationBeanPostProcessor.java:864) ~[spring-beans-7.1.0.jar:7.1.0]
+	... 147 common frames omitted
+Caused by: org.springframework.beans.BeanInstantiationException: Failed to instantiate [org.springframework.security.config.annotation.web.configuration.OAuth2ClientConfiguration$OAuth2ClientWebMvcSecurityConfiguration]: Constructor threw exception
+	at org.springframework.beans.BeanUtils.instantiateClass(BeanUtils.java:220) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.instantiate(SimpleInstantiationStrategy.java:129) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiate(ConstructorResolver.java:318) ~[spring-beans-7.1.0.jar:7.1.0]
+	... 164 common frames omitted
+Caused by: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'OAuth2AuthorizedClientManager': Failed to instantiate [org.springframework.security.oauth2.client.OAuth2AuthorizedClientManager]: Factory method 'getAuthorizedClientManager' threw exception with message: Error creating bean with name 'clientRegistrationRepository' defined in class path resource [org/springframework/boot/security/oauth2/client/autoconfigure/OAuth2ClientConfigurations$ClientRegistrationRepositoryConfiguration.class]: Failed to instantiate [org.springframework.security.oauth2.client.registration.InMemoryClientRegistrationRepository]: Factory method 'clientRegistrationRepository' threw exception with message: Unable to resolve Configuration with the provided Issuer of "http://localhost:49835/realms/realm-que-nao-existe", errors: [404 Not Found on GET request for "http://localhost:49835/realms/realm-que-nao-existe/.well-known/openid-configuration": "{"error":"Realm does not exist"}", 404 Not Found on GET request for "http://localhost:49835/.well-known/openid-configuration/realms/realm-que-nao-existe": "{"error":"HTTP 404 Not Found"}", 404 Not Found on GET request for "http://localhost:49835/.well-known/oauth-authorization-server/realms/realm-que-nao-existe": "{"error":"Realm does not exist"}"]
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiate(ConstructorResolver.java:657) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiateUsingFactoryMethod(ConstructorResolver.java:489) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.instantiateUsingFactoryMethod(AbstractAutowireCapableBeanFactory.java:1358) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1190) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:563) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:523) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:346) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:371) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:344) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:203) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.config.DependencyDescriptor.resolveCandidate(DependencyDescriptor.java:229) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doResolveDependency(DefaultListableBeanFactory.java:1768) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory$DependencyObjectProvider.getIfUnique(DefaultListableBeanFactory.java:2617) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.security.config.annotation.web.configuration.OAuth2ClientConfiguration$OAuth2ClientWebMvcSecurityConfiguration.<init>(OAuth2ClientConfiguration.java:131) ~[spring-security-config-7.2.0.jar:7.2.0]
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62) ~[na:na]
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:499) ~[na:na]
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:483) ~[na:na]
+	at org.springframework.beans.BeanUtils.instantiateClass(BeanUtils.java:207) ~[spring-beans-7.1.0.jar:7.1.0]
+	... 166 common frames omitted
+Caused by: org.springframework.beans.BeanInstantiationException: Failed to instantiate [org.springframework.security.oauth2.client.OAuth2AuthorizedClientManager]: Factory method 'getAuthorizedClientManager' threw exception with message: Error creating bean with name 'clientRegistrationRepository' defined in class path resource [org/springframework/boot/security/oauth2/client/autoconfigure/OAuth2ClientConfigurations$ClientRegistrationRepositoryConfiguration.class]: Failed to instantiate [org.springframework.security.oauth2.client.registration.InMemoryClientRegistrationRepository]: Factory method 'clientRegistrationRepository' threw exception with message: Unable to resolve Configuration with the provided Issuer of "http://localhost:49835/realms/realm-que-nao-existe", errors: [404 Not Found on GET request for "http://localhost:49835/realms/realm-que-nao-existe/.well-known/openid-configuration": "{"error":"Realm does not exist"}", 404 Not Found on GET request for "http://localhost:49835/.well-known/openid-configuration/realms/realm-que-nao-existe": "{"error":"HTTP 404 Not Found"}", 404 Not Found on GET request for "http://localhost:49835/.well-known/oauth-authorization-server/realms/realm-que-nao-existe": "{"error":"Realm does not exist"}"]
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.lambda$instantiate$0(SimpleInstantiationStrategy.java:183) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.instantiateWithFactoryMethod(SimpleInstantiationStrategy.java:72) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.instantiate(SimpleInstantiationStrategy.java:152) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiate(ConstructorResolver.java:653) ~[spring-beans-7.1.0.jar:7.1.0]
+	... 183 common frames omitted
+Caused by: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'clientRegistrationRepository' defined in class path resource [org/springframework/boot/security/oauth2/client/autoconfigure/OAuth2ClientConfigurations$ClientRegistrationRepositoryConfiguration.class]: Failed to instantiate [org.springframework.security.oauth2.client.registration.InMemoryClientRegistrationRepository]: Factory method 'clientRegistrationRepository' threw exception with message: Unable to resolve Configuration with the provided Issuer of "http://localhost:49835/realms/realm-que-nao-existe", errors: [404 Not Found on GET request for "http://localhost:49835/realms/realm-que-nao-existe/.well-known/openid-configuration": "{"error":"Realm does not exist"}", 404 Not Found on GET request for "http://localhost:49835/.well-known/openid-configuration/realms/realm-que-nao-existe": "{"error":"HTTP 404 Not Found"}", 404 Not Found on GET request for "http://localhost:49835/.well-known/oauth-authorization-server/realms/realm-que-nao-existe": "{"error":"Realm does not exist"}"]
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiate(ConstructorResolver.java:657) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiateUsingFactoryMethod(ConstructorResolver.java:645) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.instantiateUsingFactoryMethod(AbstractAutowireCapableBeanFactory.java:1358) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1190) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:563) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:523) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:346) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:371) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:344) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:203) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.getBeansOfType(DefaultListableBeanFactory.java:737) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.BeanFactoryUtils.beansOfTypeIncludingAncestors(BeanFactoryUtils.java:373) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.BeanFactoryUtils.beanOfTypeIncludingAncestors(BeanFactoryUtils.java:451) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.security.config.annotation.web.configuration.OAuth2ClientConfiguration$OAuth2AuthorizedClientManagerRegistrar.getAuthorizedClientManager(OAuth2ClientConfiguration.java:223) ~[spring-security-config-7.2.0.jar:7.2.0]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[na:na]
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.lambda$instantiate$0(SimpleInstantiationStrategy.java:155) ~[spring-beans-7.1.0.jar:7.1.0]
+	... 186 common frames omitted
+Caused by: org.springframework.beans.BeanInstantiationException: Failed to instantiate [org.springframework.security.oauth2.client.registration.InMemoryClientRegistrationRepository]: Factory method 'clientRegistrationRepository' threw exception with message: Unable to resolve Configuration with the provided Issuer of "http://localhost:49835/realms/realm-que-nao-existe", errors: [404 Not Found on GET request for "http://localhost:49835/realms/realm-que-nao-existe/.well-known/openid-configuration": "{"error":"Realm does not exist"}", 404 Not Found on GET request for "http://localhost:49835/.well-known/openid-configuration/realms/realm-que-nao-existe": "{"error":"HTTP 404 Not Found"}", 404 Not Found on GET request for "http://localhost:49835/.well-known/oauth-authorization-server/realms/realm-que-nao-existe": "{"error":"Realm does not exist"}"]
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.lambda$instantiate$0(SimpleInstantiationStrategy.java:183) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.instantiateWithFactoryMethod(SimpleInstantiationStrategy.java:72) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.instantiate(SimpleInstantiationStrategy.java:152) ~[spring-beans-7.1.0.jar:7.1.0]
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiate(ConstructorResolver.java:653) ~[spring-beans-7.1.0.jar:7.1.0]
+	... 202 common frames omitted
+Caused by: java.lang.IllegalArgumentException: Unable to resolve Configuration with the provided Issuer of "http://localhost:49835/realms/realm-que-nao-existe", errors: [404 Not Found on GET request for "http://localhost:49835/realms/realm-que-nao-existe/.well-known/openid-configuration": "{"error":"Realm does not exist"}", 404 Not Found on GET request for "http://localhost:49835/.well-known/openid-configuration/realms/realm-que-nao-existe": "{"error":"HTTP 404 Not Found"}", 404 Not Found on GET request for "http://localhost:49835/.well-known/oauth-authorization-server/realms/realm-que-nao-existe": "{"error":"Realm does not exist"}"]
+	at org.springframework.security.oauth2.client.registration.ClientRegistrations.getBuilder(ClientRegistrations.java:294) ~[spring-security-oauth2-client-7.2.0.jar:7.2.0]
+	at org.springframework.security.oauth2.client.registration.ClientRegistrations.fromIssuerLocation(ClientRegistrations.java:195) ~[spring-security-oauth2-client-7.2.0.jar:7.2.0]
+	at org.springframework.boot.security.oauth2.client.autoconfigure.OAuth2ClientPropertiesMapper.getBuilderFromIssuerIfPossible(OAuth2ClientPropertiesMapper.java:87) ~[spring-boot-security-oauth2-client-4.2.0.jar:4.2.0]
+	at org.springframework.boot.security.oauth2.client.autoconfigure.OAuth2ClientPropertiesMapper.getClientRegistration(OAuth2ClientPropertiesMapper.java:61) ~[spring-boot-security-oauth2-client-4.2.0.jar:4.2.0]
+	at org.springframework.boot.security.oauth2.client.autoconfigure.OAuth2ClientPropertiesMapper.lambda$asClientRegistrations$0(OAuth2ClientPropertiesMapper.java:55) ~[spring-boot-security-oauth2-client-4.2.0.jar:4.2.0]
+	at java.base/java.util.LinkedHashMap.forEach(LinkedHashMap.java:987) ~[na:na]
+	at org.springframework.boot.security.oauth2.client.autoconfigure.OAuth2ClientPropertiesMapper.asClientRegistrations(OAuth2ClientPropertiesMapper.java:54) ~[spring-boot-security-oauth2-client-4.2.0.jar:4.2.0]
+	at org.springframework.boot.security.oauth2.client.autoconfigure.OAuth2ClientConfigurations$ClientRegistrationRepositoryConfiguration.clientRegistrationRepository(OAuth2ClientConfigurations.java:38) ~[spring-boot-security-oauth2-client-4.2.0.jar:4.2.0]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[na:na]
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.lambda$instantiate$0(SimpleInstantiationStrategy.java:155) ~[spring-beans-7.1.0.jar:7.1.0]
+	... 205 common frames omitted
+
+2026-11-30T15:36:24.044Z  INFO 26898 --- [           main] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-11-30T15:36:24.047Z  INFO 26898 --- [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-11-30T15:36:24.052Z  INFO 26898 --- [           main] .s.m.e.c.DefaultEventPublicationRegistry : No publications outstanding!
+2026-11-30T15:36:24.060Z  INFO 26898 --- [           main] c.g.kagkarlsson.scheduler.Scheduler      : Shutting down Scheduler.
+2026-11-30T15:36:24.061Z  INFO 26898 --- [           main] c.github.kagkarlsson.scheduler.Executor  : Letting running executions finish. Will wait up to 2xPT30M.
+2026-11-30T15:36:24.061Z  INFO 26898 --- [           main] c.github.kagkarlsson.scheduler.Executor  : Scheduler stopped.
+2026-11-30T15:36:24.062Z  INFO 26898 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-5 - Shutdown initiated...
+2026-11-30T15:36:24.063Z  INFO 26898 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-5 - Shutdown completed.
+[ERROR] Tests run: 12, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 3.668 s <<< FAILURE! -- in br.com.akeel.crm.identity.BffLoginTest
+[ERROR] br.com.akeel.crm.identity.BffLoginTest.aVerifiedAkeelUserLandsOnTheSpaWithOnlyAHardenedSessionCookie -- Time elapsed: 0.127 s <<< FAILURE!
+java.lang.AssertionError: 
+
+Expecting actual:
+  {"email"="ana.vendedora@akeel.com.br", "name"="Ana Vendedora"}
+to contain only following keys:
+  ["id", "name", "email", "is_admin", "time_zone"]
+but could not find the following keys:
+  ["id", "is_admin", "time_zone"]
+
+	at br.com.akeel.crm.identity.BffLoginTest.aVerifiedAkeelUserLandsOnTheSpaWithOnlyAHardenedSessionCookie(BffLoginTest.java:77)
+
+[INFO] Running br.com.akeel.crm.identity.FirstAdministratorTest
+2026-11-30T15:36:24.226Z  INFO 26898 --- [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.6.1 using Java 25.0.5.1 with PID 26898 (started by pedro in /Users/pedro/Desktop/crm-akeel/backend)
+2026-11-30T15:36:24.226Z  INFO 26898 --- [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-30T15:36:24.419Z  INFO 26898 --- [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 0 (http)
+2026-11-30T15:36:24.420Z  INFO 26898 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-30T15:36:24.421Z  INFO 26898 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-11-30T15:36:24.434Z  INFO 26898 --- [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 206 ms
+2026-11-30T15:36:24.572Z  INFO 26898 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-7 - Starting...
+2026-11-30T15:36:24.584Z  INFO 26898 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-7 - Added connection org.postgresql.jdbc.PgConnection@67b8b68b
+2026-11-30T15:36:24.585Z  INFO 26898 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-7 - Start completed.
+2026-11-30T15:36:24.586Z  INFO 26898 --- [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:49890/crm_ef7502bbeed0488f8c13134d23d9f27d (PostgreSQL 18.7)
+2026-11-30T15:36:24.601Z  INFO 26898 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-11-30T15:36:24.603Z  INFO 26898 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 5 migrations (execution time 00:00.006s)
+2026-11-30T15:36:24.612Z  INFO 26898 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-11-30T15:36:24.632Z  INFO 26898 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-11-30T15:36:24.636Z  INFO 26898 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - extensions"
+2026-11-30T15:36:24.661Z  INFO 26898 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - spring session"
+2026-11-30T15:36:24.675Z  INFO 26898 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "3 - scheduled tasks"
+2026-11-30T15:36:24.699Z  INFO 26898 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "4 - mail delivery"
+2026-11-30T15:36:24.712Z  INFO 26898 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "5 - domain events"
+2026-11-30T15:36:24.724Z  INFO 26898 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 5 migrations to schema "public", now at version v5 (execution time 00:00.049s)
+2026-11-30T15:36:24.792Z  INFO 26898 --- [           main] c.g.k.s.b.a.DbSchedulerAutoConfiguration : Creating db-scheduler using tasks from Spring context: [OneTimeTask name=system-mail, RecurringTask name=domain-events-relay, onComplete=OnCompleteReschedule with FixedDelay duration=PT1S, RecurringTask name=domain-events-resubmission, onComplete=OnCompleteReschedule with FixedDelay duration=PT1M]
+2026-11-30T15:36:24.793Z  INFO 26898 --- [           main] c.g.k.s.j.AutodetectJdbcCustomization    : Detected database PostgreSQL.
+2026-11-30T15:36:24.793Z  INFO 26898 --- [           main] c.g.k.s.j.AutodetectJdbcCustomization    : Using PostgreSQL jdbc-overrides.
+2026-11-30T15:36:24.793Z  INFO 26898 --- [           main] c.g.k.scheduler.SchedulerBuilder         : Creating scheduler with configuration: threads=10, pollInterval=1s, heartbeat=300s, enable-immediate-execution=false, enable-priority=false, table-name=scheduled_tasks, name=crm
+2026-11-30T15:36:24.793Z  INFO 26898 --- [           main] c.g.kagkarlsson.scheduler.Scheduler      : Using polling-strategy: type=FETCH, lowerLimit=0.5, upperLimit=3.0
+2026-11-30T15:36:24.871Z  INFO 26898 --- [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-11-30T15:36:24.892Z  INFO 26898 --- [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 50010 (http) with context path '/'
+2026-11-30T15:36:24.894Z  INFO 26898 --- [           main] o.s.s.config.TaskSchedulerRouter         : No TaskScheduler/ScheduledExecutorService bean found for scheduled processing
+2026-11-30T15:36:24.896Z  INFO 26898 --- [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.685 seconds (process running for 40.614)
+2026-11-30T15:36:24.896Z  WARN 26898 --- [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-11-30T15:36:24.898Z  INFO 26898 --- [           main] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-11-30T15:36:24.899Z  INFO 26898 --- [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-11-30T15:36:24.903Z  INFO 26898 --- [           main] .s.m.e.c.DefaultEventPublicationRegistry : No publications outstanding!
+2026-11-30T15:36:24.903Z  INFO 26898 --- [           main] c.g.kagkarlsson.scheduler.Scheduler      : Shutting down Scheduler.
+2026-11-30T15:36:24.904Z  INFO 26898 --- [           main] c.github.kagkarlsson.scheduler.Executor  : Letting running executions finish. Will wait up to 2xPT30M.
+2026-11-30T15:36:24.904Z  INFO 26898 --- [           main] c.github.kagkarlsson.scheduler.Executor  : Scheduler stopped.
+2026-11-30T15:36:24.904Z  INFO 26898 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-7 - Shutdown initiated...
+2026-11-30T15:36:24.940Z  INFO 26898 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-7 - Shutdown completed.
+2026-11-30T15:36:25.037Z  INFO 26898 --- [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.6.1 using Java 25.0.5.1 with PID 26898 (started by pedro in /Users/pedro/Desktop/crm-akeel/backend)
+2026-11-30T15:36:25.037Z  INFO 26898 --- [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-30T15:36:25.287Z  INFO 26898 --- [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 0 (http)
+2026-11-30T15:36:25.288Z  INFO 26898 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-30T15:36:25.288Z  INFO 26898 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-11-30T15:36:25.313Z  INFO 26898 --- [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 275 ms
+2026-11-30T15:36:25.452Z  INFO 26898 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-8 - Starting...
+2026-11-30T15:36:25.476Z  INFO 26898 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-8 - Added connection org.postgresql.jdbc.PgConnection@2ada96fd
+2026-11-30T15:36:25.476Z  INFO 26898 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-8 - Start completed.
+2026-11-30T15:36:25.480Z  INFO 26898 --- [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:49890/crm_cde1805ba933434bac76b8600169e7b4 (PostgreSQL 18.7)
+2026-11-30T15:36:25.498Z  INFO 26898 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-11-30T15:36:25.499Z  INFO 26898 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 5 migrations (execution time 00:00.006s)
+2026-11-30T15:36:25.510Z  INFO 26898 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-11-30T15:36:25.544Z  INFO 26898 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-11-30T15:36:25.548Z  INFO 26898 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - extensions"
+2026-11-30T15:36:25.582Z  INFO 26898 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - spring session"
+2026-11-30T15:36:25.598Z  INFO 26898 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "3 - scheduled tasks"
+2026-11-30T15:36:25.610Z  INFO 26898 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "4 - mail delivery"
+2026-11-30T15:36:25.622Z  INFO 26898 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "5 - domain events"
+2026-11-30T15:36:25.634Z  INFO 26898 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 5 migrations to schema "public", now at version v5 (execution time 00:00.051s)
+2026-11-30T15:36:25.697Z  INFO 26898 --- [           main] c.g.k.s.b.a.DbSchedulerAutoConfiguration : Creating db-scheduler using tasks from Spring context: [OneTimeTask name=system-mail, RecurringTask name=domain-events-relay, onComplete=OnCompleteReschedule with FixedDelay duration=PT1S, RecurringTask name=domain-events-resubmission, onComplete=OnCompleteReschedule with FixedDelay duration=PT1M]
+2026-11-30T15:36:25.697Z  INFO 26898 --- [           main] c.g.k.s.j.AutodetectJdbcCustomization    : Detected database PostgreSQL.
+2026-11-30T15:36:25.697Z  INFO 26898 --- [           main] c.g.k.s.j.AutodetectJdbcCustomization    : Using PostgreSQL jdbc-overrides.
+2026-11-30T15:36:25.697Z  INFO 26898 --- [           main] c.g.k.scheduler.SchedulerBuilder         : Creating scheduler with configuration: threads=10, pollInterval=1s, heartbeat=300s, enable-immediate-execution=false, enable-priority=false, table-name=scheduled_tasks, name=crm
+2026-11-30T15:36:25.697Z  INFO 26898 --- [           main] c.g.kagkarlsson.scheduler.Scheduler      : Using polling-strategy: type=FETCH, lowerLimit=0.5, upperLimit=3.0
+2026-11-30T15:36:25.773Z  INFO 26898 --- [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-11-30T15:36:25.793Z  INFO 26898 --- [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 50022 (http) with context path '/'
+2026-11-30T15:36:25.796Z  INFO 26898 --- [           main] o.s.s.config.TaskSchedulerRouter         : No TaskScheduler/ScheduledExecutorService bean found for scheduled processing
+2026-11-30T15:36:25.798Z  INFO 26898 --- [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.772 seconds (process running for 41.516)
+2026-11-30T15:36:25.798Z  WARN 26898 --- [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-11-30T15:36:25.799Z  INFO 26898 --- [           main] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-11-30T15:36:25.801Z  INFO 26898 --- [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-11-30T15:36:25.805Z  INFO 26898 --- [           main] .s.m.e.c.DefaultEventPublicationRegistry : No publications outstanding!
+2026-11-30T15:36:25.806Z  INFO 26898 --- [           main] c.g.kagkarlsson.scheduler.Scheduler      : Shutting down Scheduler.
+2026-11-30T15:36:25.806Z  INFO 26898 --- [           main] c.github.kagkarlsson.scheduler.Executor  : Letting running executions finish. Will wait up to 2xPT30M.
+2026-11-30T15:36:25.806Z  INFO 26898 --- [           main] c.github.kagkarlsson.scheduler.Executor  : Scheduler stopped.
+2026-11-30T15:36:25.806Z  INFO 26898 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-8 - Shutdown initiated...
+2026-11-30T15:36:25.840Z  INFO 26898 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-8 - Shutdown completed.
+2026-11-30T15:36:25.923Z  INFO 26898 --- [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.6.1 using Java 25.0.5.1 with PID 26898 (started by pedro in /Users/pedro/Desktop/crm-akeel/backend)
+2026-11-30T15:36:25.923Z  INFO 26898 --- [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-30T15:36:26.101Z  INFO 26898 --- [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 0 (http)
+2026-11-30T15:36:26.101Z  INFO 26898 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-30T15:36:26.102Z  INFO 26898 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-11-30T15:36:26.114Z  INFO 26898 --- [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 190 ms
+2026-11-30T15:36:26.255Z  INFO 26898 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-9 - Starting...
+2026-11-30T15:36:26.317Z  INFO 26898 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-9 - Added connection org.postgresql.jdbc.PgConnection@61a045c5
+2026-11-30T15:36:26.318Z  INFO 26898 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-9 - Start completed.
+2026-11-30T15:36:26.321Z  INFO 26898 --- [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:49890/crm_57a2f30499e74862ab37ca890acf738a (PostgreSQL 18.7)
+2026-11-30T15:36:26.347Z  INFO 26898 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-11-30T15:36:26.349Z  INFO 26898 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 5 migrations (execution time 00:00.005s)
+2026-11-30T15:36:26.359Z  INFO 26898 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-11-30T15:36:26.391Z  INFO 26898 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-11-30T15:36:26.394Z  INFO 26898 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - extensions"
+2026-11-30T15:36:26.442Z  INFO 26898 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - spring session"
+2026-11-30T15:36:26.496Z  INFO 26898 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "3 - scheduled tasks"
+2026-11-30T15:36:26.519Z  INFO 26898 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "4 - mail delivery"
+2026-11-30T15:36:26.558Z  INFO 26898 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "5 - domain events"
+2026-11-30T15:36:26.581Z  INFO 26898 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 5 migrations to schema "public", now at version v5 (execution time 00:00.084s)
+2026-11-30T15:36:26.665Z  INFO 26898 --- [           main] c.g.k.s.b.a.DbSchedulerAutoConfiguration : Creating db-scheduler using tasks from Spring context: [OneTimeTask name=system-mail, RecurringTask name=domain-events-relay, onComplete=OnCompleteReschedule with FixedDelay duration=PT1S, RecurringTask name=domain-events-resubmission, onComplete=OnCompleteReschedule with FixedDelay duration=PT1M]
+2026-11-30T15:36:26.665Z  INFO 26898 --- [           main] c.g.k.s.j.AutodetectJdbcCustomization    : Detected database PostgreSQL.
+2026-11-30T15:36:26.666Z  INFO 26898 --- [           main] c.g.k.s.j.AutodetectJdbcCustomization    : Using PostgreSQL jdbc-overrides.
+2026-11-30T15:36:26.666Z  INFO 26898 --- [           main] c.g.k.scheduler.SchedulerBuilder         : Creating scheduler with configuration: threads=10, pollInterval=1s, heartbeat=300s, enable-immediate-execution=false, enable-priority=false, table-name=scheduled_tasks, name=crm
+2026-11-30T15:36:26.666Z  INFO 26898 --- [           main] c.g.kagkarlsson.scheduler.Scheduler      : Using polling-strategy: type=FETCH, lowerLimit=0.5, upperLimit=3.0
+2026-11-30T15:36:26.746Z  INFO 26898 --- [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-11-30T15:36:26.780Z  INFO 26898 --- [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 50035 (http) with context path '/'
+2026-11-30T15:36:26.781Z  INFO 26898 --- [           main] o.s.s.config.TaskSchedulerRouter         : No TaskScheduler/ScheduledExecutorService bean found for scheduled processing
+2026-11-30T15:36:26.782Z  INFO 26898 --- [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.875 seconds (process running for 42.501)
+2026-11-30T15:36:26.783Z  WARN 26898 --- [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-11-30T15:36:26.783Z  INFO 26898 --- [           main] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-11-30T15:36:26.785Z  INFO 26898 --- [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-11-30T15:36:26.789Z  INFO 26898 --- [           main] .s.m.e.c.DefaultEventPublicationRegistry : No publications outstanding!
+2026-11-30T15:36:26.790Z  INFO 26898 --- [           main] c.g.kagkarlsson.scheduler.Scheduler      : Shutting down Scheduler.
+2026-11-30T15:36:26.790Z  INFO 26898 --- [           main] c.github.kagkarlsson.scheduler.Executor  : Letting running executions finish. Will wait up to 2xPT30M.
+2026-11-30T15:36:26.790Z  INFO 26898 --- [           main] c.github.kagkarlsson.scheduler.Executor  : Scheduler stopped.
+2026-11-30T15:36:26.791Z  INFO 26898 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-9 - Shutdown initiated...
+2026-11-30T15:36:26.840Z  INFO 26898 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-9 - Shutdown completed.
+2026-11-30T15:36:26.943Z  INFO 26898 --- [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.6.1 using Java 25.0.5.1 with PID 26898 (started by pedro in /Users/pedro/Desktop/crm-akeel/backend)
+2026-11-30T15:36:26.944Z  INFO 26898 --- [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-30T15:36:27.070Z  INFO 26898 --- [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 0 (http)
+2026-11-30T15:36:27.070Z  INFO 26898 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-30T15:36:27.070Z  INFO 26898 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-11-30T15:36:27.080Z  INFO 26898 --- [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 136 ms
+2026-11-30T15:36:27.169Z  INFO 26898 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-10 - Starting...
+2026-11-30T15:36:27.177Z  INFO 26898 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-10 - Added connection org.postgresql.jdbc.PgConnection@11b3f8e4
+2026-11-30T15:36:27.178Z  INFO 26898 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-10 - Start completed.
+2026-11-30T15:36:27.178Z  INFO 26898 --- [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:49890/crm_7ce3688550664463b8f06ea01d1a8eb4 (PostgreSQL 18.7)
+2026-11-30T15:36:27.186Z  INFO 26898 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-11-30T15:36:27.187Z  INFO 26898 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 5 migrations (execution time 00:00.002s)
+2026-11-30T15:36:27.191Z  INFO 26898 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-11-30T15:36:27.213Z  INFO 26898 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-11-30T15:36:27.216Z  INFO 26898 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - extensions"
+2026-11-30T15:36:27.243Z  INFO 26898 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - spring session"
+2026-11-30T15:36:27.261Z  INFO 26898 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "3 - scheduled tasks"
+2026-11-30T15:36:27.269Z  INFO 26898 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "4 - mail delivery"
+2026-11-30T15:36:27.275Z  INFO 26898 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "5 - domain events"
+2026-11-30T15:36:27.283Z  INFO 26898 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 5 migrations to schema "public", now at version v5 (execution time 00:00.041s)
+2026-11-30T15:36:27.348Z  INFO 26898 --- [           main] c.g.k.s.b.a.DbSchedulerAutoConfiguration : Creating db-scheduler using tasks from Spring context: [OneTimeTask name=system-mail, RecurringTask name=domain-events-relay, onComplete=OnCompleteReschedule with FixedDelay duration=PT1S, RecurringTask name=domain-events-resubmission, onComplete=OnCompleteReschedule with FixedDelay duration=PT1M]
+2026-11-30T15:36:27.349Z  INFO 26898 --- [           main] c.g.k.s.j.AutodetectJdbcCustomization    : Detected database PostgreSQL.
+2026-11-30T15:36:27.350Z  INFO 26898 --- [           main] c.g.k.s.j.AutodetectJdbcCustomization    : Using PostgreSQL jdbc-overrides.
+2026-11-30T15:36:27.350Z  INFO 26898 --- [           main] c.g.k.scheduler.SchedulerBuilder         : Creating scheduler with configuration: threads=10, pollInterval=1s, heartbeat=300s, enable-immediate-execution=false, enable-priority=false, table-name=scheduled_tasks, name=crm
+2026-11-30T15:36:27.350Z  INFO 26898 --- [           main] c.g.kagkarlsson.scheduler.Scheduler      : Using polling-strategy: type=FETCH, lowerLimit=0.5, upperLimit=3.0
+2026-11-30T15:36:27.594Z  INFO 26898 --- [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-11-30T15:36:27.622Z  INFO 26898 --- [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 50048 (http) with context path '/'
+2026-11-30T15:36:27.624Z  INFO 26898 --- [           main] o.s.s.config.TaskSchedulerRouter         : No TaskScheduler/ScheduledExecutorService bean found for scheduled processing
+2026-11-30T15:36:27.625Z  INFO 26898 --- [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.689 seconds (process running for 43.343)
+2026-11-30T15:36:27.625Z  WARN 26898 --- [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-11-30T15:36:27.627Z  INFO 26898 --- [           main] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-11-30T15:36:27.629Z  INFO 26898 --- [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-11-30T15:36:27.634Z  INFO 26898 --- [           main] .s.m.e.c.DefaultEventPublicationRegistry : No publications outstanding!
+2026-11-30T15:36:27.634Z  INFO 26898 --- [           main] c.g.kagkarlsson.scheduler.Scheduler      : Shutting down Scheduler.
+2026-11-30T15:36:27.635Z  INFO 26898 --- [           main] c.github.kagkarlsson.scheduler.Executor  : Letting running executions finish. Will wait up to 2xPT30M.
+2026-11-30T15:36:27.635Z  INFO 26898 --- [           main] c.github.kagkarlsson.scheduler.Executor  : Scheduler stopped.
+2026-11-30T15:36:27.635Z  INFO 26898 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-10 - Shutdown initiated...
+2026-11-30T15:36:27.644Z  INFO 26898 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-10 - Shutdown completed.
+2026-11-30T15:36:27.817Z  INFO 26898 --- [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.6.1 using Java 25.0.5.1 with PID 26898 (started by pedro in /Users/pedro/Desktop/crm-akeel/backend)
+2026-11-30T15:36:27.817Z  INFO 26898 --- [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-30T15:36:27.927Z  INFO 26898 --- [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 0 (http)
+2026-11-30T15:36:27.928Z  INFO 26898 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-30T15:36:27.929Z  INFO 26898 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-11-30T15:36:27.967Z  INFO 26898 --- [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 150 ms
+2026-11-30T15:36:28.074Z  INFO 26898 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-11 - Starting...
+2026-11-30T15:36:28.086Z  INFO 26898 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-11 - Added connection org.postgresql.jdbc.PgConnection@82d0b87
+2026-11-30T15:36:28.086Z  INFO 26898 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-11 - Start completed.
+2026-11-30T15:36:28.087Z  INFO 26898 --- [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:49890/crm_e4f31173b3894866a66116173aefa77e (PostgreSQL 18.7)
+2026-11-30T15:36:28.094Z  INFO 26898 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-11-30T15:36:28.094Z  INFO 26898 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 5 migrations (execution time 00:00.002s)
+2026-11-30T15:36:28.100Z  INFO 26898 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-11-30T15:36:28.114Z  INFO 26898 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-11-30T15:36:28.115Z  INFO 26898 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - extensions"
+2026-11-30T15:36:28.132Z  INFO 26898 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - spring session"
+2026-11-30T15:36:28.142Z  INFO 26898 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "3 - scheduled tasks"
+2026-11-30T15:36:28.149Z  INFO 26898 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "4 - mail delivery"
+2026-11-30T15:36:28.155Z  INFO 26898 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "5 - domain events"
+2026-11-30T15:36:28.162Z  INFO 26898 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 5 migrations to schema "public", now at version v5 (execution time 00:00.027s)
+2026-11-30T15:36:28.216Z  INFO 26898 --- [           main] c.g.k.s.b.a.DbSchedulerAutoConfiguration : Creating db-scheduler using tasks from Spring context: [OneTimeTask name=system-mail, RecurringTask name=domain-events-relay, onComplete=OnCompleteReschedule with FixedDelay duration=PT1S, RecurringTask name=domain-events-resubmission, onComplete=OnCompleteReschedule with FixedDelay duration=PT1M]
+2026-11-30T15:36:28.216Z  INFO 26898 --- [           main] c.g.k.s.j.AutodetectJdbcCustomization    : Detected database PostgreSQL.
+2026-11-30T15:36:28.217Z  INFO 26898 --- [           main] c.g.k.s.j.AutodetectJdbcCustomization    : Using PostgreSQL jdbc-overrides.
+2026-11-30T15:36:28.217Z  INFO 26898 --- [           main] c.g.k.scheduler.SchedulerBuilder         : Creating scheduler with configuration: threads=10, pollInterval=1s, heartbeat=300s, enable-immediate-execution=false, enable-priority=false, table-name=scheduled_tasks, name=crm
+2026-11-30T15:36:28.217Z  INFO 26898 --- [           main] c.g.kagkarlsson.scheduler.Scheduler      : Using polling-strategy: type=FETCH, lowerLimit=0.5, upperLimit=3.0
+2026-11-30T15:36:28.274Z  INFO 26898 --- [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-11-30T15:36:28.294Z  INFO 26898 --- [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 50057 (http) with context path '/'
+2026-11-30T15:36:28.296Z  INFO 26898 --- [           main] o.s.s.config.TaskSchedulerRouter         : No TaskScheduler/ScheduledExecutorService bean found for scheduled processing
+2026-11-30T15:36:28.297Z  INFO 26898 --- [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.488 seconds (process running for 44.015)
+2026-11-30T15:36:28.298Z  WARN 26898 --- [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-11-30T15:36:28.298Z  INFO 26898 --- [           main] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-11-30T15:36:28.299Z  INFO 26898 --- [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-11-30T15:36:28.302Z  INFO 26898 --- [           main] .s.m.e.c.DefaultEventPublicationRegistry : No publications outstanding!
+2026-11-30T15:36:28.303Z  INFO 26898 --- [           main] c.g.kagkarlsson.scheduler.Scheduler      : Shutting down Scheduler.
+2026-11-30T15:36:28.303Z  INFO 26898 --- [           main] c.github.kagkarlsson.scheduler.Executor  : Letting running executions finish. Will wait up to 2xPT30M.
+2026-11-30T15:36:28.303Z  INFO 26898 --- [           main] c.github.kagkarlsson.scheduler.Executor  : Scheduler stopped.
+2026-11-30T15:36:28.303Z  INFO 26898 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-11 - Shutdown initiated...
+2026-11-30T15:36:28.317Z  INFO 26898 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-11 - Shutdown completed.
+[ERROR] Tests run: 5, Failures: 5, Errors: 0, Skipped: 0, Time elapsed: 4.256 s <<< FAILURE! -- in br.com.akeel.crm.identity.FirstAdministratorTest
+[ERROR] br.com.akeel.crm.identity.FirstAdministratorTest.withAnAdministratorAlreadyInTheDatabaseAnotherEmailCreatesNoOtherAdministrator -- Time elapsed: 0.886 s <<< FAILURE!
+java.lang.AssertionError: 
+reading app_user failed: ERROR: relation "app_user" does not exist
+  Posição: 144
+	at br.com.akeel.crm.support.CrmPeople.find(CrmPeople.java:130)
+	at br.com.akeel.crm.support.CrmPeople.require(CrmPeople.java:135)
+	at br.com.akeel.crm.identity.FirstAdministratorTest.seed(FirstAdministratorTest.java:141)
+	at br.com.akeel.crm.identity.FirstAdministratorTest.withAnAdministratorAlreadyInTheDatabaseAnotherEmailCreatesNoOtherAdministrator(FirstAdministratorTest.java:91)
+Caused by: org.postgresql.util.PSQLException: ERROR: relation "app_user" does not exist
+  Posição: 144
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2993)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2656)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:446)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:533)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:449)
+	at org.postgresql.jdbc.PgPreparedStatement.executeWithFlags(PgPreparedStatement.java:197)
+	at org.postgresql.jdbc.PgPreparedStatement.executeQuery(PgPreparedStatement.java:140)
+	at br.com.akeel.crm.support.CrmPeople.find(CrmPeople.java:120)
+	... 3 more
+
+[ERROR] br.com.akeel.crm.identity.FirstAdministratorTest.anEmailOutsideTheAkeelDomainStopsTheStartAndSaysWhy -- Time elapsed: 0.885 s <<< FAILURE!
+java.lang.AssertionError: 
+[the application refused to start] 
+Expecting actual not to be null
+	at br.com.akeel.crm.identity.FirstAdministratorTest.anEmailOutsideTheAkeelDomainStopsTheStartAndSaysWhy(FirstAdministratorTest.java:124)
+
+[ERROR] br.com.akeel.crm.identity.FirstAdministratorTest.theFirstStartWithTheVariableCreatesTheCompanyTheRootGroupTheAdministratorSetAndTheInvitedAdministrator -- Time elapsed: 1.006 s <<< FAILURE!
+java.lang.AssertionError: 
+reading app_user failed: ERROR: relation "app_user" does not exist
+  Posição: 144
+	at br.com.akeel.crm.support.CrmPeople.find(CrmPeople.java:130)
+	at br.com.akeel.crm.support.CrmPeople.require(CrmPeople.java:135)
+	at br.com.akeel.crm.identity.FirstAdministratorTest.seed(FirstAdministratorTest.java:141)
+	at br.com.akeel.crm.identity.FirstAdministratorTest.theFirstStartWithTheVariableCreatesTheCompanyTheRootGroupTheAdministratorSetAndTheInvitedAdministrator(FirstAdministratorTest.java:51)
+Caused by: org.postgresql.util.PSQLException: ERROR: relation "app_user" does not exist
+  Posição: 144
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2993)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2656)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:446)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:533)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:449)
+	at org.postgresql.jdbc.PgPreparedStatement.executeWithFlags(PgPreparedStatement.java:197)
+	at org.postgresql.jdbc.PgPreparedStatement.executeQuery(PgPreparedStatement.java:140)
+	at br.com.akeel.crm.support.CrmPeople.find(CrmPeople.java:120)
+	... 3 more
+
+[ERROR] br.com.akeel.crm.identity.FirstAdministratorTest.withoutTheVariableTheApplicationStartsAndCreatesNothing -- Time elapsed: 0.901 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+[the migrations ran] 
+Expecting value to be true but was false
+	at br.com.akeel.crm.identity.FirstAdministratorTest.withoutTheVariableTheApplicationStartsAndCreatesNothing(FirstAdministratorTest.java:109)
+
+[ERROR] br.com.akeel.crm.identity.FirstAdministratorTest.startingAgainCreatesNothingNew -- Time elapsed: 0.571 s <<< FAILURE!
+java.lang.AssertionError: 
+reading app_user failed: ERROR: relation "app_user" does not exist
+  Posição: 144
+	at br.com.akeel.crm.support.CrmPeople.find(CrmPeople.java:130)
+	at br.com.akeel.crm.support.CrmPeople.require(CrmPeople.java:135)
+	at br.com.akeel.crm.identity.FirstAdministratorTest.seed(FirstAdministratorTest.java:141)
+	at br.com.akeel.crm.identity.FirstAdministratorTest.startingAgainCreatesNothingNew(FirstAdministratorTest.java:76)
+Caused by: org.postgresql.util.PSQLException: ERROR: relation "app_user" does not exist
+  Posição: 144
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2993)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2656)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:446)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:533)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:449)
+	at org.postgresql.jdbc.PgPreparedStatement.executeWithFlags(PgPreparedStatement.java:197)
+	at org.postgresql.jdbc.PgPreparedStatement.executeQuery(PgPreparedStatement.java:140)
+	at br.com.akeel.crm.support.CrmPeople.find(CrmPeople.java:120)
+	... 3 more
+
+[INFO] Running br.com.akeel.crm.identity.IdentitySchemaTest
+[ERROR] Tests run: 16, Failures: 15, Errors: 0, Skipped: 0, Time elapsed: 1.828 s <<< FAILURE! -- in br.com.akeel.crm.identity.IdentitySchemaTest
+[ERROR] br.com.akeel.crm.identity.IdentitySchemaTest.theColumnsHaveTheTypesOfTheDataModel -- Time elapsed: 0.016 s <<< FAILURE!
+java.lang.AssertionError: 
+[columns of app_user] 
+Expecting actual not to be empty
+	at br.com.akeel.crm.identity.IdentitySchemaTest.columns(IdentitySchemaTest.java:223)
+	at br.com.akeel.crm.identity.IdentitySchemaTest.theColumnsHaveTheTypesOfTheDataModel(IdentitySchemaTest.java:73)
+
+[ERROR] br.com.akeel.crm.identity.IdentitySchemaTest.manyInvitedUsersHaveNoKeycloakSubButASubBelongsToOneUser -- Time elapsed: 0.006 s <<< FAILURE!
+java.lang.AssertionError: there is no app_user table to hold sem-sub-1-fcae48ee@akeel.com.br
+	at br.com.akeel.crm.support.CrmPeople.add(CrmPeople.java:94)
+	at br.com.akeel.crm.identity.IdentitySchemaTest.manyInvitedUsersHaveNoKeycloakSubButASubBelongsToOneUser(IdentitySchemaTest.java:172)
+
+[ERROR] br.com.akeel.crm.identity.IdentitySchemaTest.theTablesHaveTheColumnsOfTheDataModel -- Time elapsed: 0.010 s <<< FAILURE!
+java.lang.AssertionError: 
+[columns of company] 
+Expecting actual not to be empty
+	at br.com.akeel.crm.identity.IdentitySchemaTest.columns(IdentitySchemaTest.java:223)
+	at br.com.akeel.crm.identity.IdentitySchemaTest.theTablesHaveTheColumnsOfTheDataModel(IdentitySchemaTest.java:59)
+
+[ERROR] br.com.akeel.crm.identity.IdentitySchemaTest.theTimeZoneDefaultsToSaoPaulo -- Time elapsed: 0.006 s <<< FAILURE!
+java.lang.AssertionError: there is no app_user table to hold fuso-padrao-325facf2@akeel.com.br
+	at br.com.akeel.crm.support.CrmPeople.add(CrmPeople.java:94)
+	at br.com.akeel.crm.identity.IdentitySchemaTest.theTimeZoneDefaultsToSaoPaulo(IdentitySchemaTest.java:188)
+
+[ERROR] br.com.akeel.crm.identity.IdentitySchemaTest.aStatusOfTheDataModelIsAccepted(String)[1] -- Time elapsed: 0.007 s <<< FAILURE!
+java.lang.AssertionError: there is no app_user table to hold aceito-33198417@akeel.com.br
+	at br.com.akeel.crm.support.CrmPeople.add(CrmPeople.java:94)
+	at br.com.akeel.crm.identity.IdentitySchemaTest.aStatusOfTheDataModelIsAccepted(IdentitySchemaTest.java:133)
+
+[ERROR] br.com.akeel.crm.identity.IdentitySchemaTest.aStatusOfTheDataModelIsAccepted(String)[2] -- Time elapsed: 0.007 s <<< FAILURE!
+java.lang.AssertionError: there is no app_user table to hold aceito-00fdff6a@akeel.com.br
+	at br.com.akeel.crm.support.CrmPeople.add(CrmPeople.java:94)
+	at br.com.akeel.crm.identity.IdentitySchemaTest.aStatusOfTheDataModelIsAccepted(IdentitySchemaTest.java:133)
+
+[ERROR] br.com.akeel.crm.identity.IdentitySchemaTest.aStatusOfTheDataModelIsAccepted(String)[3] -- Time elapsed: 0.008 s <<< FAILURE!
+java.lang.AssertionError: there is no app_user table to hold aceito-26c38c6c@akeel.com.br
+	at br.com.akeel.crm.support.CrmPeople.add(CrmPeople.java:94)
+	at br.com.akeel.crm.identity.IdentitySchemaTest.aStatusOfTheDataModelIsAccepted(IdentitySchemaTest.java:133)
+
+[ERROR] br.com.akeel.crm.identity.IdentitySchemaTest.theEmailIsUniqueRegardlessOfCase -- Time elapsed: 0.007 s <<< FAILURE!
+java.lang.AssertionError: there is no app_user table to hold caixa-fefe4445@akeel.com.br
+	at br.com.akeel.crm.support.CrmPeople.add(CrmPeople.java:94)
+	at br.com.akeel.crm.identity.IdentitySchemaTest.theEmailIsUniqueRegardlessOfCase(IdentitySchemaTest.java:149)
+
+[ERROR] br.com.akeel.crm.identity.IdentitySchemaTest.everyBusinessTableHasARequiredCompanyIdThatReferencesTheCompany -- Time elapsed: 0.010 s <<< FAILURE!
+java.lang.AssertionError: 
+[columns of app_user] 
+Expecting actual not to be empty
+	at br.com.akeel.crm.identity.IdentitySchemaTest.columns(IdentitySchemaTest.java:223)
+	at br.com.akeel.crm.identity.IdentitySchemaTest.everyBusinessTableHasARequiredCompanyIdThatReferencesTheCompany(IdentitySchemaTest.java:110)
+
+[ERROR] br.com.akeel.crm.identity.IdentitySchemaTest.theMigrateModeCreatesTheIdentityAccessAndAuditTables -- Time elapsed: 0.037 s <<< FAILURE!
+java.lang.AssertionError: 
+
+Expecting all elements of:
+  ["company", "app_user", "visibility_group", "permission_set", "security_log"]
+to satisfy given requirements, but these elements did not:
+
+"company"
+error: org.opentest4j.AssertionFailedError: [table company after migrate] 
+Expecting value to be true but was false
+	at br.com.akeel.crm.identity.IdentitySchemaTest.lambda$theMigrateModeCreatesTheIdentityAccessAndAuditTables$0(IdentitySchemaTest.java:54)
+	at br.com.akeel.crm.identity.IdentitySchemaTest.theMigrateModeCreatesTheIdentityAccessAndAuditTables(IdentitySchemaTest.java:54)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	...(80 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)
+
+"app_user"
+error: org.opentest4j.AssertionFailedError: [table app_user after migrate] 
+Expecting value to be true but was false
+	at br.com.akeel.crm.identity.IdentitySchemaTest.lambda$theMigrateModeCreatesTheIdentityAccessAndAuditTables$0(IdentitySchemaTest.java:54)
+	at br.com.akeel.crm.identity.IdentitySchemaTest.theMigrateModeCreatesTheIdentityAccessAndAuditTables(IdentitySchemaTest.java:54)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	...(80 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)
+
+"visibility_group"
+error: org.opentest4j.AssertionFailedError: [table visibility_group after migrate] 
+Expecting value to be true but was false
+	at br.com.akeel.crm.identity.IdentitySchemaTest.lambda$theMigrateModeCreatesTheIdentityAccessAndAuditTables$0(IdentitySchemaTest.java:54)
+	at br.com.akeel.crm.identity.IdentitySchemaTest.theMigrateModeCreatesTheIdentityAccessAndAuditTables(IdentitySchemaTest.java:54)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	...(80 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)
+
+"permission_set"
+error: org.opentest4j.AssertionFailedError: [table permission_set after migrate] 
+Expecting value to be true but was false
+	at br.com.akeel.crm.identity.IdentitySchemaTest.lambda$theMigrateModeCreatesTheIdentityAccessAndAuditTables$0(IdentitySchemaTest.java:54)
+	at br.com.akeel.crm.identity.IdentitySchemaTest.theMigrateModeCreatesTheIdentityAccessAndAuditTables(IdentitySchemaTest.java:54)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	...(80 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)
+
+"security_log"
+error: org.opentest4j.AssertionFailedError: [table security_log after migrate] 
+Expecting value to be true but was false
+	at br.com.akeel.crm.identity.IdentitySchemaTest.lambda$theMigrateModeCreatesTheIdentityAccessAndAuditTables$0(IdentitySchemaTest.java:54)
+	at br.com.akeel.crm.identity.IdentitySchemaTest.theMigrateModeCreatesTheIdentityAccessAndAuditTables(IdentitySchemaTest.java:54)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	...(80 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)
+	at br.com.akeel.crm.identity.IdentitySchemaTest.theMigrateModeCreatesTheIdentityAccessAndAuditTables(IdentitySchemaTest.java:54)
+
+[ERROR] br.com.akeel.crm.identity.IdentitySchemaTest.aStatusOutsideTheDataModelIsRefusedByACheck(String)[1] -- Time elapsed: 0.008 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+[insert with status 'BLOCKED': java.lang.AssertionError: there is no app_user table to hold recusado-5dce0324@akeel.com.br] 
+expected: "23514"
+ but was: null
+	at br.com.akeel.crm.identity.IdentitySchemaTest.aStatusOutsideTheDataModelIsRefusedByACheck(IdentitySchemaTest.java:143)
+
+[ERROR] br.com.akeel.crm.identity.IdentitySchemaTest.aStatusOutsideTheDataModelIsRefusedByACheck(String)[2] -- Time elapsed: 0.007 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+[insert with status 'invited': java.lang.AssertionError: there is no app_user table to hold recusado-15cc1c07@akeel.com.br] 
+expected: "23514"
+ but was: null
+	at br.com.akeel.crm.identity.IdentitySchemaTest.aStatusOutsideTheDataModelIsRefusedByACheck(IdentitySchemaTest.java:143)
+
+[ERROR] br.com.akeel.crm.identity.IdentitySchemaTest.aStatusOutsideTheDataModelIsRefusedByACheck(String)[3] -- Time elapsed: 0.008 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+[insert with status '': java.lang.AssertionError: there is no app_user table to hold recusado-2f2b1bec@akeel.com.br] 
+expected: "23514"
+ but was: null
+	at br.com.akeel.crm.identity.IdentitySchemaTest.aStatusOutsideTheDataModelIsRefusedByACheck(IdentitySchemaTest.java:143)
+
+[ERROR] br.com.akeel.crm.identity.IdentitySchemaTest.differentEmailsAreDifferentUsers -- Time elapsed: 0.008 s <<< FAILURE!
+java.lang.AssertionError: there is no app_user table to hold primeira-57bb092b@akeel.com.br
+	at br.com.akeel.crm.support.CrmPeople.add(CrmPeople.java:94)
+	at br.com.akeel.crm.identity.IdentitySchemaTest.differentEmailsAreDifferentUsers(IdentitySchemaTest.java:161)
+
+[ERROR] br.com.akeel.crm.identity.IdentitySchemaTest.everyIdIsAUuidWithoutADatabaseDefault -- Time elapsed: 0.011 s <<< FAILURE!
+java.lang.AssertionError: 
+[columns of company] 
+Expecting actual not to be empty
+	at br.com.akeel.crm.identity.IdentitySchemaTest.columns(IdentitySchemaTest.java:223)
+	at br.com.akeel.crm.identity.IdentitySchemaTest.everyIdIsAUuidWithoutADatabaseDefault(IdentitySchemaTest.java:100)
+
+[INFO] Running br.com.akeel.crm.identity.SessionContractTest
+[ERROR] Tests run: 3, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.005 s <<< FAILURE! -- in br.com.akeel.crm.identity.SessionContractTest
+[ERROR] br.com.akeel.crm.identity.SessionContractTest.theVersionedContractDeclaresTheSessionViewOfTheCrmUser -- Time elapsed: 0.001 s <<< FAILURE!
+java.lang.AssertionError: 
+
+Expecting actual:
+  {"email"={"type"="string"}, "name"={"type"="string"}}
+to contain only following keys:
+  ["id", "name", "email", "is_admin", "time_zone"]
+but could not find the following keys:
+  ["id", "is_admin", "time_zone"]
+
+	at br.com.akeel.crm.identity.SessionContractTest.theVersionedContractDeclaresTheSessionViewOfTheCrmUser(SessionContractTest.java:35)
+
+[INFO] Running br.com.akeel.crm.identity.SessionViewTest
+2026-11-30T15:36:30.173Z  INFO 26898 --- [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.6.1 using Java 25.0.5.1 with PID 26898 (started by pedro in /Users/pedro/Desktop/crm-akeel/backend)
+2026-11-30T15:36:30.173Z  INFO 26898 --- [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-30T15:36:30.294Z  INFO 26898 --- [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 0 (http)
+2026-11-30T15:36:30.294Z  INFO 26898 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-30T15:36:30.295Z  INFO 26898 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-11-30T15:36:30.302Z  INFO 26898 --- [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 128 ms
+2026-11-30T15:36:30.379Z  INFO 26898 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-12 - Starting...
+2026-11-30T15:36:30.386Z  INFO 26898 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-12 - Added connection org.postgresql.jdbc.PgConnection@2c76c4f
+2026-11-30T15:36:30.386Z  INFO 26898 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-12 - Start completed.
+2026-11-30T15:36:30.387Z  INFO 26898 --- [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:49890/test?loggerLevel=OFF (PostgreSQL 18.7)
+2026-11-30T15:36:30.396Z  INFO 26898 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 5 migrations (execution time 00:00.003s)
+2026-11-30T15:36:30.405Z  INFO 26898 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": 5
+2026-11-30T15:36:30.406Z  INFO 26898 --- [           main] o.f.core.internal.command.DbMigrate      : Schema "public" is up to date. No migration necessary.
+2026-11-30T15:36:30.465Z  INFO 26898 --- [           main] c.g.k.s.b.a.DbSchedulerAutoConfiguration : Creating db-scheduler using tasks from Spring context: [OneTimeTask name=system-mail, RecurringTask name=domain-events-relay, onComplete=OnCompleteReschedule with FixedDelay duration=PT1S, RecurringTask name=domain-events-resubmission, onComplete=OnCompleteReschedule with FixedDelay duration=PT1M]
+2026-11-30T15:36:30.465Z  INFO 26898 --- [           main] c.g.k.s.j.AutodetectJdbcCustomization    : Detected database PostgreSQL.
+2026-11-30T15:36:30.465Z  INFO 26898 --- [           main] c.g.k.s.j.AutodetectJdbcCustomization    : Using PostgreSQL jdbc-overrides.
+2026-11-30T15:36:30.466Z  INFO 26898 --- [           main] c.g.k.scheduler.SchedulerBuilder         : Creating scheduler with configuration: threads=10, pollInterval=1s, heartbeat=300s, enable-immediate-execution=false, enable-priority=false, table-name=scheduled_tasks, name=crm
+2026-11-30T15:36:30.466Z  INFO 26898 --- [           main] c.g.kagkarlsson.scheduler.Scheduler      : Using polling-strategy: type=FETCH, lowerLimit=0.5, upperLimit=3.0
+2026-11-30T15:36:30.544Z  INFO 26898 --- [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-11-30T15:36:30.563Z  INFO 26898 --- [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 50093 (http) with context path '/'
+2026-11-30T15:36:30.565Z  INFO 26898 --- [           main] o.s.s.config.TaskSchedulerRouter         : No TaskScheduler/ScheduledExecutorService bean found for scheduled processing
+2026-11-30T15:36:30.565Z  INFO 26898 --- [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.403 seconds (process running for 46.284)
+2026-11-30T15:36:30.566Z  WARN 26898 --- [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-11-30T15:36:30.841Z  INFO 26898 --- [           main] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-11-30T15:36:30.844Z  INFO 26898 --- [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-11-30T15:36:30.849Z  INFO 26898 --- [           main] .s.m.e.c.DefaultEventPublicationRegistry : No publications outstanding!
+2026-11-30T15:36:30.851Z  INFO 26898 --- [           main] c.g.kagkarlsson.scheduler.Scheduler      : Shutting down Scheduler.
+2026-11-30T15:36:30.851Z  INFO 26898 --- [           main] c.github.kagkarlsson.scheduler.Executor  : Letting running executions finish. Will wait up to 2xPT30M.
+2026-11-30T15:36:30.852Z  INFO 26898 --- [           main] c.github.kagkarlsson.scheduler.Executor  : Scheduler stopped.
+2026-11-30T15:36:30.853Z  INFO 26898 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-12 - Shutdown initiated...
+2026-11-30T15:36:30.854Z  INFO 26898 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-12 - Shutdown completed.
+[ERROR] Tests run: 2, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 0.699 s <<< FAILURE! -- in br.com.akeel.crm.identity.SessionViewTest
+[ERROR] br.com.akeel.crm.identity.SessionViewTest.theSessionComesFromTheCrmUserAndAKeycloakAdministratorWithoutIsAdminIsNotAnAdministrator -- Time elapsed: 0.198 s <<< FAILURE!
+java.lang.AssertionError: there is no app_user table to hold pessoa-436c1d13@akeel.com.br
+	at br.com.akeel.crm.support.CrmPeople.add(CrmPeople.java:94)
+	at br.com.akeel.crm.identity.SessionViewTest.theSessionComesFromTheCrmUserAndAKeycloakAdministratorWithoutIsAdminIsNotAnAdministrator(SessionViewTest.java:44)
+
+[ERROR] br.com.akeel.crm.identity.SessionViewTest.aCrmAdministratorOutsideTheKeycloakAdministratorsGroupIsAnAdministrator -- Time elapsed: 0.075 s <<< FAILURE!
+java.lang.AssertionError: there is no app_user table to hold pessoa-bd65fbd5@akeel.com.br
+	at br.com.akeel.crm.support.CrmPeople.add(CrmPeople.java:94)
+	at br.com.akeel.crm.identity.SessionViewTest.aCrmAdministratorOutsideTheKeycloakAdministratorsGroupIsAnAdministrator(SessionViewTest.java:59)
+
+[INFO] Running br.com.akeel.crm.identity.UnauthorizedEncodingTest
+2026-11-30T15:36:30.879Z  INFO 26898 --- [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.6.1 using Java 25.0.5.1 with PID 26898 (started by pedro in /Users/pedro/Desktop/crm-akeel/backend)
+2026-11-30T15:36:30.879Z  INFO 26898 --- [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-30T15:36:30.974Z  INFO 26898 --- [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 0 (http)
+2026-11-30T15:36:30.975Z  INFO 26898 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-30T15:36:30.975Z  INFO 26898 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-11-30T15:36:30.981Z  INFO 26898 --- [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 101 ms
+2026-11-30T15:36:31.030Z  INFO 26898 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-13 - Starting...
+2026-11-30T15:36:31.036Z  INFO 26898 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-13 - Added connection org.postgresql.jdbc.PgConnection@4831906f
+2026-11-30T15:36:31.036Z  INFO 26898 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-13 - Start completed.
+2026-11-30T15:36:31.037Z  INFO 26898 --- [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:49890/test?loggerLevel=OFF (PostgreSQL 18.7)
+2026-11-30T15:36:31.044Z  INFO 26898 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 5 migrations (execution time 00:00.002s)
+2026-11-30T15:36:31.062Z  INFO 26898 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": 5
+2026-11-30T15:36:31.063Z  INFO 26898 --- [           main] o.f.core.internal.command.DbMigrate      : Schema "public" is up to date. No migration necessary.
+2026-11-30T15:36:31.121Z  INFO 26898 --- [           main] c.g.k.s.b.a.DbSchedulerAutoConfiguration : Creating db-scheduler using tasks from Spring context: [OneTimeTask name=system-mail, RecurringTask name=domain-events-relay, onComplete=OnCompleteReschedule with FixedDelay duration=PT1S, RecurringTask name=domain-events-resubmission, onComplete=OnCompleteReschedule with FixedDelay duration=PT1M]
+2026-11-30T15:36:31.122Z  INFO 26898 --- [           main] c.g.k.s.j.AutodetectJdbcCustomization    : Detected database PostgreSQL.
+2026-11-30T15:36:31.122Z  INFO 26898 --- [           main] c.g.k.s.j.AutodetectJdbcCustomization    : Using PostgreSQL jdbc-overrides.
+2026-11-30T15:36:31.122Z  INFO 26898 --- [           main] c.g.k.scheduler.SchedulerBuilder         : Creating scheduler with configuration: threads=10, pollInterval=1s, heartbeat=300s, enable-immediate-execution=false, enable-priority=false, table-name=scheduled_tasks, name=crm
+2026-11-30T15:36:31.122Z  INFO 26898 --- [           main] c.g.kagkarlsson.scheduler.Scheduler      : Using polling-strategy: type=FETCH, lowerLimit=0.5, upperLimit=3.0
+2026-11-30T15:36:31.178Z  INFO 26898 --- [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-11-30T15:36:31.197Z  INFO 26898 --- [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 50107 (http) with context path '/'
+2026-11-30T15:36:31.199Z  INFO 26898 --- [           main] o.s.s.config.TaskSchedulerRouter         : No TaskScheduler/ScheduledExecutorService bean found for scheduled processing
+2026-11-30T15:36:31.199Z  INFO 26898 --- [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.337 seconds (process running for 46.918)
+2026-11-30T15:36:31.200Z  WARN 26898 --- [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-11-30T15:36:31.211Z  INFO 26898 --- [-auto-14-exec-1] o.a.c.c.C.[Tomcat-1].[localhost].[/]     : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-11-30T15:36:31.211Z  INFO 26898 --- [-auto-14-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-11-30T15:36:31.212Z  INFO 26898 --- [-auto-14-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-11-30T15:36:31.216Z  INFO 26898 --- [           main] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-11-30T15:36:31.217Z  INFO 26898 --- [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-11-30T15:36:31.220Z  INFO 26898 --- [           main] .s.m.e.c.DefaultEventPublicationRegistry : No publications outstanding!
+2026-11-30T15:36:31.221Z  INFO 26898 --- [           main] c.g.kagkarlsson.scheduler.Scheduler      : Shutting down Scheduler.
+2026-11-30T15:36:31.221Z  INFO 26898 --- [           main] c.github.kagkarlsson.scheduler.Executor  : Letting running executions finish. Will wait up to 2xPT30M.
+2026-11-30T15:36:31.221Z  INFO 26898 --- [           main] c.github.kagkarlsson.scheduler.Executor  : Scheduler stopped.
+2026-11-30T15:36:31.221Z  INFO 26898 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-13 - Shutdown initiated...
+2026-11-30T15:36:31.224Z  INFO 26898 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-13 - Shutdown completed.
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.365 s <<< FAILURE! -- in br.com.akeel.crm.identity.UnauthorizedEncodingTest
+[ERROR] br.com.akeel.crm.identity.UnauthorizedEncodingTest.theUnauthorizedAnswerDeclaresUtf8AndItsAccentedDetailArrivesIntact -- Time elapsed: 0.015 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+[charset declared by application/json;charset=ISO-8859-1] 
+expected: UTF-8
+ but was: ISO-8859-1
+	at br.com.akeel.crm.identity.UnauthorizedEncodingTest.theUnauthorizedAnswerDeclaresUtf8AndItsAccentedDetailArrivesIntact(UnauthorizedEncodingTest.java:56)
+
+[INFO] Running br.com.akeel.crm.identity.AccessRefusedTest
+2026-11-30T15:36:31.234Z  INFO 26898 --- [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.6.1 using Java 25.0.5.1 with PID 26898 (started by pedro in /Users/pedro/Desktop/crm-akeel/backend)
+2026-11-30T15:36:31.234Z  INFO 26898 --- [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-30T15:36:31.337Z  INFO 26898 --- [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 0 (http)
+2026-11-30T15:36:31.338Z  INFO 26898 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-30T15:36:31.338Z  INFO 26898 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-11-30T15:36:31.344Z  INFO 26898 --- [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 110 ms
+2026-11-30T15:36:31.395Z  INFO 26898 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-14 - Starting...
+2026-11-30T15:36:31.401Z  INFO 26898 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-14 - Added connection org.postgresql.jdbc.PgConnection@603ac1ca
+2026-11-30T15:36:31.402Z  INFO 26898 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-14 - Start completed.
+2026-11-30T15:36:31.402Z  INFO 26898 --- [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:49890/test?loggerLevel=OFF (PostgreSQL 18.7)
+2026-11-30T15:36:31.410Z  INFO 26898 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 5 migrations (execution time 00:00.003s)
+2026-11-30T15:36:31.419Z  INFO 26898 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": 5
+2026-11-30T15:36:31.420Z  INFO 26898 --- [           main] o.f.core.internal.command.DbMigrate      : Schema "public" is up to date. No migration necessary.
+2026-11-30T15:36:31.488Z  INFO 26898 --- [           main] c.g.k.s.b.a.DbSchedulerAutoConfiguration : Creating db-scheduler using tasks from Spring context: [OneTimeTask name=system-mail, RecurringTask name=domain-events-relay, onComplete=OnCompleteReschedule with FixedDelay duration=PT1S, RecurringTask name=domain-events-resubmission, onComplete=OnCompleteReschedule with FixedDelay duration=PT1M]
+2026-11-30T15:36:31.489Z  INFO 26898 --- [           main] c.g.k.s.j.AutodetectJdbcCustomization    : Detected database PostgreSQL.
+2026-11-30T15:36:31.489Z  INFO 26898 --- [           main] c.g.k.s.j.AutodetectJdbcCustomization    : Using PostgreSQL jdbc-overrides.
+2026-11-30T15:36:31.489Z  INFO 26898 --- [           main] c.g.k.scheduler.SchedulerBuilder         : Creating scheduler with configuration: threads=10, pollInterval=1s, heartbeat=300s, enable-immediate-execution=false, enable-priority=false, table-name=scheduled_tasks, name=crm
+2026-11-30T15:36:31.489Z  INFO 26898 --- [           main] c.g.kagkarlsson.scheduler.Scheduler      : Using polling-strategy: type=FETCH, lowerLimit=0.5, upperLimit=3.0
+2026-11-30T15:36:31.541Z  INFO 26898 --- [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-11-30T15:36:31.559Z  INFO 26898 --- [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 50114 (http) with context path '/'
+2026-11-30T15:36:31.561Z  INFO 26898 --- [           main] o.s.s.config.TaskSchedulerRouter         : No TaskScheduler/ScheduledExecutorService bean found for scheduled processing
+2026-11-30T15:36:31.562Z  INFO 26898 --- [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.335 seconds (process running for 47.28)
+2026-11-30T15:36:31.562Z  WARN 26898 --- [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-11-30T15:36:32.008Z  INFO 26898 --- [-auto-15-exec-1] o.a.c.c.C.[Tomcat-1].[localhost].[/]     : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-11-30T15:36:32.009Z  INFO 26898 --- [-auto-15-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-11-30T15:36:32.010Z  INFO 26898 --- [-auto-15-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-11-30T15:36:32.221Z  INFO 26898 --- [           main] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-11-30T15:36:32.223Z  INFO 26898 --- [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-11-30T15:36:32.225Z  INFO 26898 --- [           main] .s.m.e.c.DefaultEventPublicationRegistry : No publications outstanding!
+2026-11-30T15:36:32.225Z  INFO 26898 --- [           main] c.g.kagkarlsson.scheduler.Scheduler      : Shutting down Scheduler.
+2026-11-30T15:36:32.226Z  INFO 26898 --- [           main] c.github.kagkarlsson.scheduler.Executor  : Letting running executions finish. Will wait up to 2xPT30M.
+2026-11-30T15:36:32.226Z  INFO 26898 --- [           main] c.github.kagkarlsson.scheduler.Executor  : Scheduler stopped.
+2026-11-30T15:36:32.226Z  INFO 26898 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-14 - Shutdown initiated...
+2026-11-30T15:36:32.226Z  INFO 26898 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-14 - Shutdown completed.
+[ERROR] Tests run: 6, Failures: 6, Errors: 0, Skipped: 0, Time elapsed: 1.002 s <<< FAILURE! -- in br.com.akeel.crm.identity.AccessRefusedTest
+[ERROR] br.com.akeel.crm.identity.AccessRefusedTest.anActiveUserLinkedToTheSameSubIsAdmitted -- Time elapsed: 0.113 s <<< FAILURE!
+java.lang.AssertionError: there is no app_user table to hold pessoa-196eecae@akeel.com.br
+	at br.com.akeel.crm.support.CrmPeople.add(CrmPeople.java:94)
+	at br.com.akeel.crm.identity.AccessRefusedTest.anActiveUserLinkedToTheSameSubIsAdmitted(AccessRefusedTest.java:96)
+
+[ERROR] br.com.akeel.crm.identity.AccessRefusedTest.anInvitedPersonIsAdmittedWithASessionAndNoRefusalIsLogged -- Time elapsed: 0.064 s <<< FAILURE!
+java.lang.AssertionError: there is no app_user table to hold pessoa-11c64e0e@akeel.com.br
+	at br.com.akeel.crm.support.CrmPeople.add(CrmPeople.java:94)
+	at br.com.akeel.crm.identity.AccessRefusedTest.anInvitedPersonIsAdmittedWithASessionAndNoRefusalIsLogged(AccessRefusedTest.java:55)
+
+[ERROR] br.com.akeel.crm.identity.AccessRefusedTest.anInactiveUserIsRefusedAndStaysInactive -- Time elapsed: 0.104 s <<< FAILURE!
+java.lang.AssertionError: there is no app_user table to hold pessoa-5a96b9b5@akeel.com.br
+	at br.com.akeel.crm.support.CrmPeople.add(CrmPeople.java:94)
+	at br.com.akeel.crm.identity.AccessRefusedTest.anInactiveUserIsRefusedAndStaysInactive(AccessRefusedTest.java:64)
+
+[ERROR] br.com.akeel.crm.identity.AccessRefusedTest.theSameUserActiveIsAdmitted -- Time elapsed: 0.107 s <<< FAILURE!
+java.lang.AssertionError: there is no app_user table to hold pessoa-21e8149a@akeel.com.br
+	at br.com.akeel.crm.support.CrmPeople.add(CrmPeople.java:94)
+	at br.com.akeel.crm.identity.AccessRefusedTest.theSameUserActiveIsAdmitted(AccessRefusedTest.java:75)
+
+[ERROR] br.com.akeel.crm.identity.AccessRefusedTest.someoneVerifiedFromAkeelWithoutAUserIsRefusedWithoutSessionOrUserAndTheRefusalIsLogged -- Time elapsed: 0.202 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+[callback of pessoa-c431daca@akeel.com.br] 
+expected: "http://localhost:5173/acesso-recusado"
+ but was: "http://localhost:5173/"
+	at br.com.akeel.crm.identity.AccessRefusedTest.assertRefused(AccessRefusedTest.java:107)
+	at br.com.akeel.crm.identity.AccessRefusedTest.someoneVerifiedFromAkeelWithoutAUserIsRefusedWithoutSessionOrUserAndTheRefusalIsLogged(AccessRefusedTest.java:47)
+
+[ERROR] br.com.akeel.crm.identity.AccessRefusedTest.anActiveUserLinkedToAnotherSubIsRefusedAndKeepsItsLink -- Time elapsed: 0.066 s <<< FAILURE!
+java.lang.AssertionError: there is no app_user table to hold pessoa-391f21e3@akeel.com.br
+	at br.com.akeel.crm.support.CrmPeople.add(CrmPeople.java:94)
+	at br.com.akeel.crm.identity.AccessRefusedTest.anActiveUserLinkedToAnotherSubIsRefusedAndKeepsItsLink(AccessRefusedTest.java:85)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   AccessRefusedTest.anActiveUserLinkedToAnotherSubIsRefusedAndKeepsItsLink:85 there is no app_user table to hold pessoa-391f21e3@akeel.com.br
+[ERROR]   AccessRefusedTest.anActiveUserLinkedToTheSameSubIsAdmitted:96 there is no app_user table to hold pessoa-196eecae@akeel.com.br
+[ERROR]   AccessRefusedTest.anInactiveUserIsRefusedAndStaysInactive:64 there is no app_user table to hold pessoa-5a96b9b5@akeel.com.br
+[ERROR]   AccessRefusedTest.anInvitedPersonIsAdmittedWithASessionAndNoRefusalIsLogged:55 there is no app_user table to hold pessoa-11c64e0e@akeel.com.br
+[ERROR]   AccessRefusedTest.someoneVerifiedFromAkeelWithoutAUserIsRefusedWithoutSessionOrUserAndTheRefusalIsLogged:47->assertRefused:107 [callback of pessoa-c431daca@akeel.com.br] 
+expected: "http://localhost:5173/acesso-recusado"
+ but was: "http://localhost:5173/"
+[ERROR]   AccessRefusedTest.theSameUserActiveIsAdmitted:75 there is no app_user table to hold pessoa-21e8149a@akeel.com.br
+[ERROR]   BffLoginTest.aVerifiedAkeelUserLandsOnTheSpaWithOnlyAHardenedSessionCookie:77 
+Expecting actual:
+  {"email"="ana.vendedora@akeel.com.br", "name"="Ana Vendedora"}
+to contain only following keys:
+  ["id", "name", "email", "is_admin", "time_zone"]
+but could not find the following keys:
+  ["id", "is_admin", "time_zone"]
+
+[ERROR]   FirstAdministratorTest.anEmailOutsideTheAkeelDomainStopsTheStartAndSaysWhy:124 [the application refused to start] 
+Expecting actual not to be null
+[ERROR]   FirstAdministratorTest.startingAgainCreatesNothingNew:76->seed:141 reading app_user failed: ERROR: relation "app_user" does not exist
+  Posição: 144
+[ERROR]   FirstAdministratorTest.theFirstStartWithTheVariableCreatesTheCompanyTheRootGroupTheAdministratorSetAndTheInvitedAdministrator:51->seed:141 reading app_user failed: ERROR: relation "app_user" does not exist
+  Posição: 144
+[ERROR]   FirstAdministratorTest.withAnAdministratorAlreadyInTheDatabaseAnotherEmailCreatesNoOtherAdministrator:91->seed:141 reading app_user failed: ERROR: relation "app_user" does not exist
+  Posição: 144
+[ERROR]   FirstAdministratorTest.withoutTheVariableTheApplicationStartsAndCreatesNothing:109 [the migrations ran] 
+Expecting value to be true but was false
+[ERROR]   FirstLoginLinkTest.theFirstLoginOfAnInvitedPersonLinksTheSubActivatesAndPublishesUserActivated:57 there is no app_user table to hold pessoa-2013f5f9@akeel.com.br
+[ERROR]   FirstLoginLinkTest.theNextLoginPublishesNoSecondEventAndOnlyMovesLastSeenAt:83 there is no app_user table to hold pessoa-1a33b682@akeel.com.br
+[ERROR]   FirstLoginLinkTest.whenTheEventCannotBeWrittenTheActivationIsNotKept:109 there is no app_user table to hold pessoa-15fea008@akeel.com.br
+[ERROR]   FirstLoginLinkTest.withTheEventWritableTheSameSetupActivates:136 there is no app_user table to hold pessoa-6bd4367b@akeel.com.br
+[ERROR]   IdentitySchemaTest.aStatusOfTheDataModelIsAccepted:133 there is no app_user table to hold aceito-33198417@akeel.com.br
+[ERROR]   IdentitySchemaTest.aStatusOfTheDataModelIsAccepted:133 there is no app_user table to hold aceito-00fdff6a@akeel.com.br
+[ERROR]   IdentitySchemaTest.aStatusOfTheDataModelIsAccepted:133 there is no app_user table to hold aceito-26c38c6c@akeel.com.br
+[ERROR]   IdentitySchemaTest.aStatusOutsideTheDataModelIsRefusedByACheck:143 [insert with status 'BLOCKED': java.lang.AssertionError: there is no app_user table to hold recusado-5dce0324@akeel.com.br] 
+expected: "23514"
+ but was: null
+[ERROR]   IdentitySchemaTest.aStatusOutsideTheDataModelIsRefusedByACheck:143 [insert with status 'invited': java.lang.AssertionError: there is no app_user table to hold recusado-15cc1c07@akeel.com.br] 
+expected: "23514"
+ but was: null
+[ERROR]   IdentitySchemaTest.aStatusOutsideTheDataModelIsRefusedByACheck:143 [insert with status '': java.lang.AssertionError: there is no app_user table to hold recusado-2f2b1bec@akeel.com.br] 
+expected: "23514"
+ but was: null
+[ERROR]   IdentitySchemaTest.differentEmailsAreDifferentUsers:161 there is no app_user table to hold primeira-57bb092b@akeel.com.br
+[ERROR]   IdentitySchemaTest.everyBusinessTableHasARequiredCompanyIdThatReferencesTheCompany:110->columns:223 [columns of app_user] 
+Expecting actual not to be empty
+[ERROR]   IdentitySchemaTest.everyIdIsAUuidWithoutADatabaseDefault:100->columns:223 [columns of company] 
+Expecting actual not to be empty
+[ERROR]   IdentitySchemaTest.manyInvitedUsersHaveNoKeycloakSubButASubBelongsToOneUser:172 there is no app_user table to hold sem-sub-1-fcae48ee@akeel.com.br
+[ERROR]   IdentitySchemaTest.theColumnsHaveTheTypesOfTheDataModel:73->columns:223 [columns of app_user] 
+Expecting actual not to be empty
+[ERROR]   IdentitySchemaTest.theEmailIsUniqueRegardlessOfCase:149 there is no app_user table to hold caixa-fefe4445@akeel.com.br
+[ERROR]   IdentitySchemaTest.theMigrateModeCreatesTheIdentityAccessAndAuditTables:54 
+Expecting all elements of:
+  ["company", "app_user", "visibility_group", "permission_set", "security_log"]
+to satisfy given requirements, but these elements did not:
+
+"company"
+error: org.opentest4j.AssertionFailedError: [table company after migrate] 
+Expecting value to be true but was false
+	at br.com.akeel.crm.identity.IdentitySchemaTest.lambda$theMigrateModeCreatesTheIdentityAccessAndAuditTables$0(IdentitySchemaTest.java:54)
+	at br.com.akeel.crm.identity.IdentitySchemaTest.theMigrateModeCreatesTheIdentityAccessAndAuditTables(IdentitySchemaTest.java:54)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	...(80 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)
+
+"app_user"
+error: org.opentest4j.AssertionFailedError: [table app_user after migrate] 
+Expecting value to be true but was false
+	at br.com.akeel.crm.identity.IdentitySchemaTest.lambda$theMigrateModeCreatesTheIdentityAccessAndAuditTables$0(IdentitySchemaTest.java:54)
+	at br.com.akeel.crm.identity.IdentitySchemaTest.theMigrateModeCreatesTheIdentityAccessAndAuditTables(IdentitySchemaTest.java:54)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	...(80 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)
+
+"visibility_group"
+error: org.opentest4j.AssertionFailedError: [table visibility_group after migrate] 
+Expecting value to be true but was false
+	at br.com.akeel.crm.identity.IdentitySchemaTest.lambda$theMigrateModeCreatesTheIdentityAccessAndAuditTables$0(IdentitySchemaTest.java:54)
+	at br.com.akeel.crm.identity.IdentitySchemaTest.theMigrateModeCreatesTheIdentityAccessAndAuditTables(IdentitySchemaTest.java:54)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	...(80 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)
+
+"permission_set"
+error: org.opentest4j.AssertionFailedError: [table permission_set after migrate] 
+Expecting value to be true but was false
+	at br.com.akeel.crm.identity.IdentitySchemaTest.lambda$theMigrateModeCreatesTheIdentityAccessAndAuditTables$0(IdentitySchemaTest.java:54)
+	at br.com.akeel.crm.identity.IdentitySchemaTest.theMigrateModeCreatesTheIdentityAccessAndAuditTables(IdentitySchemaTest.java:54)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	...(80 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)
+
+"security_log"
+error: org.opentest4j.AssertionFailedError: [table security_log after migrate] 
+Expecting value to be true but was false
+	at br.com.akeel.crm.identity.IdentitySchemaTest.lambda$theMigrateModeCreatesTheIdentityAccessAndAuditTables$0(IdentitySchemaTest.java:54)
+	at br.com.akeel.crm.identity.IdentitySchemaTest.theMigrateModeCreatesTheIdentityAccessAndAuditTables(IdentitySchemaTest.java:54)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	...(80 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)
+[ERROR]   IdentitySchemaTest.theTablesHaveTheColumnsOfTheDataModel:59->columns:223 [columns of company] 
+Expecting actual not to be empty
+[ERROR]   IdentitySchemaTest.theTimeZoneDefaultsToSaoPaulo:188 there is no app_user table to hold fuso-padrao-325facf2@akeel.com.br
+[ERROR]   NoRoleAuthorizationTest.anAdministratorAndSomeoneWithoutGroupGetTheSameKindOfSessionAndNoRoleAuthority:63 
+Expecting actual:
+  {"email"="diana.administradora@akeel.com.br", "name"="Diana Administradora"}
+to contain only following keys:
+  ["id", "name", "email", "is_admin", "time_zone"]
+but could not find the following keys:
+  ["id", "is_admin", "time_zone"]
+
+[ERROR]   SessionContractTest.theVersionedContractDeclaresTheSessionViewOfTheCrmUser:35 
+Expecting actual:
+  {"email"={"type"="string"}, "name"={"type"="string"}}
+to contain only following keys:
+  ["id", "name", "email", "is_admin", "time_zone"]
+but could not find the following keys:
+  ["id", "is_admin", "time_zone"]
+
+[ERROR]   SessionViewTest.aCrmAdministratorOutsideTheKeycloakAdministratorsGroupIsAnAdministrator:59 there is no app_user table to hold pessoa-bd65fbd5@akeel.com.br
+[ERROR]   SessionViewTest.theSessionComesFromTheCrmUserAndAKeycloakAdministratorWithoutIsAdminIsNotAnAdministrator:44 there is no app_user table to hold pessoa-436c1d13@akeel.com.br
+[ERROR]   UnauthorizedEncodingTest.theUnauthorizedAnswerDeclaresUtf8AndItsAccentedDetailArrivesIntact:56 [charset declared by application/json;charset=ISO-8859-1] 
+expected: UTF-8
+ but was: ISO-8859-1
+[INFO] 
+[ERROR] Tests run: 52, Failures: 36, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  49.580 s
+[INFO] Finished at: 2026-11-30T12:36:32-03:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.6.1:test (default-test) on project crm: There are test failures.
+[ERROR] 
+[ERROR] See /Users/pedro/Desktop/crm-akeel/backend/target/surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
