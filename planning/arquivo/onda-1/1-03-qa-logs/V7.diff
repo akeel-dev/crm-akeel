@@ -1,0 +1,14 @@
+diff --git a/openapi/openapi.json b/openapi/openapi.json
+index 46d71df..52bb4c0 100644
+--- a/openapi/openapi.json
++++ b/openapi/openapi.json
+@@ -10,9 +10,6 @@
+             "format" : "uuid",
+             "type" : "string"
+           },
+-          "is_admin" : {
+-            "type" : "boolean"
+-          },
+           "name" : {
+             "type" : "string"
+           },

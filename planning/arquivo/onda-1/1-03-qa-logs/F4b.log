@@ -1,0 +1,257 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------------------< br.com.akeel:crm >--------------------------
+[INFO] Building crm 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.6.3:enforce (require-java-25) @ crm ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.version.RequireJavaVersion passed
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ crm ---
+[INFO] Copying 2 resources from src/main/resources to target/classes
+[INFO] Copying 12 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ crm ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 55 source files with javac [debug parameters release 25] to target/classes
+[INFO] /private/tmp/claude-503/-Users-pedro/da136a33-1ef0-460f-8ed5-d78bece6fa3f/scratchpad/qa-1-03/backend/src/main/java/br/com/akeel/crm/platform/jobs/JobsConfig.java: /private/tmp/claude-503/-Users-pedro/da136a33-1ef0-460f-8ed5-d78bece6fa3f/scratchpad/qa-1-03/backend/src/main/java/br/com/akeel/crm/platform/jobs/JobsConfig.java uses or overrides a deprecated API.
+[INFO] /private/tmp/claude-503/-Users-pedro/da136a33-1ef0-460f-8ed5-d78bece6fa3f/scratchpad/qa-1-03/backend/src/main/java/br/com/akeel/crm/platform/jobs/JobsConfig.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ crm ---
+[INFO] Copying 8 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ crm ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 70 source files with javac [debug parameters release 25] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ crm ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running br.com.akeel.crm.identity.FirstAdministratorTest
+19:02:51.063 [main] INFO org.testcontainers.images.PullPolicy -- Image pull policy will be performed by: DefaultPullPolicy()
+19:02:51.069 [main] INFO org.testcontainers.utility.ImageNameSubstitutor -- Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+19:02:51.077 [main] INFO org.testcontainers.DockerClientFactory -- Testcontainers version: 2.0.5
+19:02:51.399 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Found Docker environment with Docker accessed via Unix socket (/Users/pedro/.docker/run/docker.sock)
+19:02:51.401 [main] INFO org.testcontainers.DockerClientFactory -- Docker host IP address is localhost
+19:02:51.415 [main] INFO org.testcontainers.DockerClientFactory -- Connected to docker: 
+  Server Version: 29.7.2
+  API Version: 1.55
+  Operating System: Docker Desktop
+  Total Memory: 3916 MB
+  Labels: 
+    com.docker.desktop.address=unix:///Users/pedro/Library/Containers/com.docker.docker/Data/docker-cli.sock
+19:02:51.549 [main] INFO tc.testcontainers/ryuk:0.14.0 -- Creating container for image: testcontainers/ryuk:0.14.0
+19:02:51.671 [main] INFO org.testcontainers.utility.RegistryAuthLocator -- Credential helper/store (docker-credential-desktop) does not have credentials for https://index.docker.io/v1/
+19:02:51.744 [main] INFO tc.testcontainers/ryuk:0.14.0 -- Container testcontainers/ryuk:0.14.0 is starting: 78032f5dc49407881d59fd4811cbf24ffc809e67053aa098a7134b8ad449bf89
+19:02:51.993 [main] INFO tc.testcontainers/ryuk:0.14.0 -- Container testcontainers/ryuk:0.14.0 started in PT0.443532S
+19:02:51.997 [main] INFO org.testcontainers.utility.RyukResourceReaper -- Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+19:02:51.997 [main] INFO org.testcontainers.DockerClientFactory -- Checking the system...
+19:02:51.998 [main] INFO org.testcontainers.DockerClientFactory -- ✔︎ Docker server version should be at least 1.6.0
+19:02:51.998 [main] INFO tc.quay.io/keycloak/keycloak:26.8.2 -- Creating container for image: quay.io/keycloak/keycloak:26.8.2
+19:02:52.059 [main] INFO org.testcontainers.utility.RegistryAuthLocator -- Credential helper/store (docker-credential-desktop) does not have credentials for quay.io
+19:02:52.143 [main] INFO tc.quay.io/keycloak/keycloak:26.8.2 -- Container quay.io/keycloak/keycloak:26.8.2 is starting: 10b1425d0247f20d951e222b9e5932bddb043870602a0d29347ca51c7f322f86
+19:02:52.281 [main] INFO org.testcontainers.containers.wait.strategy.HttpWaitStrategy -- /stoic_sammet: Waiting for 240 seconds for URL: http://localhost:55007/realms/crm/.well-known/openid-configuration (where port 55007 maps to container port 8080)
+19:03:10.583 [main] INFO tc.quay.io/keycloak/keycloak:26.8.2 -- Container quay.io/keycloak/keycloak:26.8.2 started in PT18.584409S
+19:03:11.503 [main] INFO tc.postgres:18 -- Creating container for image: postgres:18
+19:03:11.579 [main] INFO tc.postgres:18 -- Container postgres:18 is starting: c779753abdc2de441bcb7f9f1745e49190e81263545acbc9b3ae9744a0e1c0ca
+19:03:12.610 [main] INFO tc.postgres:18 -- Container postgres:18 started in PT1.10704S
+19:03:12.611 [main] INFO tc.postgres:18 -- Container is started (JDBC URL: jdbc:postgresql://localhost:55049/test?loggerLevel=OFF)
+2026-11-30T19:03:13.074Z  INFO 10304 --- [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.6.1 using Java 25.0.5.1 with PID 10304 (started by pedro in /private/tmp/claude-503/-Users-pedro/da136a33-1ef0-460f-8ed5-d78bece6fa3f/scratchpad/qa-1-03/backend)
+2026-11-30T19:03:13.075Z  INFO 10304 --- [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-30T19:03:14.599Z  INFO 10304 --- [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 0 (http)
+2026-11-30T19:03:14.644Z  INFO 10304 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-30T19:03:14.645Z  INFO 10304 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-11-30T19:03:14.712Z  INFO 10304 --- [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 1610 ms
+2026-11-30T19:03:15.072Z  INFO 10304 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-11-30T19:03:15.122Z  INFO 10304 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@61c644fe
+2026-11-30T19:03:15.124Z  INFO 10304 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-11-30T19:03:15.155Z  INFO 10304 --- [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:55049/crm_aed992be53c744f8bd5a732d6d331538 (PostgreSQL 18.7)
+2026-11-30T19:03:15.297Z  INFO 10304 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-11-30T19:03:15.303Z  INFO 10304 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 9 migrations (execution time 00:00.026s)
+2026-11-30T19:03:15.326Z  INFO 10304 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-11-30T19:03:15.360Z  INFO 10304 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-11-30T19:03:15.367Z  INFO 10304 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - extensions"
+2026-11-30T19:03:15.425Z  INFO 10304 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - spring session"
+2026-11-30T19:03:15.451Z  INFO 10304 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "3 - scheduled tasks"
+2026-11-30T19:03:15.475Z  INFO 10304 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "4 - mail delivery"
+2026-11-30T19:03:15.491Z  INFO 10304 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "5 - domain events"
+2026-11-30T19:03:15.515Z  INFO 10304 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "6 - company"
+2026-11-30T19:03:15.527Z  INFO 10304 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "7 - access"
+2026-11-30T19:03:15.541Z  INFO 10304 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "8 - app user"
+2026-11-30T19:03:15.556Z  INFO 10304 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "9 - security log"
+2026-11-30T19:03:15.572Z  INFO 10304 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 9 migrations to schema "public", now at version v9 (execution time 00:00.107s)
+2026-11-30T19:03:16.927Z  INFO 10304 --- [           main] c.g.k.s.b.a.DbSchedulerAutoConfiguration : Creating db-scheduler using tasks from Spring context: [OneTimeTask name=system-mail, RecurringTask name=domain-events-relay, onComplete=OnCompleteReschedule with FixedDelay duration=PT1S, RecurringTask name=domain-events-resubmission, onComplete=OnCompleteReschedule with FixedDelay duration=PT1M]
+2026-11-30T19:03:16.938Z  INFO 10304 --- [           main] c.g.k.s.j.AutodetectJdbcCustomization    : Detected database PostgreSQL.
+2026-11-30T19:03:16.939Z  INFO 10304 --- [           main] c.g.k.s.j.AutodetectJdbcCustomization    : Using PostgreSQL jdbc-overrides.
+2026-11-30T19:03:16.944Z  INFO 10304 --- [           main] c.g.k.scheduler.SchedulerBuilder         : Creating scheduler with configuration: threads=10, pollInterval=1s, heartbeat=300s, enable-immediate-execution=false, enable-priority=false, table-name=scheduled_tasks, name=crm
+2026-11-30T19:03:16.947Z  INFO 10304 --- [           main] c.g.kagkarlsson.scheduler.Scheduler      : Using polling-strategy: type=FETCH, lowerLimit=0.5, upperLimit=3.0
+2026-11-30T19:03:17.967Z  INFO 10304 --- [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-11-30T19:03:18.040Z  INFO 10304 --- [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 55063 (http) with context path '/'
+2026-11-30T19:03:18.055Z  INFO 10304 --- [           main] o.s.s.config.TaskSchedulerRouter         : No TaskScheduler/ScheduledExecutorService bean found for scheduled processing
+2026-11-30T19:03:18.058Z  INFO 10304 --- [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 5.195 seconds (process running for 27.637)
+2026-11-30T19:03:18.125Z  INFO 10304 --- [           main] .s.b.a.l.ConditionEvaluationReportLogger : 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2026-11-30T19:03:18.136Z ERROR 10304 --- [           main] o.s.boot.SpringApplication               : Application run failed
+
+java.lang.IllegalStateException: invalid first administrator configuration
+	at br.com.akeel.crm.identity.FirstAdministrator.run(FirstAdministrator.java:26) ~[classes/:na]
+	at org.springframework.boot.SpringApplication.lambda$callRunner$0(SpringApplication.java:777) ~[spring-boot-4.2.0.jar:4.2.0]
+	at org.springframework.util.function.ThrowingConsumer$1.acceptWithException(ThrowingConsumer.java:82) ~[spring-core-7.1.0.jar:7.1.0]
+	at org.springframework.util.function.ThrowingConsumer.accept(ThrowingConsumer.java:60) ~[spring-core-7.1.0.jar:7.1.0]
+	at org.springframework.util.function.ThrowingConsumer$1.accept(ThrowingConsumer.java:86) ~[spring-core-7.1.0.jar:7.1.0]
+	at org.springframework.boot.SpringApplication.callRunner(SpringApplication.java:789) ~[spring-boot-4.2.0.jar:4.2.0]
+	at org.springframework.boot.SpringApplication.callRunner(SpringApplication.java:777) ~[spring-boot-4.2.0.jar:4.2.0]
+	at org.springframework.boot.SpringApplication.lambda$callRunners$0(SpringApplication.java:765) ~[spring-boot-4.2.0.jar:4.2.0]
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:186) ~[na:na]
+	at java.base/java.util.stream.SortedOps$SizedRefSortingSink.end(SortedOps.java:357) ~[na:na]
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:571) ~[na:na]
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:560) ~[na:na]
+	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:153) ~[na:na]
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:176) ~[na:na]
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:265) ~[na:na]
+	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:632) ~[na:na]
+	at org.springframework.boot.SpringApplication.callRunners(SpringApplication.java:765) ~[spring-boot-4.2.0.jar:4.2.0]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:316) ~[spring-boot-4.2.0.jar:4.2.0]
+	at org.springframework.boot.builder.SpringApplicationBuilder.run(SpringApplicationBuilder.java:142) ~[spring-boot-4.2.0.jar:4.2.0]
+	at br.com.akeel.crm.support.CrmInstance.start(CrmInstance.java:86) ~[test-classes/:na]
+	at br.com.akeel.crm.identity.FirstAdministratorTest.lambda$anEmailOutsideTheAkeelDomainStopsTheStartAndSaysWhy$0(FirstAdministratorTest.java:122) ~[test-classes/:na]
+	at org.assertj.core.api.ThrowableAssert.catchThrowable(ThrowableAssert.java:66) ~[assertj-core-3.27.7.jar:na]
+	at org.assertj.core.api.AssertionsForClassTypes.catchThrowable(AssertionsForClassTypes.java:908) ~[assertj-core-3.27.7.jar:na]
+	at org.assertj.core.api.Assertions.catchThrowable(Assertions.java:1476) ~[assertj-core-3.27.7.jar:na]
+	at br.com.akeel.crm.identity.FirstAdministratorTest.anEmailOutsideTheAkeelDomainStopsTheStartAndSaysWhy(FirstAdministratorTest.java:122) ~[test-classes/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[na:na]
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:700) ~[junit-platform-commons-6.1.3.jar:6.1.3]
+	at org.junit.platform.commons.support.ReflectionSupport.invokeMethod(ReflectionSupport.java:528) ~[junit-platform-commons-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.support.MethodReflectionUtils.invoke(MethodReflectionUtils.java:53) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:61) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:124) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:163) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:148) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:124) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:105) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:99) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:66) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:47) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:39) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:104) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:98) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invokeVoid(InterceptingExecutableInvoker.java:71) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$0(TestMethodTestDescriptor.java:219) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:215) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:157) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:70) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:176) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:139) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604) ~[na:na]
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:139) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604) ~[na:na]
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:139) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:36) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:52) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:58) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.executeEngine(EngineExecutionOrchestrator.java:256) ~[junit-platform-launcher-6.1.3.jar:6.1.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.failOrExecuteEngine(EngineExecutionOrchestrator.java:228) ~[junit-platform-launcher-6.1.3.jar:6.1.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:189) ~[junit-platform-launcher-6.1.3.jar:6.1.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:109) ~[junit-platform-launcher-6.1.3.jar:6.1.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:66) ~[junit-platform-launcher-6.1.3.jar:6.1.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:168) ~[junit-platform-launcher-6.1.3.jar:6.1.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:65) ~[junit-platform-launcher-6.1.3.jar:6.1.3]
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:137) ~[junit-platform-launcher-6.1.3.jar:6.1.3]
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:126) ~[junit-platform-launcher-6.1.3.jar:6.1.3]
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:71) ~[junit-platform-launcher-6.1.3.jar:6.1.3]
+	at org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$2(InterceptingLauncher.java:66) ~[junit-platform-launcher-6.1.3.jar:6.1.3]
+	at org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25) ~[junit-platform-launcher-6.1.3.jar:6.1.3]
+	at org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:65) ~[junit-platform-launcher-6.1.3.jar:6.1.3]
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:71) ~[junit-platform-launcher-6.1.3.jar:6.1.3]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[na:na]
+	at org.apache.maven.surefire.api.util.ReflectionUtils.invokeMethodWithArray(ReflectionUtils.java:125) ~[surefire-api-3.6.1.jar:3.6.1]
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.executeWithCancellationToken(LauncherAdapter.java:68) ~[surefire-junit-platform-3.6.1.jar:3.6.1]
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.execute(LauncherAdapter.java:54) ~[surefire-junit-platform-3.6.1.jar:3.6.1]
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:334) ~[surefire-junit-platform-3.6.1.jar:3.6.1]
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:304) ~[surefire-junit-platform-3.6.1.jar:3.6.1]
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:251) ~[surefire-junit-platform-3.6.1.jar:3.6.1]
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:409) ~[surefire-booter-3.6.1.jar:3.6.1]
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:190) ~[surefire-booter-3.6.1.jar:3.6.1]
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:547) ~[surefire-booter-3.6.1.jar:3.6.1]
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:535) ~[surefire-booter-3.6.1.jar:3.6.1]
+
+2026-11-30T19:03:18.143Z  INFO 10304 --- [           main] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-11-30T19:03:18.145Z  INFO 10304 --- [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-11-30T19:03:18.158Z  INFO 10304 --- [           main] .s.m.e.c.DefaultEventPublicationRegistry : No publications outstanding!
+2026-11-30T19:03:18.161Z  INFO 10304 --- [           main] c.g.kagkarlsson.scheduler.Scheduler      : Shutting down Scheduler.
+2026-11-30T19:03:18.161Z  INFO 10304 --- [           main] c.github.kagkarlsson.scheduler.Executor  : Letting running executions finish. Will wait up to 2xPT30M.
+2026-11-30T19:03:18.161Z  INFO 10304 --- [           main] c.github.kagkarlsson.scheduler.Executor  : Scheduler stopped.
+2026-11-30T19:03:18.163Z  INFO 10304 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-11-30T19:03:18.166Z  INFO 10304 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 27.38 s <<< FAILURE! -- in br.com.akeel.crm.identity.FirstAdministratorTest
+[ERROR] br.com.akeel.crm.identity.FirstAdministratorTest.anEmailOutsideTheAkeelDomainStopsTheStartAndSaysWhy -- Time elapsed: 6.728 s <<< FAILURE!
+java.lang.AssertionError: 
+[failure messages] 
+Expecting actual:
+  "invalid first administrator configuration
+"
+to contain:
+  "fulano@example.com" 
+	at br.com.akeel.crm.identity.FirstAdministratorTest.anEmailOutsideTheAkeelDomainStopsTheStartAndSaysWhy(FirstAdministratorTest.java:126)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   FirstAdministratorTest.anEmailOutsideTheAkeelDomainStopsTheStartAndSaysWhy:126 [failure messages] 
+Expecting actual:
+  "invalid first administrator configuration
+"
+to contain:
+  "fulano@example.com" 
+[INFO] 
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  32.308 s
+[INFO] Finished at: 2026-11-30T16:03:18-03:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.6.1:test (default-test) on project crm: There are test failures.
+[ERROR] 
+[ERROR] See /private/tmp/claude-503/-Users-pedro/da136a33-1ef0-460f-8ed5-d78bece6fa3f/scratchpad/qa-1-03/backend/target/surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

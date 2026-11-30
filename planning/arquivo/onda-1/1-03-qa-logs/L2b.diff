@@ -1,0 +1,12 @@
+diff --git a/src/main/java/br/com/akeel/crm/identity/CrmUsers.java b/src/main/java/br/com/akeel/crm/identity/CrmUsers.java
+index 718fe90..f189da3 100644
+--- a/src/main/java/br/com/akeel/crm/identity/CrmUsers.java
++++ b/src/main/java/br/com/akeel/crm/identity/CrmUsers.java
+@@ -132,7 +132,6 @@ class CrmUsers {
+         }
+         database.update(APP_USER)
+                 .set(USER_KEYCLOAK_SUB, subject)
+-                .set(USER_LAST_SEEN_AT, now)
+                 .where(USER_ID.eq(id))
+                 .execute();
+     }

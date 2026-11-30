@@ -1,0 +1,364 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------------------< br.com.akeel:crm >--------------------------
+[INFO] Building crm 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.6.3:enforce (require-java-25) @ crm ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.version.RequireJavaVersion passed
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ crm ---
+[INFO] Copying 2 resources from src/main/resources to target/classes
+[INFO] Copying 12 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ crm ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 55 source files with javac [debug parameters release 25] to target/classes
+[INFO] /private/tmp/claude-503/-Users-pedro/da136a33-1ef0-460f-8ed5-d78bece6fa3f/scratchpad/qa-1-03/backend/src/main/java/br/com/akeel/crm/platform/jobs/JobsConfig.java: /private/tmp/claude-503/-Users-pedro/da136a33-1ef0-460f-8ed5-d78bece6fa3f/scratchpad/qa-1-03/backend/src/main/java/br/com/akeel/crm/platform/jobs/JobsConfig.java uses or overrides a deprecated API.
+[INFO] /private/tmp/claude-503/-Users-pedro/da136a33-1ef0-460f-8ed5-d78bece6fa3f/scratchpad/qa-1-03/backend/src/main/java/br/com/akeel/crm/platform/jobs/JobsConfig.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ crm ---
+[INFO] Copying 8 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ crm ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 70 source files with javac [debug parameters release 25] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ crm ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running br.com.akeel.crm.identity.FirstAdministratorTest
+18:57:28.062 [main] INFO org.testcontainers.images.PullPolicy -- Image pull policy will be performed by: DefaultPullPolicy()
+18:57:28.069 [main] INFO org.testcontainers.utility.ImageNameSubstitutor -- Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+18:57:28.076 [main] INFO org.testcontainers.DockerClientFactory -- Testcontainers version: 2.0.5
+18:57:28.360 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Found Docker environment with Docker accessed via Unix socket (/Users/pedro/.docker/run/docker.sock)
+18:57:28.362 [main] INFO org.testcontainers.DockerClientFactory -- Docker host IP address is localhost
+18:57:28.375 [main] INFO org.testcontainers.DockerClientFactory -- Connected to docker: 
+  Server Version: 29.7.2
+  API Version: 1.55
+  Operating System: Docker Desktop
+  Total Memory: 3916 MB
+  Labels: 
+    com.docker.desktop.address=unix:///Users/pedro/Library/Containers/com.docker.docker/Data/docker-cli.sock
+18:57:28.481 [main] INFO tc.testcontainers/ryuk:0.14.0 -- Creating container for image: testcontainers/ryuk:0.14.0
+18:57:28.620 [main] INFO org.testcontainers.utility.RegistryAuthLocator -- Credential helper/store (docker-credential-desktop) does not have credentials for https://index.docker.io/v1/
+18:57:28.767 [main] INFO tc.testcontainers/ryuk:0.14.0 -- Container testcontainers/ryuk:0.14.0 is starting: 8d103301d0dfdd2c5c2460b36ec2b8702a48d1bf27c376fd92cd7391bdf296a6
+18:57:29.011 [main] INFO tc.testcontainers/ryuk:0.14.0 -- Container testcontainers/ryuk:0.14.0 started in PT0.530117S
+18:57:29.015 [main] INFO org.testcontainers.utility.RyukResourceReaper -- Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+18:57:29.015 [main] INFO org.testcontainers.DockerClientFactory -- Checking the system...
+18:57:29.016 [main] INFO org.testcontainers.DockerClientFactory -- ✔︎ Docker server version should be at least 1.6.0
+18:57:29.017 [main] INFO tc.quay.io/keycloak/keycloak:26.8.2 -- Creating container for image: quay.io/keycloak/keycloak:26.8.2
+18:57:29.079 [main] INFO org.testcontainers.utility.RegistryAuthLocator -- Credential helper/store (docker-credential-desktop) does not have credentials for quay.io
+18:57:29.155 [main] INFO tc.quay.io/keycloak/keycloak:26.8.2 -- Container quay.io/keycloak/keycloak:26.8.2 is starting: 82af66045eb30346c73a68ddb958cc3a1a5167b77cc3b1584a97521cae4eb6aa
+18:57:29.285 [main] INFO org.testcontainers.containers.wait.strategy.HttpWaitStrategy -- /blissful_lovelace: Waiting for 240 seconds for URL: http://localhost:54401/realms/crm/.well-known/openid-configuration (where port 54401 maps to container port 8080)
+18:57:47.663 [main] INFO tc.quay.io/keycloak/keycloak:26.8.2 -- Container quay.io/keycloak/keycloak:26.8.2 started in PT18.646422S
+18:57:48.469 [main] INFO tc.postgres:18 -- Creating container for image: postgres:18
+18:57:48.553 [main] INFO tc.postgres:18 -- Container postgres:18 is starting: a68c9f10e90e9b72814ababdf8f0eda4040ba3ff1c3c6296ea1ad6d464f14b45
+18:57:49.543 [main] INFO tc.postgres:18 -- Container postgres:18 started in PT1.073444S
+18:57:49.544 [main] INFO tc.postgres:18 -- Container is started (JDBC URL: jdbc:postgresql://localhost:54443/test?loggerLevel=OFF)
+2026-11-30T18:57:49.962Z  INFO 8841 --- [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.6.1 using Java 25.0.5.1 with PID 8841 (started by pedro in /private/tmp/claude-503/-Users-pedro/da136a33-1ef0-460f-8ed5-d78bece6fa3f/scratchpad/qa-1-03/backend)
+2026-11-30T18:57:49.965Z  INFO 8841 --- [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-30T18:57:51.040Z  INFO 8841 --- [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 0 (http)
+2026-11-30T18:57:51.050Z  INFO 8841 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-30T18:57:51.051Z  INFO 8841 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-11-30T18:57:51.078Z  INFO 8841 --- [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 1086 ms
+2026-11-30T18:57:51.281Z  INFO 8841 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-11-30T18:57:51.307Z  INFO 8841 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@4cd079fe
+2026-11-30T18:57:51.308Z  INFO 8841 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-11-30T18:57:51.324Z  INFO 8841 --- [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:54443/crm_50b4e0747787432c844c29abe0d8f8dc (PostgreSQL 18.7)
+2026-11-30T18:57:51.358Z  INFO 8841 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-11-30T18:57:51.360Z  INFO 8841 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 9 migrations (execution time 00:00.012s)
+2026-11-30T18:57:51.367Z  INFO 8841 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-11-30T18:57:51.399Z  INFO 8841 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-11-30T18:57:51.405Z  INFO 8841 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - extensions"
+2026-11-30T18:57:51.435Z  INFO 8841 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - spring session"
+2026-11-30T18:57:51.452Z  INFO 8841 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "3 - scheduled tasks"
+2026-11-30T18:57:51.466Z  INFO 8841 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "4 - mail delivery"
+2026-11-30T18:57:51.483Z  INFO 8841 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "5 - domain events"
+2026-11-30T18:57:51.495Z  INFO 8841 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "6 - company"
+2026-11-30T18:57:51.504Z  INFO 8841 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "7 - access"
+2026-11-30T18:57:51.514Z  INFO 8841 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "8 - app user"
+2026-11-30T18:57:51.524Z  INFO 8841 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "9 - security log"
+2026-11-30T18:57:51.531Z  INFO 8841 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 9 migrations to schema "public", now at version v9 (execution time 00:00.060s)
+2026-11-30T18:57:52.480Z  INFO 8841 --- [           main] c.g.k.s.b.a.DbSchedulerAutoConfiguration : Creating db-scheduler using tasks from Spring context: [OneTimeTask name=system-mail, RecurringTask name=domain-events-relay, onComplete=OnCompleteReschedule with FixedDelay duration=PT1S, RecurringTask name=domain-events-resubmission, onComplete=OnCompleteReschedule with FixedDelay duration=PT1M]
+2026-11-30T18:57:52.491Z  INFO 8841 --- [           main] c.g.k.s.j.AutodetectJdbcCustomization    : Detected database PostgreSQL.
+2026-11-30T18:57:52.491Z  INFO 8841 --- [           main] c.g.k.s.j.AutodetectJdbcCustomization    : Using PostgreSQL jdbc-overrides.
+2026-11-30T18:57:52.495Z  INFO 8841 --- [           main] c.g.k.scheduler.SchedulerBuilder         : Creating scheduler with configuration: threads=10, pollInterval=1s, heartbeat=300s, enable-immediate-execution=false, enable-priority=false, table-name=scheduled_tasks, name=crm
+2026-11-30T18:57:52.498Z  INFO 8841 --- [           main] c.g.kagkarlsson.scheduler.Scheduler      : Using polling-strategy: type=FETCH, lowerLimit=0.5, upperLimit=3.0
+2026-11-30T18:57:53.140Z  INFO 8841 --- [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-11-30T18:57:53.192Z  INFO 8841 --- [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 54456 (http) with context path '/'
+2026-11-30T18:57:53.201Z  INFO 8841 --- [           main] o.s.s.config.TaskSchedulerRouter         : No TaskScheduler/ScheduledExecutorService bean found for scheduled processing
+2026-11-30T18:57:53.203Z  INFO 8841 --- [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 3.446 seconds (process running for 25.737)
+2026-11-30T18:57:53.258Z  INFO 8841 --- [           main] org.jooq.Constants                       : 
+                                      
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@  @@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@  @@  @@    @@@@@@@@@@
+@@@@@@@@@@  @@@@  @@  @@    @@@@@@@@@@
+@@@@@@@@@@        @@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@        @@        @@@@@@@@@@
+@@@@@@@@@@    @@  @@  @@@@  @@@@@@@@@@
+@@@@@@@@@@    @@  @@  @@@@  @@@@@@@@@@
+@@@@@@@@@@        @@  @  @  @@@@@@@@@@
+@@@@@@@@@@        @@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@  @@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@  Thank you for using jOOQ 3.21.9 (Build date: 2026-09-24T13:35:23Z)
+                                      
+2026-11-30T18:57:53.259Z  INFO 8841 --- [           main] org.jooq.Constants                       : 
+
+jOOQ tip of the day: Don't want tips? Use the -Dorg.jooq.no-tips=true system property
+
+2026-11-30T18:57:53.280Z  INFO 8841 --- [           main] o.j.i.D.logVersionSupport                : Version                  : Database version is supported by dialect SQLDialect.POSTGRES: 18.7 (Debian 18.7-1.pgdg13+5)
+2026-11-30T18:57:53.536Z  WARN 8841 --- [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-11-30T18:57:53.538Z  INFO 8841 --- [           main] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-11-30T18:57:53.540Z  INFO 8841 --- [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-11-30T18:57:53.544Z  INFO 8841 --- [           main] .s.m.e.c.DefaultEventPublicationRegistry : No publications outstanding!
+2026-11-30T18:57:53.547Z  INFO 8841 --- [           main] c.g.kagkarlsson.scheduler.Scheduler      : Shutting down Scheduler.
+2026-11-30T18:57:53.547Z  INFO 8841 --- [           main] c.github.kagkarlsson.scheduler.Executor  : Letting running executions finish. Will wait up to 2xPT30M.
+2026-11-30T18:57:53.547Z  INFO 8841 --- [           main] c.github.kagkarlsson.scheduler.Executor  : Scheduler stopped.
+2026-11-30T18:57:53.549Z  INFO 8841 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-11-30T18:57:53.550Z  INFO 8841 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 25.77 s <<< FAILURE! -- in br.com.akeel.crm.identity.FirstAdministratorTest
+[ERROR] br.com.akeel.crm.identity.FirstAdministratorTest.theFirstStartWithTheVariableCreatesTheCompanyTheRootGroupTheAdministratorSetAndTheInvitedAdministrator -- Time elapsed: 5.174 s <<< FAILURE!
+java.lang.AssertionError: 
+[the Administrador set grants every key] 
+Expecting actual:
+  ["bulk.edit",
+    "data.export",
+    "data.import",
+    "deal.create",
+    "lead.create",
+    "filter.share",
+    "goals.manage",
+    "trash.manage",
+    "deal.edit_any",
+    "deal.edit_own",
+    "contact.create",
+    "deal.edit_team",
+    "product.create",
+    "product.manage",
+    "project.create",
+    "activity.create",
+    "deal.delete_any",
+    "deal.delete_own",
+    "metadata.manage",
+    "pipeline.manage",
+    "contact.edit_any",
+    "contact.edit_own",
+    "deal.delete_team",
+    "discount.approve",
+    "record.share_any",
+    "record.share_own",
+    "stats.viewOthers",
+    "activity.edit_any",
+    "activity.edit_own",
+    "automation.manage",
+    "contact.edit_team",
+    "contact.merge_any",
+    "contact.merge_own",
+    "record.share_team",
+    "activity.edit_team",
+    "contact.delete_any",
+    "contact.delete_own",
+    "contact.merge_team",
+    "integration.manage",
+    "permissions.manage",
+    "activity.delete_any",
+    "activity.delete_own",
+    "contact.delete_team",
+    "activity.delete_team",
+    "deal.changeOwner_any",
+    "deal.changeOwner_own",
+    "deal.changeOwner_team",
+    "proposal.template.manage"]
+to contain exactly in any order:
+  ["deal.create",
+    "lead.create",
+    "contact.create",
+    "activity.create",
+    "product.create",
+    "project.create",
+    "bulk.edit",
+    "data.import",
+    "data.export",
+    "filter.share",
+    "stats.viewOthers",
+    "pipeline.manage",
+    "metadata.manage",
+    "product.manage",
+    "proposal.template.manage",
+    "discount.approve",
+    "goals.manage",
+    "automation.manage",
+    "integration.manage",
+    "permissions.manage",
+    "trash.manage",
+    "privacy.manage",
+    "deal.edit_own",
+    "deal.edit_team",
+    "deal.edit_any",
+    "deal.delete_own",
+    "deal.delete_team",
+    "deal.delete_any",
+    "deal.changeOwner_own",
+    "deal.changeOwner_team",
+    "deal.changeOwner_any",
+    "contact.edit_own",
+    "contact.edit_team",
+    "contact.edit_any",
+    "contact.delete_own",
+    "contact.delete_team",
+    "contact.delete_any",
+    "contact.merge_own",
+    "contact.merge_team",
+    "contact.merge_any",
+    "activity.edit_own",
+    "activity.edit_team",
+    "activity.edit_any",
+    "activity.delete_own",
+    "activity.delete_team",
+    "activity.delete_any",
+    "record.share_own",
+    "record.share_team",
+    "record.share_any"]
+but could not find the following elements:
+  ["privacy.manage"]
+
+	at br.com.akeel.crm.identity.FirstAdministratorTest.theFirstStartWithTheVariableCreatesTheCompanyTheRootGroupTheAdministratorSetAndTheInvitedAdministrator(FirstAdministratorTest.java:55)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   FirstAdministratorTest.theFirstStartWithTheVariableCreatesTheCompanyTheRootGroupTheAdministratorSetAndTheInvitedAdministrator:55 [the Administrador set grants every key] 
+Expecting actual:
+  ["bulk.edit",
+    "data.export",
+    "data.import",
+    "deal.create",
+    "lead.create",
+    "filter.share",
+    "goals.manage",
+    "trash.manage",
+    "deal.edit_any",
+    "deal.edit_own",
+    "contact.create",
+    "deal.edit_team",
+    "product.create",
+    "product.manage",
+    "project.create",
+    "activity.create",
+    "deal.delete_any",
+    "deal.delete_own",
+    "metadata.manage",
+    "pipeline.manage",
+    "contact.edit_any",
+    "contact.edit_own",
+    "deal.delete_team",
+    "discount.approve",
+    "record.share_any",
+    "record.share_own",
+    "stats.viewOthers",
+    "activity.edit_any",
+    "activity.edit_own",
+    "automation.manage",
+    "contact.edit_team",
+    "contact.merge_any",
+    "contact.merge_own",
+    "record.share_team",
+    "activity.edit_team",
+    "contact.delete_any",
+    "contact.delete_own",
+    "contact.merge_team",
+    "integration.manage",
+    "permissions.manage",
+    "activity.delete_any",
+    "activity.delete_own",
+    "contact.delete_team",
+    "activity.delete_team",
+    "deal.changeOwner_any",
+    "deal.changeOwner_own",
+    "deal.changeOwner_team",
+    "proposal.template.manage"]
+to contain exactly in any order:
+  ["deal.create",
+    "lead.create",
+    "contact.create",
+    "activity.create",
+    "product.create",
+    "project.create",
+    "bulk.edit",
+    "data.import",
+    "data.export",
+    "filter.share",
+    "stats.viewOthers",
+    "pipeline.manage",
+    "metadata.manage",
+    "product.manage",
+    "proposal.template.manage",
+    "discount.approve",
+    "goals.manage",
+    "automation.manage",
+    "integration.manage",
+    "permissions.manage",
+    "trash.manage",
+    "privacy.manage",
+    "deal.edit_own",
+    "deal.edit_team",
+    "deal.edit_any",
+    "deal.delete_own",
+    "deal.delete_team",
+    "deal.delete_any",
+    "deal.changeOwner_own",
+    "deal.changeOwner_team",
+    "deal.changeOwner_any",
+    "contact.edit_own",
+    "contact.edit_team",
+    "contact.edit_any",
+    "contact.delete_own",
+    "contact.delete_team",
+    "contact.delete_any",
+    "contact.merge_own",
+    "contact.merge_team",
+    "contact.merge_any",
+    "activity.edit_own",
+    "activity.edit_team",
+    "activity.edit_any",
+    "activity.delete_own",
+    "activity.delete_team",
+    "activity.delete_any",
+    "record.share_own",
+    "record.share_team",
+    "record.share_any"]
+but could not find the following elements:
+  ["privacy.manage"]
+
+[INFO] 
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  30.401 s
+[INFO] Finished at: 2026-11-30T15:57:54-03:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.6.1:test (default-test) on project crm: There are test failures.
+[ERROR] 
+[ERROR] See /private/tmp/claude-503/-Users-pedro/da136a33-1ef0-460f-8ed5-d78bece6fa3f/scratchpad/qa-1-03/backend/target/surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

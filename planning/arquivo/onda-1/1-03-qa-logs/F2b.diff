@@ -1,0 +1,12 @@
+diff --git a/src/main/java/br/com/akeel/crm/identity/CrmUsers.java b/src/main/java/br/com/akeel/crm/identity/CrmUsers.java
+index 718fe90..021d341 100644
+--- a/src/main/java/br/com/akeel/crm/identity/CrmUsers.java
++++ b/src/main/java/br/com/akeel/crm/identity/CrmUsers.java
+@@ -67,6 +67,7 @@ class CrmUsers {
+     @Transactional
+     public void seedFirstAdministrator(String email) {
+         database.execute("select pg_advisory_xact_lock(?)", FIRST_ADMINISTRATOR_LOCK);
++        { UUID c = ids.newId(); database.insertInto(COMPANY).set(COMPANY_ID, c).set(COMPANY_NAME, COMPANY_DEFAULT_NAME).execute(); access.rootGroup(c); access.administratorSet(c); }
+         if (database.fetchExists(APP_USER, USER_IS_ADMIN.isTrue())) {
+             return;
+         }

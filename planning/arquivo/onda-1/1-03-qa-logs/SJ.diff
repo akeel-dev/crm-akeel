@@ -1,0 +1,19 @@
+diff --git a/src/main/java/br/com/akeel/crm/identity/SessionController.java b/src/main/java/br/com/akeel/crm/identity/SessionController.java
+index 11413d4..064c4d4 100644
+--- a/src/main/java/br/com/akeel/crm/identity/SessionController.java
++++ b/src/main/java/br/com/akeel/crm/identity/SessionController.java
+@@ -31,13 +31,6 @@ class SessionController {
+ 
+     @GetMapping(path = "/api/session", produces = MediaType.APPLICATION_JSON_VALUE)
+     SessionView session(@AuthenticationPrincipal OidcUser user, HttpServletRequest request) {
+-        return users.activeBySubject(user.getSubject()).orElseThrow(() -> {
+-            HttpSession session = request.getSession(false);
+-            if (session != null) {
+-                session.invalidate();
+-            }
+-            SecurityContextHolder.clearContext();
+-            return new InsufficientAuthenticationException("The session does not belong to an active CRM user");
+-        });
++        return users.activeBySubject(user.getSubject()).orElseGet(() -> new SessionView(UUID.nameUUIDFromBytes(user.getSubject().getBytes()), user.getFullName(), user.getEmail(), false, "America/Sao_Paulo"));
+     }
+ }

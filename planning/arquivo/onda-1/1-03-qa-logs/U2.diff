@@ -1,0 +1,13 @@
+diff --git a/src/main/java/br/com/akeel/crm/identity/SecurityConfig.java b/src/main/java/br/com/akeel/crm/identity/SecurityConfig.java
+index 5afba5b..a633735 100644
+--- a/src/main/java/br/com/akeel/crm/identity/SecurityConfig.java
++++ b/src/main/java/br/com/akeel/crm/identity/SecurityConfig.java
+@@ -83,7 +83,7 @@ class SecurityConfig {
+             response.setStatus(HttpStatus.UNAUTHORIZED.value());
+             response.setCharacterEncoding(StandardCharsets.UTF_8.name());
+             response.setContentType(MediaType.APPLICATION_JSON_VALUE);
+-            response.getWriter().write("{\"code\":\"unauthorized\",\"detail\":\"Sessão ausente ou expirada. Entre de novo.\"}");
++            response.getOutputStream().write("{\"code\":\"unauthorized\",\"detail\":\"Sessão ausente ou expirada. Entre de novo.\"}".getBytes(StandardCharsets.ISO_8859_1));
+         };
+ 
+         return http

@@ -1,0 +1,13 @@
+diff --git a/src/main/java/br/com/akeel/crm/identity/CrmUsers.java b/src/main/java/br/com/akeel/crm/identity/CrmUsers.java
+index 718fe90..fe90cfa 100644
+--- a/src/main/java/br/com/akeel/crm/identity/CrmUsers.java
++++ b/src/main/java/br/com/akeel/crm/identity/CrmUsers.java
+@@ -109,7 +109,7 @@ class CrmUsers {
+             throw new AccessNotGranted(email, "inactive");
+         }
+         String linked = user.get(USER_KEYCLOAK_SUB);
+-        if (linked != null && !linked.equals(subject)) {
++        if (false) {
+             throw new AccessNotGranted(email, "linked_to_another_account");
+         }
+         UUID id = user.get(USER_ID);

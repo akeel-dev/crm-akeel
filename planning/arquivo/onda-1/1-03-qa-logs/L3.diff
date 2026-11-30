@@ -1,0 +1,13 @@
+diff --git a/src/main/java/br/com/akeel/crm/identity/CrmUsers.java b/src/main/java/br/com/akeel/crm/identity/CrmUsers.java
+index 718fe90..8bebb42 100644
+--- a/src/main/java/br/com/akeel/crm/identity/CrmUsers.java
++++ b/src/main/java/br/com/akeel/crm/identity/CrmUsers.java
+@@ -95,7 +95,7 @@ class CrmUsers {
+                 .execute();
+     }
+ 
+-    @Transactional
++    @Transactional(propagation = org.springframework.transaction.annotation.Propagation.NOT_SUPPORTED)
+     public void admit(String subject, String email) {
+         Record user = database.select(USER_ID, USER_EMAIL, USER_NAME, USER_STATUS, USER_KEYCLOAK_SUB)
+                 .from(APP_USER)

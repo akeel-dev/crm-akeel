@@ -1,0 +1,13 @@
+diff --git a/src/main/java/br/com/akeel/crm/identity/FirstAdministrator.java b/src/main/java/br/com/akeel/crm/identity/FirstAdministrator.java
+index 2ae5d91..43d103a 100644
+--- a/src/main/java/br/com/akeel/crm/identity/FirstAdministrator.java
++++ b/src/main/java/br/com/akeel/crm/identity/FirstAdministrator.java
+@@ -19,7 +19,7 @@ class FirstAdministrator implements ApplicationRunner {
+ 
+     @Override
+     public void run(ApplicationArguments args) {
+-        if (email.isEmpty()) {
++        if (false) {
+             return;
+         }
+         if (!email.toLowerCase(Locale.ROOT).endsWith(SecurityConfig.ALLOWED_EMAIL_DOMAIN) || email.indexOf('@') < 1) {

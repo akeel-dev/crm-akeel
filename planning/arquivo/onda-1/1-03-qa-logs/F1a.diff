@@ -1,0 +1,13 @@
+diff --git a/src/main/java/br/com/akeel/crm/access/AccessSetup.java b/src/main/java/br/com/akeel/crm/access/AccessSetup.java
+index 9a421ae..53dd9b6 100644
+--- a/src/main/java/br/com/akeel/crm/access/AccessSetup.java
++++ b/src/main/java/br/com/akeel/crm/access/AccessSetup.java
+@@ -86,7 +86,7 @@ public class AccessSetup {
+                             .set(SET_COMPANY_ID, companyId)
+                             .set(SET_NAME, ADMINISTRATOR_SET_NAME)
+                             .set(SET_FLAGS, JSONB.valueOf(json.writeValueAsString(flags)))
+-                            .set(SET_IS_DEFAULT, true)
++                            .set(SET_IS_DEFAULT, false)
+                             .set(SET_CREATED_AT, now)
+                             .set(SET_UPDATED_AT, now)
+                             .execute();

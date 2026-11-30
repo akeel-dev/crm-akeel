@@ -1,0 +1,12 @@
+diff --git a/src/main/java/br/com/akeel/crm/identity/CrmUsers.java b/src/main/java/br/com/akeel/crm/identity/CrmUsers.java
+index 718fe90..606cd45 100644
+--- a/src/main/java/br/com/akeel/crm/identity/CrmUsers.java
++++ b/src/main/java/br/com/akeel/crm/identity/CrmUsers.java
+@@ -130,6 +130,7 @@ class CrmUsers {
+                     null));
+             return;
+         }
++        events.publish(new NewDomainEvent(USER_ACTIVATED, new Actor("user", id.toString(), user.get(USER_NAME)), "user", id, new EventPayload(Map.of("id", id), Map.of()), null));
+         database.update(APP_USER)
+                 .set(USER_KEYCLOAK_SUB, subject)
+                 .set(USER_LAST_SEEN_AT, now)

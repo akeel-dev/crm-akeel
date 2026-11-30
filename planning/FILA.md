@@ -29,7 +29,7 @@ para a COLHEITA: o portão mede o e2e pelos dois caminhos.
 |---|---|---|---|
 | 1-01 | ✅ fechada; ADR 0005 aceito | raiz `080b64a`, `dd7238f`, `35cdba8` | `reviews/1-01.md`: passa com ressalvas; N3 e N6 resolvidos pelo Planejador em `16bf871` |
 | 1-02 | ✅ fechada | frontend `e478e95`, `a257ee7`, `e4a55a7`, `10dbd0b`, `69c3a87`, `eabd04e`, `6f238cb` | `reviews/1-02.md`: não passou (B1), reconferida e passa com ressalvas (`f9e6038`) |
-| 1-03 | em voo: correção do B1 (QA mede e registra as sabotagens dos critérios 2–8) | backend `8cdc538`, `de797ce`, `5f39770`, `166f19e`; frontend `9655fe1`, `2667539`; raiz `bec008d`, `35db77f`, `9c04cde`, `a2ba5d1`, `ac8fbfe` | `reviews/1-03.md`: não passa, um bloqueante (B1, critério 10 sem evidência); N1–N7 não bloqueantes |
+| 1-03 | em voo: Revisor reconfere o B1 (sabotagens do QA gravadas em `planning/arquivo/1-03-sabotagens.md`) | backend `8cdc538`, `de797ce`, `5f39770`, `166f19e`; frontend `9655fe1`, `2667539`; raiz `bec008d`, `35db77f`, `9c04cde`, `a2ba5d1`, `ac8fbfe` | `reviews/1-03.md`: não passa, um bloqueante (B1, critério 10 sem evidência); N1–N7 não bloqueantes |
 
 ### Para mostrar ao humano
 
@@ -49,8 +49,7 @@ prioridade (decisoes 30/11 §2).
 
 | Papel | Próxima ação | Bloqueada por |
 |---|---|---|
-| qa | 1-03, B1: sabotagens dos critérios 2–8 | — |
-| revisor | reconferir o B1 da 1-03 | o QA |
+| revisor | reconferir o B1 da 1-03 | — |
 | devops | 1-04 | 1-03 |
 | orquestrador | `/colher` (o achado do e2e) | — |
 

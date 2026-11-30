@@ -1,0 +1,15 @@
+diff --git a/src/main/java/br/com/akeel/crm/identity/CrmUsers.java b/src/main/java/br/com/akeel/crm/identity/CrmUsers.java
+index 718fe90..c9e3db4 100644
+--- a/src/main/java/br/com/akeel/crm/identity/CrmUsers.java
++++ b/src/main/java/br/com/akeel/crm/identity/CrmUsers.java
+@@ -124,10 +124,6 @@ class CrmUsers {
+                     .where(USER_ID.eq(id))
+                     .execute();
+             String name = user.get(USER_NAME);
+-            events.publish(new NewDomainEvent(USER_ACTIVATED, new Actor("user", id.toString(), name), "user", id,
+-                    new EventPayload(Map.of("id", id, "email", user.get(USER_EMAIL), "name", name, "status", ACTIVE),
+-                            Map.of("status", new Change(INVITED, ACTIVE))),
+-                    null));
+             return;
+         }
+         database.update(APP_USER)

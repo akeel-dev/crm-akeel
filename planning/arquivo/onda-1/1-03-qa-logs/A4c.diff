@@ -1,0 +1,13 @@
+diff --git a/src/main/java/br/com/akeel/crm/identity/CrmUsers.java b/src/main/java/br/com/akeel/crm/identity/CrmUsers.java
+index 718fe90..9469bff 100644
+--- a/src/main/java/br/com/akeel/crm/identity/CrmUsers.java
++++ b/src/main/java/br/com/akeel/crm/identity/CrmUsers.java
+@@ -102,7 +102,7 @@ class CrmUsers {
+                 .where(userEmailIs(email))
+                 .forUpdate()
+                 .fetchOne();
+-        if (user == null) {
++        if (user == null || INVITED.equals(user.get(USER_STATUS))) {
+             throw new AccessNotGranted(email, "not_invited");
+         }
+         if (INACTIVE.equals(user.get(USER_STATUS))) {

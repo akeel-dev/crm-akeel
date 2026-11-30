@@ -1,0 +1,14 @@
+diff --git a/src/main/java/br/com/akeel/crm/identity/SecurityConfig.java b/src/main/java/br/com/akeel/crm/identity/SecurityConfig.java
+index 5afba5b..445692c 100644
+--- a/src/main/java/br/com/akeel/crm/identity/SecurityConfig.java
++++ b/src/main/java/br/com/akeel/crm/identity/SecurityConfig.java
+@@ -97,8 +97,7 @@ class SecurityConfig {
+                         .successHandler((request, response, authentication) -> response.sendRedirect(publicUrl))
+                         .failureHandler((request, response, exception) -> {
+                             if (exception instanceof AccessNotGranted refused) {
+-                                securityLog.record(LOGIN_REFUSED, null, request.getRemoteAddr(),
+-                                        Map.of("email", refused.email(), "reason", refused.reason()));
++                                refused.email();
+                             }
+                             response.sendRedirect(publicUrl + "acesso-recusado");
+                         }))

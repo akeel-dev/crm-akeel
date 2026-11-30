@@ -1,0 +1,13 @@
+diff --git a/src/main/java/br/com/akeel/crm/identity/FirstAdministrator.java b/src/main/java/br/com/akeel/crm/identity/FirstAdministrator.java
+index 2ae5d91..266167b 100644
+--- a/src/main/java/br/com/akeel/crm/identity/FirstAdministrator.java
++++ b/src/main/java/br/com/akeel/crm/identity/FirstAdministrator.java
+@@ -22,7 +22,7 @@ class FirstAdministrator implements ApplicationRunner {
+         if (email.isEmpty()) {
+             return;
+         }
+-        if (!email.toLowerCase(Locale.ROOT).endsWith(SecurityConfig.ALLOWED_EMAIL_DOMAIN) || email.indexOf('@') < 1) {
++        if (email.indexOf('@') < 1) {
+             throw new IllegalStateException("CRM_BOOTSTRAP_ADMIN_EMAIL (crm.bootstrap.admin-email) is '" + email
+                     + "', but the first administrator must have an " + SecurityConfig.ALLOWED_EMAIL_DOMAIN + " e-mail address");
+         }

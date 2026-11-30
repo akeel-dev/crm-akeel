@@ -36,3 +36,58 @@ pega `truncate` e schema; `identity`, `access` e `audit` não usam o pacote base
 
 **Limites:** a regra de rotas depende do `OpenApiContractTest` (na suíte) manter o `openapi.json`; a posse é
 varredura de texto (SQL concatenado escapa). O item 6 do ADR fica com 1-26 e 1-27 ("Guardado por"), não aqui.
+
+## QA — critérios 2 a 8 (backend `166f19e`, 2026-11-30, macOS, JDK 25) — correção do B1 de `reviews/1-03.md`
+
+Procedência: ⚠️ relato do QA; logs e diffs de cada sabotagem, e o script que as rodou, em
+`onda-1/1-03-qa-logs/` (`<ID>.log`, `<ID>.diff`, `run.sh`). Clone descartável com HEAD `166f19e`.
+Cada sabotagem: diff gravado → `comandos.teste_unico` nas classes-alvo → `git checkout . && git clean -fd src openapi`
+→ `git status --short` vazio (vazio em todas).
+
+Linha de base, 9 classes (`FirstAdministratorTest`, `FirstLoginLinkTest`, `AccessRefusedTest`, `SessionViewTest`,
+`UnauthorizedEncodingTest`, `NoRoleAuthorizationTest`, `SessionContractTest`, `SessionAcrossInstancesTest`,
+`BffLoginTest`): **S0** antes e **S1** depois de tudo, ambas `Tests run: 40, Failures: 0, Errors: 0`, exit 0.
+
+| # | Crit. | Teste | Sabotagem (linha do `166f19e`) | Resultado |
+|---|---|---|---|---|
+| F1a | 2 | `FirstAdministratorTest#theFirstStart…` | `AccessSetup.java:89` → `SET_IS_DEFAULT, false` | vermelho (`:54`) |
+| F1b | 2 | idem | `PermissionCatalog.java:12` → sem `privacy.manage` | vermelho (`:55`) |
+| F2 | 2 | `#withAnAdministratorAlreadyInTheDatabase…` | `CrmUsers.java:70` → `if (false)` | vermelho (`:96`) |
+| F2 | 2 | `#startingAgainCreatesNothingNew` | idem | vermelho por erro `DuplicateKey` (o `unique` de `email` segura); ver F2b |
+| F2b | 2 | `#startingAgainCreatesNothingNew` | `CrmUsers.java:69` → recria company, grupo e conjunto a cada subida | vermelho (`:80`) |
+| F3a | 2 | `#withoutTheVariable…` | `FirstAdministrator.java:22` → `if (false)` | vermelho por erro: a aplicação não sobe, que é o afirmado |
+| F3b | 2 | idem | `FirstAdministrator.java:23` → semeia `padrao@akeel.com.br` sem a variável | vermelho (`:110`) |
+| F4 | 2 | `#anEmailOutsideTheAkeelDomain…` | `FirstAdministrator.java:25` → sem `endsWith(@akeel.com.br)` | vermelho (`:124`) |
+| F4b | 2 | idem | `FirstAdministrator.java:26-27` → mensagem genérica | vermelho (`:126`) |
+| L1a | 3 | `FirstLoginLinkTest#theFirstLogin…` | `CrmUsers.java:127-130` → sem `user.activated` | vermelho (`:75`) |
+| L1b | 3 | idem | `CrmUsers.java:121` → sem `last_seen_at` (INVITED) | vermelho (`:72`) |
+| L1c | 3 | idem | `CrmUsers.java:121` → `OffsetDateTime.now(UTC)` no lugar do `Clock` | vermelho (`:73`) |
+| L2a | 3 | `#theNextLogin…` | `CrmUsers.java:133` → ACTIVE também publica | vermelho (`:93`) |
+| L2b | 3 | idem | `CrmUsers.java:135` → sem `last_seen_at` (ACTIVE) | vermelho (`:94`) |
+| L3 | 3 | `#whenTheEventCannotBeWritten…` | `CrmUsers.java:98` → `admit` `NOT_SUPPORTED` | vermelho (`:122`, `ACTIVE` mantido sem evento) |
+| L4 | 3 (gêmeo) | `#withTheEventWritable…` | `CrmUsers.java:117` → INVITED não ativa | gêmeo vermelho, ausência verde |
+| A4a | 4 | `AccessRefusedTest#someoneVerifiedFromAkeelWithoutAUser…` | `SecurityConfig.java:100-101` → sem `securityLog.record` | vermelho (`:115`) |
+| A4d | 4 | idem | `SecurityConfig.java:100` → IP fixo | vermelho (`:117`) |
+| A4b | 4 | idem | `CrmUsers.java:106` → sem `app_user` entra | vermelho (`:107`) |
+| A4e | 4 | idem (classe inteira) | recusa insere `app_user` INVITED | vermelho (`:48`); 1ª versão verde por não inserir nada (`A4e.log`), refeita como A4e2 |
+| A4c | 4 (gêmeo) | `#anInvitedPersonIsAdmitted…` | `CrmUsers.java:105` → INVITED recusado | gêmeo vermelho, ausência verde |
+| A5a | 5 | `#anInactiveUserIsRefused…` | `CrmUsers.java:108` → `if (false)` | vermelho (`:66`) |
+| A5b | 5 (gêmeo) | `#theSameUserActiveIsAdmitted` | `CrmUsers.java:108` → recusa tudo que não é INVITED | gêmeo vermelho, ausência verde |
+| A6a | 6 | `#anActiveUserLinkedToAnotherSub…` | `CrmUsers.java:112` → `if (false)` | vermelho (`:87`) |
+| A6b | 6 (gêmeo) | `#anActiveUserLinkedToTheSameSub…` | `CrmUsers.java:112` → recusa qualquer vínculo | gêmeo vermelho, ausência verde |
+| V1 | 7 | `SessionViewTest#theSession…`; `SessionAcrossInstancesTest` | `SessionController.java:34` → `name` do token | os 2 vermelhos |
+| V2 | 7 | `SessionViewTest`; `NoRoleAuthorizationTest` | `SessionController.java:34` → `is_admin` pela claim `groups` | vermelhos, e `productionCodeDoesNotReadRoleOrGroupClaims` também |
+| V3 | 7 | `SessionViewTest#theSession…` | `time_zone` fixo | vermelho (`:53`) |
+| V4 | 7 | `SessionViewTest#aCrmAdministratorOutside…` | `is_admin` sempre `false` | vermelho (`:64`) |
+| V5 | 7 | `SessionViewTest` (2); `SessionAcrossInstancesTest` | `id` = `sub` do token | os 3 vermelhos |
+| V6 | 7 | `BffLoginTest`; `NoRoleAuthorizationTest` | `SessionController.java:23` → `@JsonIgnore` em `time_zone` | os 2 vermelhos |
+| V7 | 7 | `SessionContractTest` | `openapi.json:13-15` → sem `is_admin` | vermelho (`:35`) |
+| U1 | 8 | `UnauthorizedEncodingTest` | `SecurityConfig.java:84` → sem `setCharacterEncoding(UTF-8)` | vermelho (`:56`) |
+| U2 | 8 | idem | `SecurityConfig.java:86` → declara UTF-8, escreve ISO-8859-1 | vermelho (`:58`) |
+
+**Sobreviveu — SJ (= N1 de `reviews/1-03.md`):** `SessionController.java:34-41`, o `orElseThrow` (invalida a sessão,
+401) trocado por uma `SessionView` montada do token. As 9 classes: exit 0, 40/0 (`SJ.log`). Nenhum teste cobre
+"sessão autenticada de quem não é `app_user` ACTIVE → 401". O critério 4 fica ileso (a recusa ali é no login).
+Fechar pede um teste que abra a sessão de um ACTIVE, mude o `status` no banco e espere 401 em `GET /api/session`.
+
+`IdentitySchemaTest` (critério 1) fica fora do critério 10; a sabotagem SK do Revisor já o mostra vermelho.

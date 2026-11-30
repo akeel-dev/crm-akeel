@@ -1,0 +1,3 @@
+ src/main/java/br/com/akeel/crm/identity/CrmUsers.java       | 5 +++++
+ src/main/java/br/com/akeel/crm/identity/SecurityConfig.java | 1 +
+ 2 files changed, 6 insertions(+)

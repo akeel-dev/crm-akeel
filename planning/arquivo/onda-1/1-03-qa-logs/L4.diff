@@ -1,0 +1,12 @@
+diff --git a/src/main/java/br/com/akeel/crm/identity/CrmUsers.java b/src/main/java/br/com/akeel/crm/identity/CrmUsers.java
+index 718fe90..ca236db 100644
+--- a/src/main/java/br/com/akeel/crm/identity/CrmUsers.java
++++ b/src/main/java/br/com/akeel/crm/identity/CrmUsers.java
+@@ -115,6 +115,7 @@ class CrmUsers {
+         UUID id = user.get(USER_ID);
+         OffsetDateTime now = now();
+         if (INVITED.equals(user.get(USER_STATUS))) {
++            if (subject != null) return;
+             database.update(APP_USER)
+                     .set(USER_KEYCLOAK_SUB, subject)
+                     .set(USER_STATUS, ACTIVE)

@@ -1,0 +1,13 @@
+diff --git a/src/main/java/br/com/akeel/crm/access/internal/PermissionCatalog.java b/src/main/java/br/com/akeel/crm/access/internal/PermissionCatalog.java
+index 3ed2fae..90b489d 100644
+--- a/src/main/java/br/com/akeel/crm/access/internal/PermissionCatalog.java
++++ b/src/main/java/br/com/akeel/crm/access/internal/PermissionCatalog.java
+@@ -9,7 +9,7 @@ public final class PermissionCatalog {
+             "deal.create", "lead.create", "contact.create", "activity.create", "product.create", "project.create",
+             "bulk.edit", "data.import", "data.export", "filter.share", "stats.viewOthers", "pipeline.manage",
+             "metadata.manage", "product.manage", "proposal.template.manage", "discount.approve", "goals.manage",
+-            "automation.manage", "integration.manage", "permissions.manage", "trash.manage", "privacy.manage");
++            "automation.manage", "integration.manage", "permissions.manage", "trash.manage");
+ 
+     private static final List<String> OWNERSHIP_KEYS = List.of(
+             "deal.edit", "deal.delete", "deal.changeOwner", "contact.edit", "contact.delete", "contact.merge",

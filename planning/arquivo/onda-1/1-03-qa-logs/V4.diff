@@ -1,0 +1,13 @@
+diff --git a/src/main/java/br/com/akeel/crm/identity/SessionController.java b/src/main/java/br/com/akeel/crm/identity/SessionController.java
+index 11413d4..ed6954a 100644
+--- a/src/main/java/br/com/akeel/crm/identity/SessionController.java
++++ b/src/main/java/br/com/akeel/crm/identity/SessionController.java
+@@ -31,7 +31,7 @@ class SessionController {
+ 
+     @GetMapping(path = "/api/session", produces = MediaType.APPLICATION_JSON_VALUE)
+     SessionView session(@AuthenticationPrincipal OidcUser user, HttpServletRequest request) {
+-        return users.activeBySubject(user.getSubject()).orElseThrow(() -> {
++        return users.activeBySubject(user.getSubject()).map(v -> new SessionView(v.id(), v.name(), v.email(), false, v.timeZone())).orElseThrow(() -> {
+             HttpSession session = request.getSession(false);
+             if (session != null) {
+                 session.invalidate();

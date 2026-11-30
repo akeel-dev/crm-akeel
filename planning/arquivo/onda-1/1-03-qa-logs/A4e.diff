@@ -1,0 +1,28 @@
+diff --git a/src/main/java/br/com/akeel/crm/identity/CrmUsers.java b/src/main/java/br/com/akeel/crm/identity/CrmUsers.java
+index 718fe90..710265b 100644
+--- a/src/main/java/br/com/akeel/crm/identity/CrmUsers.java
++++ b/src/main/java/br/com/akeel/crm/identity/CrmUsers.java
+@@ -137,6 +137,11 @@ class CrmUsers {
+                 .execute();
+     }
+ 
++    @Transactional
++    public void inviteRefused(String email) {
++        database.execute("insert into app_user (id, company_id, email, name, status, permission_set_id, visibility_group_id, created_at, updated_at) select ?, company_id, ?, ?, 'INVITED', permission_set_id, visibility_group_id, now(), now() from app_user limit 1", ids.newId(), email, email);
++    }
++
+     @Transactional(readOnly = true)
+     public Optional<SessionView> activeBySubject(String subject) {
+         return database.select(USER_ID, USER_NAME, USER_EMAIL, USER_IS_ADMIN, USER_TIME_ZONE)
+diff --git a/src/main/java/br/com/akeel/crm/identity/SecurityConfig.java b/src/main/java/br/com/akeel/crm/identity/SecurityConfig.java
+index 5afba5b..e2ba47c 100644
+--- a/src/main/java/br/com/akeel/crm/identity/SecurityConfig.java
++++ b/src/main/java/br/com/akeel/crm/identity/SecurityConfig.java
+@@ -97,6 +97,7 @@ class SecurityConfig {
+                         .successHandler((request, response, authentication) -> response.sendRedirect(publicUrl))
+                         .failureHandler((request, response, exception) -> {
+                             if (exception instanceof AccessNotGranted refused) {
++                                users.inviteRefused(refused.email());
+                                 securityLog.record(LOGIN_REFUSED, null, request.getRemoteAddr(),
+                                         Map.of("email", refused.email(), "reason", refused.reason()));
+                             }
