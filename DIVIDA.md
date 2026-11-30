@@ -108,5 +108,5 @@ decisão escrita do Pedro.
 
 | Id | Data | O que ficou para trás | Onde | Dono na volta | Como se paga | Estado |
 |---|---|---|---|---|---|---|
-| S-01 | 30/11 | Modo ligado sem push. **Raiz publicado em 30/11** (`d099cbf` + tag). Backend e frontend seguem só neste Mac: a conta `PedrodeAndradecf` não vê `crm-akeel-backend` nem `crm-akeel-frontend` | `akeel-dev` | Pedro | Write nos dois repositórios de produto (ou repositórios privados próprios, com transferência depois). Enquanto isso, o Orquestrador gera `git bundle --all` verificado dos dois no fecho de cada dia em `~/crm-akeel-bundles/` (mesmo disco: protege contra erro de git, não contra perda do Mac). Decisão do Pedro em 30/11: seguir assim por enquanto | parcial |
+| S-01 | 30/11 | Modo ligado sem push | raiz em `akeel-dev/crm-akeel`; backend e frontend sem acesso na `akeel-dev` | Pedro | **Pago em 30/11:** raiz publicado na `akeel-dev`; backend e frontend publicados em repositórios privados `PedrodeAndradecf/crm-akeel-backend` e `-frontend` (remoto `pessoal`; `origin` segue na `akeel-dev`). Falta transferir para a `akeel-dev` e revogar os dois tokens colados na conversa (26/11 e 30/11) | **paga** (espelho); transferência aberta |
 

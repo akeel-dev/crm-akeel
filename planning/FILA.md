@@ -22,8 +22,8 @@ muda na ativação, nas revisões de segunda e no fim.
   Arquiteto terminar a medição do PIT/Stryker.
 
 ### Para mostrar ao humano
-- **S-01, push:** raiz publicado em 30/11; backend e frontend sem acesso (`PedrodeAndradecf` não os vê). O Pedro segue
-  assim por enquanto; bundle diário em `~/crm-akeel-bundles/`.
+- **Push:** raiz → `origin` (`akeel-dev`); backend e frontend → remoto `pessoal` (repos privados do Pedro) até a
+  transferência para a `akeel-dev`. Revogar os tokens colados na conversa (26/11 e 30/11) quando trocarmos.
 - **Parte 3 da sessão 5:** trava 1-30–1-34. **P-06 e P-07** com a Akeel: travam a migração.
 - **Revogar o token do GitHub** exposto na sessão de 26/11.
 
