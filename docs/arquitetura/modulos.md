@@ -106,11 +106,14 @@ contra o `ModularityTest`.
 
 ## Vai existir na Onda 1
 
-Acrescentado em 2026-11-30 (story 1-01). Fonte: `docs/adr/0005-nucleo-de-vendas.md`, item 1
-(**proposto**, não aceito). **Nada desta seção existe:** módulos e setas são a direção permitida pelo
-ADR, não `import` medido. Quando o código as criar, passam para "Existe", conferidas contra a linha
-`[ModularityTest] módulos detectados` e contra a tabela de dependências do teste (regra do item 1,
-entra na 1-03).
+Acrescentado em 2026-11-30 (story 1-01). Fonte: `docs/adr/0005-nucleo-de-vendas.md`, item 1,
+aceito pelo Pedro em 2026-11-30 com D1–D10 (`planning/decisoes/2026-11-30.md §3`). *Substitui, em
+2026-11-30:* "(proposto, não aceito)". **Nada desta seção existe:** módulos e setas são a direção
+permitida pelo ADR, não `import` medido. Quando o código as criar, passam para "Existe", conferidas
+contra a linha `[ModularityTest] módulos detectados` e contra a tabela de dependências do teste
+(`ModularityTest.every_domain_module_depends_only_on_what_its_row_of_the_dependency_table_allows`,
+backend `8cdc538`), que imprime as dependências medidas na linha `[ModularityTest] direct
+dependencies of domain modules`.
 
 Uma seta `A -.-> B` quer dizer "A pode depender de B" (a mesma direção do `import`). As portas
 (interfaces no pacote base do módulo de baixo, implementadas pelo de cima) aparecem como rótulo: a
@@ -160,7 +163,7 @@ flowchart TB
   class deals,pipelines,contacts,activities,timeline,access,audit futuro;
 ```
 
-**Sem ciclo, conferido à mão no grafo acima** (não há teste ainda): ordem topológica `platform` →
+**Sem ciclo, conferido à mão no grafo acima** e, desde o backend `8cdc538`, guardado pela tabela de dependências do `ModularityTest` (*substitui, em 2026-11-30:* "não há teste ainda"): ordem topológica `platform` →
 `audit`, `access` → `identity` → `activities`, `timeline` → `contacts` → `pipelines` → `deals`; toda
 seta aponta para um módulo mais à esquerda nessa ordem. Os pares que a spec obriga a conversar na
 mesma transação e por onde passam:
@@ -179,13 +182,17 @@ não nascem na Onda 1.
 
 ## As regras que o teste guarda
 
-`comandos.arquitetura` roda três classes: `ModularityTest` (2 testes), `ArchitectureTest`
-(12 entradas `@ArchTest`) e `StorageConfigTest` (2 testes).
+`comandos.arquitetura` roda três classes: `ModularityTest` (5 testes), `ArchitectureTest`
+(18 entradas `@ArchTest`) e `StorageConfigTest` (2 testes), desde o backend `8cdc538`. *Substitui, em
+2026-11-30:* "`ModularityTest` (2 testes), `ArchitectureTest` (12 entradas `@ArchTest`)".
 
 | Regra | Teste |
 |---|---|
 | Sem ciclo entre módulos e sem acesso a pacote interno de outro módulo | `ModularityTest.modules_verify_without_cycles_or_internal_access` (`ApplicationModules.verify()`) |
 | Pacote de topo só da §4.3 ou `platform` | `ModularityTest.every_top_level_package_is_a_module_of_the_spec_or_platform` |
+| Cada módulo de domínio depende só dos módulos da sua linha na tabela do ADR 0005 item 1 (tabela no teste); módulo de domínio sem linha é acusado; `platform` só pelas interfaces nomeadas `ids`, `events`, `jobs`, `storage` e `web` | `ModularityTest.every_domain_module_depends_only_on_what_its_row_of_the_dependency_table_allows` |
+| `platform` expõe `ids`, `jobs`, `storage` e `events` e nenhuma interface nomeada fora de `ids`, `events`, `jobs`, `storage`, `web` (`openapi` e `mail` fechados) | `ModularityTest.platform_exposes_events_to_domain_modules_and_keeps_its_other_packages_closed` (vermelho até o `package-info.java` de `platform.events`, do Dev da 1-03) |
+| Cada `create table` das migrações é nomeado em `src/main/java` por no máximo um pacote de topo (`name("t"`, `table("t"`, `from/join/into/update/truncate t`) | `ModularityTest.every_table_is_named_in_code_by_one_top_level_package_at_most` |
 | Sem `@Scheduled`/`@Schedules`, direto ou meta-anotado | `ArchitectureTest.no_scheduled_methods` |
 | `Timer`, `Executors`, `new Thread` e `Thread.ofVirtual/ofPlatform/startVirtualThread` só em `platform..` | `ArchitectureTest.no_loose_threads_outside_platform` |
 | db-scheduler (`com.github.kagkarlsson..`) só em `platform.jobs..` | `ArchitectureTest.db_scheduler_only_in_platform_jobs` |
@@ -198,5 +205,11 @@ não nascem na Onda 1.
 | Sem back-channel logout (ADR 0003, emenda §15) | `ArchitectureTest.no_oidc_back_channel_logout` |
 | Sem `com.agui` (ADR 0004) | `ArchitectureTest.no_ag_ui_java_sdk` |
 | `archRule.failOnEmptyShould` não desligado e a importação acha `CrmApplication` | `ArchitectureTest.archunit_does_not_hide_empty_rules` |
+| Todo caminho de `backend/openapi/openapi.json` começa com `/api/v1/`, salvo a lista fechada `/api/session` e `/logout` (desvio D7), e cada exceção ainda existe no contrato. Depende de o `OpenApiContractTest` manter o arquivo igual ao springdoc | `ArchitectureTest.every_api_path_is_versioned_except_the_session_endpoints` |
+| Fora de `platform..`, nenhum campo `double`/`float`/`Double`/`Float` (também como argumento de tipo genérico ou componente de array) | `ArchitectureTest.no_floating_point_fields_outside_platform` |
+| Fora de `platform..`, nenhum parâmetro ou retorno com esses tipos | `ArchitectureTest.no_floating_point_parameters_or_returns_outside_platform` |
+| Ninguém chama `now` de `java.time` sem `Clock` (inclusive `now(ZoneId)`), `System.currentTimeMillis`, `new Date()` nem `Calendar.getInstance` | `ArchitectureTest.nothing_reads_the_system_clock` |
+| `Clock.system*`/`tick*` e `InstantSource.system` só em `CrmApplication` | `ArchitectureTest.only_the_clock_bean_creates_a_system_clock` |
+| Fora de `platform..`, nenhum `now(Clock)` de tipo de `java.time` que não seja `Instant` | `ArchitectureTest.outside_platform_local_dates_and_times_come_from_an_instant_and_the_viewer_zone` |
 | Nenhum host de provedor de S3 em `src/main` | `StorageConfigTest.no_provider_host_in_src_main` |
 | `crm.storage.endpoint` sem padrão nos arquivos de configuração | `StorageConfigTest.storage_endpoint_has_no_default_in_config_files` |

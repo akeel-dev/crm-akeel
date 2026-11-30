@@ -8,18 +8,22 @@ declarados, em `docs/arquitetura/atalhos.md`.
 
 ## Medição
 
-`comandos.arquitetura`, rodado em 2026-11-25 num clone de diretório único do backend fixado em
-`46e767a`:
+`comandos.arquitetura`, rodado em 2026-11-30 no `backend/` em `8cdc538` (as regras do ADR 0005 dos
+itens 1, 2, 3 e 7; *substitui, em 2026-11-30,* a medição de 2026-11-25 em `46e767a`, 16/16 verde):
 
 ```
 [ModularityTest] módulos detectados (2): identity, platform
-Tests run: 2, Failures: 0, Errors: 0, Skipped: 0 -- in br.com.akeel.crm.architecture.ModularityTest
-Tests run: 2, Failures: 0, Errors: 0, Skipped: 0 -- in br.com.akeel.crm.architecture.StorageConfigTest
-Tests run: 12, Failures: 0, Errors: 0, Skipped: 0 -- in br.com.akeel.crm.architecture.ArchitectureTest
-Tests run: 16, Failures: 0, Errors: 0, Skipped: 0
-BUILD SUCCESS
-exit=0
+[ModularityTest] direct dependencies of domain modules (1): identity -> []
+[ModularityTest] named interfaces of platform (3): [ids, jobs, storage]
+Tests run: 5, Failures: 1 -- ModularityTest.platform_exposes_events_to_domain_modules_and_keeps_its_other_packages_closed
+Tests run: 2, Failures: 0 -- StorageConfigTest
+Tests run: 18, Failures: 0 -- ArchitectureTest
+Tests run: 25, Failures: 1, Errors: 0, Skipped: 0
+BUILD FAILURE, exit=1
 ```
+
+O vermelho é o esperado até o Dev da 1-03 expor `platform.events` (`@NamedInterface("events")`);
+num clone com esse `package-info.java`, 25/25 e exit 0.
 
 A suíte inteira em `46e767a` (backend 177/177, frontend 239/239, exit 0) foi medida pelo
 Orquestrador (`planning/FILA.md`, "Em voo"), não por esta revisão.
