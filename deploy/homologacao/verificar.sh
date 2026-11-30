@@ -127,3 +127,79 @@ head -n 1 "$t/bucket-publico" | grep -q ' 200' \
   || falha arquivos "o pre-voo do bucket para $CRM_ORIGEM_PUBLICA nao libera PUT"
 head -n 1 "$t/bucket-outra" | grep -q ' 200' && falha arquivos "o pre-voo do bucket libera uma origem de fora"
 ok arquivos "CORS do bucket aplicado: pre-voo PUT de $CRM_ORIGEM_PUBLICA -> 200, de outra origem -> $(head -n 1 "$t/bucket-outra" | cut -d ' ' -f 2)"
+
+csp_ok() {
+  printf '%s' "$1" | grep -q "default-src 'self'" \
+    && printf '%s' "$1" | grep -q "frame-ancestors 'none'" \
+    && ! printf '%s' "$1" | grep -q "unsafe-eval" \
+    && ! printf '%s' "$1" | tr ';' '\n' | grep -v '^ *style-src ' | grep -q "unsafe-inline"
+}
+quantos() { tr -d '\r' < "$t/$1.cab" | grep -ic "^$2:" || true; }
+for alvo in "spa-raiz:/" "api-sessao:/api/session" "callback-cab:/login/oauth2/code/keycloak"; do
+  nome=${alvo%%:*}
+  caminho=${alvo#*:}
+  publico "$nome" "$base$caminho" >/dev/null
+  for h in content-security-policy strict-transport-security x-content-type-options referrer-policy; do
+    [ "$(quantos "$nome" "$h")" = 1 ] || falha cabecalhos "GET $caminho: $h aparece $(quantos "$nome" "$h") vezes (esperado 1)"
+  done
+  csp=$(cabecalho "$nome" content-security-policy)
+  csp_ok "$csp" || falha cabecalhos "GET $caminho: Content-Security-Policy fora do esperado: $csp"
+  ok cabecalhos "GET $caminho: Content-Security-Policy com default-src 'self' e frame-ancestors 'none', sem unsafe-eval nem unsafe-inline"
+  sts=$(cabecalho "$nome" strict-transport-security)
+  case "$sts" in max-age=[1-9]*) true ;; *) falha cabecalhos "GET $caminho: Strict-Transport-Security '$sts'" ;; esac
+  ok cabecalhos "GET $caminho: Strict-Transport-Security: $sts"
+  [ "$(cabecalho "$nome" x-content-type-options)" = nosniff ] || falha cabecalhos "GET $caminho: X-Content-Type-Options '$(cabecalho "$nome" x-content-type-options)'"
+  ok cabecalhos "GET $caminho: X-Content-Type-Options: nosniff"
+  rp=$(cabecalho "$nome" referrer-policy)
+  case "$rp" in no-referrer|same-origin|strict-origin|strict-origin-when-cross-origin) true ;; *) falha cabecalhos "GET $caminho: Referrer-Policy '$rp'" ;; esac
+  ok cabecalhos "GET $caminho: Referrer-Policy: $rp"
+done
+
+direto -o /dev/null -D - -H "Host: $CRM_HOST_SONDA" "http://$sonda:8080/" | tr -d '\r' > "$t/sonda-https.cab"
+grep -qi '^strict-transport-security: max-age=[1-9]' "$t/sonda-https.cab" \
+  || falha cabecalhos "proxy com esquema https sem Strict-Transport-Security"
+ok cabecalhos "proxy com esquema https: $(grep -i '^strict-transport-security:' "$t/sonda-https.cab")"
+
+case "$CRM_SEGREDOS" in
+  /*) segredos=$CRM_SEGREDOS ;;
+  *) segredos=$crm_raiz/deploy/$CRM_SEGREDOS ;;
+esac
+kc_rede=http://keycloak:${KEYCLOAK_BASE_URL##*:}
+kc_interno=$kc_rede/realms/$KEYCLOAK_REALM/protocol/openid-connect/token
+for servico in api worker; do
+  crm_dc exec -T "$servico" sh -c 'test -s /run/secrets/KEYCLOAK_ADMIN_CLIENT_SECRET && ! printenv KEYCLOAK_ADMIN_CLIENT_SECRET >/dev/null' \
+    || falha segredo "$servico: KEYCLOAK_ADMIN_CLIENT_SECRET nao chegou como arquivo de segredo, ou esta no ambiente"
+  cid=$(crm_dc exec -T "$servico" printenv KEYCLOAK_ADMIN_CLIENT_ID || true)
+  [ "$cid" = "$KEYCLOAK_ADMIN_CLIENT_ID" ] || falha segredo "$servico: KEYCLOAK_ADMIN_CLIENT_ID '$cid', esperado '$KEYCLOAK_ADMIN_CLIENT_ID'"
+  crm_dc exec -T "$servico" cat /run/secrets/KEYCLOAK_ADMIN_CLIENT_SECRET | cmp -s - "$segredos/crm_api_client_secret" \
+    || falha segredo "$servico: o segredo em /run/secrets/KEYCLOAK_ADMIN_CLIENT_SECRET nao e o de $CRM_SEGREDOS/crm_api_client_secret"
+  cod=$(crm_dc exec -T "$servico" cat /run/secrets/KEYCLOAK_ADMIN_CLIENT_SECRET \
+    | docker run -i --rm --network "$crm_rede" "$curl_img" -s -o /dev/null -w '%{http_code}' \
+      -d grant_type=client_credentials --data-urlencode "client_id=$cid" --data-urlencode "client_secret@-" "$kc_interno")
+  [ "$cod" = 200 ] || falha segredo "$servico: client_credentials de $cid com o segredo do conteiner -> $cod"
+  ok segredo "$servico: KEYCLOAK_ADMIN_CLIENT_ID=$cid; KEYCLOAK_ADMIN_CLIENT_SECRET em /run/secrets, fora do ambiente, igual ao arquivo de segredos e aceito pelo Keycloak (client_credentials -> 200; valor nao impresso)"
+done
+
+adm_token=$(docker run -i --rm --network "$crm_rede" "$curl_img" -sS \
+  -d grant_type=password -d client_id=admin-cli --data-urlencode "username=$KEYCLOAK_ADMIN_USER" --data-urlencode "password@-" \
+  "$kc_rede/realms/master/protocol/openid-connect/token" < "$segredos/keycloak_admin_password" | jq -r .access_token)
+[ -n "$adm_token" ] && [ "$adm_token" != null ] || falha segredo "sem token de admin do master do Keycloak de teste"
+adm() { printf 'Authorization: Bearer %s\n' "$adm_token" | docker run -i --rm --network "$crm_rede" "$curl_img" -fsS -H @- "$kc_rede/admin/realms/$KEYCLOAK_REALM$1"; }
+sa=$(adm "/users?username=service-account-$KEYCLOAK_ADMIN_CLIENT_ID&exact=true" | jq -r '.[0].id')
+rm_id=$(adm "/clients?clientId=realm-management" | jq -r '.[0].id')
+efetivos=$(adm "/users/$sa/role-mappings/clients/$rm_id/composite" | jq -r '[.[].name] | sort | join(" ")')
+[ "$efetivos" = "manage-users query-groups query-users view-users" ] \
+  || falha segredo "conta de servico $KEYCLOAK_ADMIN_CLIENT_ID com papeis efetivos do realm-management: $efetivos"
+outros=$(adm "/users/$sa/role-mappings" | jq -r --arg d "default-roles-$KEYCLOAK_REALM" \
+  '([.realmMappings[]?.name | select(. != $d)] + [(.clientMappings // {}) | keys[] | select(. != "realm-management")]) | join(" ")')
+[ -z "$outros" ] || falha segredo "conta de servico $KEYCLOAK_ADMIN_CLIENT_ID com papeis alem do realm-management: $outros"
+ok segredo "conta de servico $KEYCLOAK_ADMIN_CLIENT_ID: papeis efetivos do realm-management = $efetivos; nenhum outro papel (sem realm-admin)"
+
+admin_env=$(crm_dc exec -T api printenv CRM_BOOTSTRAP_ADMIN_EMAIL || true)
+[ -n "$CRM_BOOTSTRAP_ADMIN_EMAIL" ] && [ "$admin_env" = "$CRM_BOOTSTRAP_ADMIN_EMAIL" ] \
+  || falha admin "api com CRM_BOOTSTRAP_ADMIN_EMAIL '$admin_env', esperado '$CRM_BOOTSTRAP_ADMIN_EMAIL'"
+adm "/users?email=$CRM_BOOTSTRAP_ADMIN_EMAIL&exact=true" | jq -e 'length == 1 and .[0].emailVerified and .[0].enabled' >/dev/null \
+  || falha admin "$CRM_BOOTSTRAP_ADMIN_EMAIL nao e uma pessoa verificada do realm de teste"
+linha=$(crm_dc exec -T postgres psql -U postgres -d crm -tAc "select status || ' ' || is_admin from app_user where email = '$CRM_BOOTSTRAP_ADMIN_EMAIL'")
+case "$linha" in "INVITED true"|"ACTIVE true") true ;; *) falha admin "app_user de $CRM_BOOTSTRAP_ADMIN_EMAIL: '$linha'" ;; esac
+ok admin "api com CRM_BOOTSTRAP_ADMIN_EMAIL=$CRM_BOOTSTRAP_ADMIN_EMAIL, pessoa verificada do realm de teste; app_user $linha"

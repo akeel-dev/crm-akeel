@@ -21,6 +21,9 @@ servidor), nunca em arquivo versionado, `.env` do repositório ou `application-*
 | `KEYCLOAK_CLIENT_ID` | sim | `crm-bff` (local) · `crm-bff-dev` (à mão contra o real) | `application.yml`, `registration.keycloak.client-id` | o placeholder não resolve e o contexto não sobe |
 | `KEYCLOAK_CLIENT_SECRET` | sim, **segredo** | `"$(cat deploy/local/secrets/crm_bff_client_secret)"` | `application.yml`, `client-secret`; e `SecurityConfig`, `environment.getRequiredProperty("KEYCLOAK_CLIENT_SECRET")` | a subida falha (`getRequiredProperty` lança `IllegalStateException`), mesmo que o resto resolva |
 | `CRM_PUBLIC_URL` | sim | `http://localhost:5173/` | `SecurityConfig`, `@Value("${CRM_PUBLIC_URL}")` | o placeholder não resolve e o contexto não sobe |
+| `CRM_BOOTSTRAP_ADMIN_EMAIL` | não (no deploy: sim) | `ana.vendedora@akeel.com.br` (a pessoa do realm de teste que o e2e usa) | `application.yml`, `crm.bootstrap.admin-email: ${CRM_BOOTSTRAP_ADMIN_EMAIL:}`; `FirstAdministrator` | vazio: ninguém é semeado e, depois da 1-03, ninguém entra. Fora de `@akeel.com.br`, a subida falha com `IllegalStateException` que cita a variável. Idempotente: subir de novo não duplica. Origem: story 1-03; ligada no deploy pela 1-04 |
+| `KEYCLOAK_ADMIN_CLIENT_ID` | sim a partir da 1-08 | `crm-api` | a ler pela 1-08 (Admin API do Keycloak, `client_credentials`, RF-IAM-02) | o deploy já entrega (1-04); o comportamento sem ela é o que a 1-08 definir |
+| `KEYCLOAK_ADMIN_CLIENT_SECRET` | sim a partir da 1-08, **segredo** | `"$(cat deploy/local/secrets/crm_api_client_secret)"` | a ler pela 1-08; no deploy chega como `/run/secrets/KEYCLOAK_ADMIN_CLIENT_SECRET` (configtree) | a 1-08, critério 10: no perfil `prod` a subida falha com mensagem que cita a variável, sem padrão no repositório |
 
 ### `CRM_PUBLIC_URL` termina em `/`
 
@@ -132,6 +135,9 @@ export KEYCLOAK_REALM=crm
 export KEYCLOAK_CLIENT_ID=crm-bff
 export KEYCLOAK_CLIENT_SECRET="$(cat deploy/local/secrets/crm_bff_client_secret)"
 export CRM_PUBLIC_URL=http://localhost:5173/
+export CRM_BOOTSTRAP_ADMIN_EMAIL=ana.vendedora@akeel.com.br
+export KEYCLOAK_ADMIN_CLIENT_ID=crm-api
+export KEYCLOAK_ADMIN_CLIENT_SECRET="$(cat deploy/local/secrets/crm_api_client_secret)"
 export SPRING_DATASOURCE_URL=jdbc:postgresql://localhost:5432/crm
 export SPRING_DATASOURCE_USERNAME=crm
 export SPRING_DATASOURCE_PASSWORD="$(cat deploy/local/secrets/crm_db_password)"
@@ -166,3 +172,9 @@ export CRM_STORAGE_SECRET_KEY="$(cat deploy/local/secrets/garage_s3_secret_acces
   `ambiente-local.md`, "Como este roteiro foi provado").
 - ⚠️ não medido: as mensagens exatas de falha de cada ausência (o backend não foi subido
   sem cada variável).
+- ✅ leitura (2026-11-30, backend `ab774c0`): `application.yml` (`crm.bootstrap.admin-email: ${CRM_BOOTSTRAP_ADMIN_EMAIL:}`),
+  `FirstAdministrator` (vazio não semeia; fora de `@akeel.com.br` lança `IllegalStateException`).
+  `grep -rn KEYCLOAK_ADMIN backend/src/main` não acha nada: as duas `KEYCLOAK_ADMIN_*` são entregues
+  pelo deploy desde a 1-04 e lidas a partir da 1-08.
+- ✅ execução (2026-11-30, homologação local): `app_user` do primeiro administrador criado com
+  `is_admin = true` (checagem `[admin]` de `deploy/homologacao/verificar.sh`).

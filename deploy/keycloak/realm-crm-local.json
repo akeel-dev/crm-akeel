@@ -333,6 +333,22 @@
       "groups": []
     },
     {
+      "username": "diego.semacesso@akeel.com.br",
+      "email": "diego.semacesso@akeel.com.br",
+      "firstName": "Diego",
+      "lastName": "Sem Acesso Fictício",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "${CRM_TEST_USER_PASSWORD}",
+          "temporary": false
+        }
+      ],
+      "groups": []
+    },
+    {
       "username": "service-account-crm-api",
       "enabled": true,
       "serviceAccountClientId": "crm-api",

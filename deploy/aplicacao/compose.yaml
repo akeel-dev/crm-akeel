@@ -6,6 +6,8 @@ x-backend: &backend
     KEYCLOAK_BASE_URL: ${KEYCLOAK_BASE_URL:?}
     KEYCLOAK_REALM: ${KEYCLOAK_REALM:?}
     KEYCLOAK_CLIENT_ID: ${KEYCLOAK_CLIENT_ID:?}
+    KEYCLOAK_ADMIN_CLIENT_ID: ${KEYCLOAK_ADMIN_CLIENT_ID:?}
+    CRM_BOOTSTRAP_ADMIN_EMAIL: ${CRM_BOOTSTRAP_ADMIN_EMAIL:?}
     CRM_PUBLIC_URL: ${CRM_PUBLIC_URL:?}
     SPRING_DATASOURCE_URL: ${SPRING_DATASOURCE_URL:?}
     SPRING_DATASOURCE_USERNAME: ${SPRING_DATASOURCE_USERNAME:?}
@@ -20,6 +22,8 @@ x-backend: &backend
   secrets:
     - source: crm_bff_client_secret
       target: KEYCLOAK_CLIENT_SECRET
+    - source: crm_api_client_secret
+      target: KEYCLOAK_ADMIN_CLIENT_SECRET
     - source: crm_db_password
       target: spring.datasource.password
     - source: garage_s3_access_key_id
@@ -90,6 +94,8 @@ services:
 secrets:
   crm_bff_client_secret:
     file: ${CRM_SEGREDOS:?}/crm_bff_client_secret
+  crm_api_client_secret:
+    file: ${CRM_SEGREDOS:?}/crm_api_client_secret
   crm_db_password:
     file: ${CRM_SEGREDOS:?}/crm_db_password
   garage_s3_access_key_id:

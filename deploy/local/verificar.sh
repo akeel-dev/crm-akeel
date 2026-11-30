@@ -174,6 +174,17 @@ adm "/users/$ana/groups" | jq -e '[.[].path] | index("/Perfis/Vendedores") and i
   falha 3 "o verificado não está em /Perfis/Vendedores e /Equipes/Comercial"
 ok 3 "o verificado está em /Perfis/Vendedores e /Equipes/Comercial"
 
+primeiro_admin=$(sed -n 's/^CRM_BOOTSTRAP_ADMIN_EMAIL=//p' deploy/homologacao/ambiente.env)
+[ -n "$primeiro_admin" ] || falha 3 "deploy/homologacao/ambiente.env sem CRM_BOOTSTRAP_ADMIN_EMAIL"
+usuario "$primeiro_admin" true >/dev/null
+ok 3 "primeiro administrador da homologação ($primeiro_admin): pessoa verificada do realm"
+sem_acesso=diego.semacesso@akeel.com.br
+case "$sem_acesso" in "$primeiro_admin"|"${CRM_BOOTSTRAP_ADMIN_EMAIL:-}") falha 3 "$sem_acesso é o primeiro administrador" ;; esac
+usuario "$sem_acesso" true >/dev/null
+nome=$(adm "/users?email=$sem_acesso&exact=true" | jq -r '.[0] | "\(.firstName) \(.lastName)"')
+case "$nome" in *'('*|*')'*) falha 3 "$sem_acesso com parênteses no nome: $nome" ;; esac
+ok 3 "pessoa sem acesso ao CRM: $sem_acesso ($nome), @akeel.com.br verificada, sem parênteses, diferente do primeiro administrador ($primeiro_admin)"
+
 bff_id=$(echo "$bff" | jq -r .id)
 exemplo=$(adm "/clients/$bff_id/evaluate-scopes/generate-example-access-token?scope=openid&userId=$ana")
 echo "$exemplo" | jq -e '

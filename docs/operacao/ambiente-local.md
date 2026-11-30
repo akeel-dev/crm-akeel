@@ -58,7 +58,7 @@ Um arquivo por segredo em `deploy/local/secrets/` (diretório `700`). Os nomes:
 | `keycloak_admin_password` | admin do console do Keycloak local |
 | `crm_bff_client_secret` | segredo do cliente `crm-bff` do realm local |
 | `crm_api_client_secret` | segredo do cliente `crm-api` do realm local |
-| `test_user_password` | senha dos três usuários de teste |
+| `test_user_password` | senha dos quatro usuários de teste |
 | `garage_rpc_secret`, `garage_admin_token` | internos do Garage |
 | `garage_s3_access_key_id`, `garage_s3_secret_access_key` | a chave S3 do CRM no bucket |
 
@@ -89,13 +89,14 @@ token local ter a forma do real. Nenhum provedor Google (é configuração da TI
 
 ### Usuários de teste (fictícios)
 
-Senha dos três: o conteúdo de `deploy/local/secrets/test_user_password`.
+Senha dos quatro: o conteúdo de `deploy/local/secrets/test_user_password`.
 
 | Usuário (= e-mail) | E-mail verificado | Grupos | Caso |
 |---|---|---|---|
-| `ana.vendedora@akeel.com.br` | sim | `/Perfis/Vendedores`, `/Equipes/Comercial` | login normal |
+| `ana.vendedora@akeel.com.br` | sim | `/Perfis/Vendedores`, `/Equipes/Comercial` | login normal; é o primeiro administrador do CRM (`CRM_BOOTSTRAP_ADMIN_EMAIL`) no e2e local e na homologação |
 | `bruno.naoverificado@akeel.com.br` | **não** | — | e-mail não verificado (0-09, 0-20) |
 | `carla.externa@example.com` | sim | — | outro domínio (0-09, 0-20) |
+| `diego.semacesso@akeel.com.br` | sim | — | `@akeel.com.br` verificada que **não** é o primeiro administrador nem foi convidada: o "acesso não liberado" da 1-03 (e2e da 1-29). Nome sem parênteses (`COLHEITA.md` 8) |
 
 ## Rodar o backend e o frontend contra este ambiente
 
@@ -109,6 +110,9 @@ export KEYCLOAK_REALM=crm
 export KEYCLOAK_CLIENT_ID=crm-bff
 export KEYCLOAK_CLIENT_SECRET="$(cat deploy/local/secrets/crm_bff_client_secret)"
 export CRM_PUBLIC_URL=http://localhost:5173/
+export CRM_BOOTSTRAP_ADMIN_EMAIL=ana.vendedora@akeel.com.br
+export KEYCLOAK_ADMIN_CLIENT_ID=crm-api
+export KEYCLOAK_ADMIN_CLIENT_SECRET="$(cat deploy/local/secrets/crm_api_client_secret)"
 export SPRING_DATASOURCE_URL=jdbc:postgresql://localhost:5432/crm
 export SPRING_DATASOURCE_USERNAME=crm
 export SPRING_DATASOURCE_PASSWORD="$(cat deploy/local/secrets/crm_db_password)"

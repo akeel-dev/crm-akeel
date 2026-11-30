@@ -57,6 +57,7 @@ Nenhum segredo vai para `environment:`. O compose monta cada arquivo de `CRM_SEG
 | Arquivo em `CRM_SEGREDOS` | Em `/run/secrets/` (vira a propriedade) |
 |---|---|
 | `crm_bff_client_secret` | `KEYCLOAK_CLIENT_SECRET` |
+| `crm_api_client_secret` | `KEYCLOAK_ADMIN_CLIENT_SECRET` (conta de serviço `crm-api`, lida a partir da 1-08) |
 | `crm_db_password` | `spring.datasource.password` |
 | `garage_s3_access_key_id` | `crm.storage.access-key` |
 | `garage_s3_secret_access_key` | `crm.storage.secret-key` |
@@ -87,6 +88,38 @@ O nginx resolve `api` e `frontend` a cada 10 s (`resolver 127.0.0.11`), para seg
 contêineres trocados. O `deploy.sh` passa um hash do template ao proxy
 (`CRM_PROXY_CONFIGURACAO`): mudar a configuração do proxy faz o compose recriá-lo. Sem isso,
 o arquivo mudava no disco e o proxy de pé continuava com o antigo (medido em 2026-11-25).
+
+### Cabeçalhos de segurança (RF-SEC-02)
+
+Ficam **num lugar só**: o proxy, que serve a SPA e a BFF na mesma origem (story 1-04). O
+backend e o `vite` de desenvolvimento não os definem. Valem para toda resposta, inclusive
+erros (`always`):
+
+| Cabeçalho | Valor |
+|---|---|
+| `Content-Security-Policy` | `default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'` |
+| `Strict-Transport-Security` | `max-age=31536000; includeSubDomains` |
+| `X-Content-Type-Options` | `nosniff` |
+| `Referrer-Policy` | `strict-origin-when-cross-origin` |
+
+- O proxy esconde (`proxy_hide_header`) os mesmos quatro vindos da `api` ou do `frontend`:
+  sem isso, o `X-Content-Type-Options` do Spring Security sairia duplicado. O `X-Frame-Options:
+  DENY` do Spring continua nas respostas da `api` (coerente com `frame-ancestors 'none'`).
+- **Sem `unsafe-inline` nem `unsafe-eval`**, nem em `style-src`: medido em 2026-11-30 contra a
+  imagem do frontend `2667539` (login, `/`, uma rota da SPA e "Sair") sem nenhuma violação de CSP
+  no Chromium. O `style` que o React aplica por propriedade não é bloqueado por `style-src 'self'`.
+- **Armadilha do nginx:** um `add_header` dentro de um `location` faz esse `location` deixar de
+  herdar os do `server`. Quem precisar de cabeçalho próprio num `location` repete os quatro lá.
+- **HSTS** só tem efeito atrás de HTTPS: o navegador ignora o cabeçalho recebido por HTTP. Na
+  homologação local (HTTP) ele é conferido por presença, no proxy de pé e no proxy de sonda com
+  `CRM_ESQUEMA_PUBLICO=https`; o efeito real (o navegador passar a recusar HTTP) só se mede em
+  `https://crm.akeel.com.br` (pendência abaixo). `includeSubDomains` vale para os subdomínios de
+  `crm.akeel.com.br`, não para `akeel.com.br`.
+- **`connect-src 'self'`** não libera o endpoint do S3: o primeiro upload do navegador por URL
+  pré-assinada precisa acrescentá-lo (`connect-src` e, para ver imagem, `img-src`), junto com a
+  decisão do endpoint público (pendência abaixo).
+- Páginas públicas embutíveis (formulários, LEA) vão precisar de exceção em `frame-ancestors`:
+  fora da 1-04.
 
 ## Homologação local
 
@@ -133,6 +166,9 @@ publicada. O Keycloak escuta na 18180 também dentro do contêiner, para a URL s
 | `[10]` | `/run/secrets/KEYCLOAK_CLIENT_SECRET` existe na `api` e a variável não está no ambiente |
 | `[11]` | o `worker` está no perfil `prod` com `MAIL_EHLO_NAME`; o comando de verificação de envio, dentro do contêiner do `worker`, sai 0 e a mensagem aparece no Mailpit |
 | `[arquivos]` | pré-voo `PUT` no bucket com a origem pública → 200 com `PUT`; com outra origem → não 200 |
+| `[cabecalhos]` | em `/`, `/api/session` e `/login/oauth2/code/keycloak`: cada um dos quatro cabeçalhos aparece uma vez; CSP com `default-src 'self'` e `frame-ancestors 'none'`, sem `unsafe-eval` e sem `unsafe-inline` fora de `style-src`; `Strict-Transport-Security` com `max-age` > 0; `X-Content-Type-Options: nosniff`; `Referrer-Policy` estrita. E o HSTS no proxy de sonda `https` |
+| `[segredo]` | na `api` e no `worker`: `KEYCLOAK_ADMIN_CLIENT_ID=crm-api` no ambiente; `/run/secrets/KEYCLOAK_ADMIN_CLIENT_SECRET` existe, não está no ambiente, é igual a `crm_api_client_secret` de `CRM_SEGREDOS` e o Keycloak aceita (`client_credentials` → 200). O valor vai por pipe, nunca impresso. E a conta de serviço tem como papéis efetivos do `realm-management` exatamente `manage-users`, `query-groups`, `query-users` e `view-users`, e nenhum outro papel além do padrão do realm |
+| `[admin]` | a `api` tem `CRM_BOOTSTRAP_ADMIN_EMAIL` do ambiente; a pessoa existe verificada no realm de teste; o `app_user` dela tem `is_admin = true` |
 
 ### E-mail na homologação (STARTTLS)
 
@@ -197,9 +233,16 @@ Nada disto é do DevOps sozinho: tudo espera a liberação do Pedro (`decisoes �
       repositórios de produto.
 - [ ] **Segredos da aplicação na VPS**, em `/etc/crm-akeel/segredos/`, legíveis pelo uid
       10001 do backend: `crm_bff_client_secret` (o do `crm-bff` da TI), `crm_db_password`,
-      `postgres_password`, `garage_rpc_secret`, `garage_admin_token`,
+      `crm_api_client_secret` (o da conta de serviço `crm-api` da TI), `postgres_password`, `garage_rpc_secret`, `garage_admin_token`,
       `garage_s3_access_key_id`, `garage_s3_secret_access_key` e `backup` (o arquivo do
       destino de backup, `docs/operacao/backup.md`). Quem cria é o humano.
+- [ ] **`CRM_BOOTSTRAP_ADMIN_EMAIL` de produção** em `deploy/producao/ambiente.env`: o e-mail
+      `@akeel.com.br` de quem será o primeiro administrador (decisão do Pedro). Sem ele o compose de
+      produção recusa subir (`required variable CRM_BOOTSTRAP_ADMIN_EMAIL is missing`).
+- [ ] **Conta de serviço `crm-api` no realm `crm` real** com só `view-users`, `manage-users`,
+      `query-groups` e `query-users` do `realm-management` (TI; pendência da Onda 1).
+- [ ] **HSTS medido em produção:** `curl -sI https://crm.akeel.com.br/` mostra
+      `Strict-Transport-Security` e o Cloudflare não o remove nem duplica.
 - [ ] **Cloudflare Tunnel** (D-06) do `cloudflared` na VPS para `http://127.0.0.1:8080` (o
       proxy), com o hostname `crm.akeel.com.br`; SPA e BFF fora do Access (spec §4.5).
 - [ ] **Registro de imagens:** hoje a imagem é construída na própria máquina do deploy a

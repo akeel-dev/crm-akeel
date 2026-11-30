@@ -106,8 +106,6 @@ secrets:
     file: ${CRM_SEGREDOS:?}/keycloak_db_password
   keycloak_admin_password:
     file: ${CRM_SEGREDOS:?}/keycloak_admin_password
-  crm_api_client_secret:
-    file: ${CRM_SEGREDOS:?}/crm_api_client_secret
   test_user_password:
     file: ${CRM_SEGREDOS:?}/test_user_password
   garage_rpc_secret:
