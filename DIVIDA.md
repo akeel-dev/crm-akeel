@@ -24,7 +24,7 @@ Atualizado: 2026-11-30.
 | 1-03/N3 | Troca de e-mail no Keycloak vira erro de banco | baixa | Dev | story futura (abaixo) | aberta |
 | 1-03/N4 | 401 fora do RFC 9457; campos de `SessionView` sem `required` | baixa | Dev | 1-05 | aberta |
 | 1-03/N6 | Escrita morta em `CrmUsers.admit` (ramo `ACTIVE`) | baixa | Dev | próxima story que tocar `CrmUsers` | aberta |
-| 1-03/N7 | Registro da story vazio | baixa | Planejador | fechamento da 1-03 | aberta |
+| 1-03/N7 | Registro da story vazio | baixa | Planejador | fechamento da 1-03 | **paga** (Registro preenchido em 30/11) |
 | 1-02/N2 | Indicador de carregamento de rota sem teste | baixa | QA | primeira story com `loader` | aberta |
 | 1-02/N3 | Escrita que falha por rede não avisa ninguém | baixa | Dev | critério da primeira tela que grava | aberta |
 | 1-02/N4 | Barramento próprio de ouvintes no cliente da API | baixa | — | desvio consciente; só registro | aberta |
