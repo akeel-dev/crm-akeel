@@ -1,0 +1,679 @@
+
+ RUN  v5.1.1 /Users/pedro/Desktop/crm-akeel/frontend
+
+ ❯ |node| test/e2e-config.test.ts (2 tests | 1 failed) 336ms
+   ❯ the local e2e run starts the backend with the bootstrap admin set to the realm test person (2)
+     × the backend web server env passes CRM_BOOTSTRAP_ADMIN_EMAIL with the test person e-mail 334ms
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+ ❯ |jsdom| test/shell-navigation.test.tsx (4 tests | 3 failed) 456ms
+   ❯ the signed-in shell has an accessible main navigation (4)
+     × there is a navigation region with a name 354ms
+     × every link in it has text, and one of them goes to the home page 30ms
+     × no link points to a route that does not exist 50ms
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+ ❯ |jsdom| test/shell-loading.test.tsx (2 tests | 1 failed) 1573ms
+   ❯ while the shell waits for the session, a named loading indicator appears only after 300 ms (2)
+     × a session read that takes 900 ms shows nothing at first, then a named indicator, then the shell 1028ms
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+ ❯ |jsdom| test/session-refresh.test.tsx (5 tests | 4 failed) 4775ms
+   ❯ the session is read again when the window regains focus after an interval (2)
+     × after an hour away, regaining focus asks the backend for the session again 1351ms
+     × if the session read again answers 401, the browser goes to the login and the route is restored afterwards 1095ms
+   ❯ the session is read again when any API call answers 401 (3)
+     × a GET answered 401 makes the shell read the session again; still signed in, it stays 1028ms
+     × a write answered 401 whose session read also answers 401 goes to the login and the route is restored afterwards 1023ms
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+ ❯ |jsdom| test/write-errors.test.tsx (13 tests | 12 failed) 12735ms
+   ❯ a write answered with Problem Details shows a short notice with the message from the body (6)
+     × POST answered 409 shows the detail that came in the body 1291ms
+     × PUT answered 422 shows the detail that came in the body 1025ms
+     × PATCH answered 404 shows the detail that came in the body 1026ms
+     × DELETE answered 403 shows the detail that came in the body 1020ms
+     × POST answered 500 shows the detail that came in the body 1025ms
+     × the code is not shown to the person, only the detail 1024ms
+   ❯ a write answered without a body shows a general message for the class of error (7)
+     × 403 without a body shows a general message 1023ms
+     × 404 without a body shows a general message 1021ms
+     × 500 without a body shows a general message 1023ms
+     × 502 without a body shows a general message 1028ms
+     × 503 without a body shows a general message 1026ms
+     × the general messages for 403, 404 and 5xx are different from each other 1026ms
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+ ❯ |jsdom| test/shell-errors.test.tsx (7 tests | 6 failed) 18461ms
+   ❯ when the session read fails, the shell shows a general error screen instead of a blank page (6)
+     × 500 shows a heading, a message and a retry button, and does not go to the login 3205ms
+     × 502 shows a heading, a message and a retry button, and does not go to the login 3014ms
+     × 503 shows a heading, a message and a retry button, and does not go to the login 3017ms
+     × network failure shows a heading, a message and a retry button, and does not go to the login 3017ms
+     × the retry button reads the session again and, when it answers 200, the shell shows the name 3016ms
+     × a retry that fails again keeps the error screen, never a blank page 3014ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 27 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/e2e-config.test.ts > the local e2e run starts the backend with the bootstrap admin set to the realm test person > the backend web server env passes CRM_BOOTSTRAP_ADMIN_EMAIL with the test person e-mail
+AssertionError: expected undefined to be 'ana.vendedora@akeel.com.br' // Object.is equality
+
+- Expected:
+"ana.vendedora@akeel.com.br"
+
++ Received:
+undefined
+
+ ❯ test/e2e-config.test.ts:39:56
+     37|
+     38|     expect(backend).toHaveLength(1);
+     39|     expect(backend[0]!.env?.CRM_BOOTSTRAP_ADMIN_EMAIL).toBe(TEST_PERSO…
+       |                                                        ^
+     40|   });
+     41|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/13]⎯
+
+ FAIL  |jsdom| test/session-refresh.test.tsx > the session is read again when the window regains focus after an interval > after an hour away, regaining focus asks the backend for the session again
+AssertionError: expected 1 to be greater than 1
+
+Ignored nodes: comments, script, style
+[36m<html>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div>[39m
+      [36m<header>[39m
+        [36m<span>[39m
+          [0mAna Souza[0m
+        [36m</span>[39m
+        [36m<form[39m
+          [33maction[39m=[32m"/logout"[39m
+          [33mmethod[39m=[32m"post"[39m
+        [36m>[39m
+          [36m<input[39m
+            [33mname[39m=[32m"_csrf"[39m
+            [33mtype[39m=[32m"hidden"[39m
+            [33mvalue[39m=[32m""[39m
+          [36m/>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"button"[39m
+            [33mtype[39m=[32m"submit"[39m
+          [36m>[39m
+            [0mSair[0m
+          [36m</button>[39m
+        [36m</form>[39m
+      [36m</header>[39m
+      [36m<h1>[39m
+        [0mCRM Akeel[0m
+      [36m</h1>[39m
+    [36m</div>[39m
+  [36m</body>[39m
+[36m</html>[39m
+ ❯ test/session-refresh.test.tsx:51:70
+     49|     windowRegainsFocus();
+     50|
+     51|     await waitFor(() => expect(requestsTo(b, '/api/session').length).t…
+       |                                                                      ^
+     52|     expect(loginNavigations(b)).toEqual([]);
+     53|     expect((await signedInAs(ANA.name)).length).toBeGreaterThan(0);
+ ❯ runWithExpensiveErrorDiagnosticsDisabled node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ checkRealTimersCallback node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/13]⎯
+
+ FAIL  |jsdom| test/session-refresh.test.tsx > the session is read again when the window regains focus after an interval > if the session read again answers 401, the browser goes to the login and the route is restored afterwards
+AssertionError: expected [] to have a length of 1 but got +0
+
+Ignored nodes: comments, script, style
+[36m<html>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div>[39m
+      [36m<header>[39m
+        [36m<span>[39m
+          [0mAna Souza[0m
+        [36m</span>[39m
+        [36m<form[39m
+          [33maction[39m=[32m"/logout"[39m
+          [33mmethod[39m=[32m"post"[39m
+        [36m>[39m
+          [36m<input[39m
+            [33mname[39m=[32m"_csrf"[39m
+            [33mtype[39m=[32m"hidden"[39m
+            [33mvalue[39m=[32m""[39m
+          [36m/>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"button"[39m
+            [33mtype[39m=[32m"submit"[39m
+          [36m>[39m
+            [0mSair[0m
+          [36m</button>[39m
+        [36m</form>[39m
+      [36m</header>[39m
+      [36m<h1>[39m
+        [0mPágina não encontrada[0m
+      [36m</h1>[39m
+    [36m</div>[39m
+  [36m</body>[39m
+[36m</html>[39m
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ test/session-refresh.test.tsx:67:53
+     65|     windowRegainsFocus();
+     66|
+     67|     await waitFor(() => expect(loginNavigations(b)).toHaveLength(1));
+       |                                                     ^
+     68|     expect(loginNavigations(b)[0]!.url.pathname).toBe(LOGIN_START);
+     69|     expect(screen.queryByRole('button', { name: RETRY })).toBeNull();
+ ❯ runWithExpensiveErrorDiagnosticsDisabled node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ checkRealTimersCallback node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/13]⎯
+
+ FAIL  |jsdom| test/session-refresh.test.tsx > the session is read again when any API call answers 401 > a GET answered 401 makes the shell read the session again; still signed in, it stays
+AssertionError: expected 1 to be greater than 1
+
+Ignored nodes: comments, script, style
+[36m<html>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div>[39m
+      [36m<header>[39m
+        [36m<span>[39m
+          [0mAna Souza[0m
+        [36m</span>[39m
+        [36m<form[39m
+          [33maction[39m=[32m"/logout"[39m
+          [33mmethod[39m=[32m"post"[39m
+        [36m>[39m
+          [36m<input[39m
+            [33mname[39m=[32m"_csrf"[39m
+            [33mtype[39m=[32m"hidden"[39m
+            [33mvalue[39m=[32m""[39m
+          [36m/>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"button"[39m
+            [33mtype[39m=[32m"submit"[39m
+          [36m>[39m
+            [0mSair[0m
+          [36m</button>[39m
+        [36m</form>[39m
+      [36m</header>[39m
+      [36m<h1>[39m
+        [0mCRM Akeel[0m
+      [36m</h1>[39m
+    [36m</div>[39m
+  [36m</body>[39m
+[36m</html>[39m
+ ❯ test/session-refresh.test.tsx:88:70
+     86|     await client.GET('/api/qualquer').catch(() => undefined);
+     87|
+     88|     await waitFor(() => expect(requestsTo(b, '/api/session').length).t…
+       |                                                                      ^
+     89|     await wait(100);
+     90|     expect(loginNavigations(b)).toEqual([]);
+ ❯ runWithExpensiveErrorDiagnosticsDisabled node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/13]⎯
+
+ FAIL  |jsdom| test/session-refresh.test.tsx > the session is read again when any API call answers 401 > a write answered 401 whose session read also answers 401 goes to the login and the route is restored afterwards
+AssertionError: expected [] to have a length of 1 but got +0
+
+Ignored nodes: comments, script, style
+[36m<html>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div>[39m
+      [36m<header>[39m
+        [36m<span>[39m
+          [0mAna Souza[0m
+        [36m</span>[39m
+        [36m<form[39m
+          [33maction[39m=[32m"/logout"[39m
+          [33mmethod[39m=[32m"post"[39m
+        [36m>[39m
+          [36m<input[39m
+            [33mname[39m=[32m"_csrf"[39m
+            [33mtype[39m=[32m"hidden"[39m
+            [33mvalue[39m=[32m""[39m
+          [36m/>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"button"[39m
+            [33mtype[39m=[32m"submit"[39m
+          [36m>[39m
+            [0mSair[0m
+          [36m</button>[39m
+        [36m</form>[39m
+      [36m</header>[39m
+      [36m<h1>[39m
+        [0mPágina não encontrada[0m
+      [36m</h1>[39m
+    [36m</div>[39m
+  [36m</body>[39m
+[36m</html>[39m
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ test/session-refresh.test.tsx:104:53
+    102|     await client.POST('/api/qualquer').catch(() => undefined);
+    103|
+    104|     await waitFor(() => expect(loginNavigations(b)).toHaveLength(1));
+       |                                                     ^
+    105|     expect(loginNavigations(b)[0]!.url.pathname).toBe(LOGIN_START);
+    106|
+ ❯ runWithExpensiveErrorDiagnosticsDisabled node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/13]⎯
+
+ FAIL  |jsdom| test/shell-errors.test.tsx > when the session read fails, the shell shows a general error screen instead of a blank page > 500 shows a heading, a message and a retry button, and does not go to the login
+ FAIL  |jsdom| test/shell-errors.test.tsx > when the session read fails, the shell shows a general error screen instead of a blank page > 502 shows a heading, a message and a retry button, and does not go to the login
+ FAIL  |jsdom| test/shell-errors.test.tsx > when the session read fails, the shell shows a general error screen instead of a blank page > 503 shows a heading, a message and a retry button, and does not go to the login
+ FAIL  |jsdom| test/shell-errors.test.tsx > when the session read fails, the shell shows a general error screen instead of a blank page > network failure shows a heading, a message and a retry button, and does not go to the login
+TestingLibraryElementError: Unable to find role="button" and name `/tent\w*\s+(de\s+)?nov/i`
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ test/shell-errors.test.tsx:26:32
+     24|     const b = await openSpa('/', answer);
+     25|
+     26|     const retry = await screen.findByRole('button', { name: RETRY }, {…
+       |                                ^
+     27|     expect(retry).toBeTruthy();
+     28|     const headings = screen.getAllByRole('heading');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/13]⎯
+
+ FAIL  |jsdom| test/shell-errors.test.tsx > when the session read fails, the shell shows a general error screen instead of a blank page > the retry button reads the session again and, when it answers 200, the shell shows the name
+TestingLibraryElementError: Unable to find role="button" and name `/tent\w*\s+(de\s+)?nov/i`
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ test/shell-errors.test.tsx:42:32
+     40|   it('the retry button reads the session again and, when it answers 20…
+     41|     const b = await openSpa('/', { status: 503 });
+     42|     const retry = await screen.findByRole('button', { name: RETRY }, {…
+       |                                ^
+     43|     const before = requestsTo(b, '/api/session').length;
+     44|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/13]⎯
+
+ FAIL  |jsdom| test/shell-errors.test.tsx > when the session read fails, the shell shows a general error screen instead of a blank page > a retry that fails again keeps the error screen, never a blank page
+TestingLibraryElementError: Unable to find role="button" and name `/tent\w*\s+(de\s+)?nov/i`
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ test/shell-errors.test.tsx:56:32
+     54|   it('a retry that fails again keeps the error screen, never a blank p…
+     55|     const b = await openSpa('/', { status: 500 });
+     56|     const retry = await screen.findByRole('button', { name: RETRY }, {…
+       |                                ^
+     57|     const before = requestsTo(b, '/api/session').length;
+     58|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/13]⎯
+
+ FAIL  |jsdom| test/shell-loading.test.tsx > while the shell waits for the session, a named loading indicator appears only after 300 ms > a session read that takes 900 ms shows nothing at first, then a named indicator, then the shell
+AssertionError: expected 0 to be greater than 0
+
+Ignored nodes: comments, script, style
+[36m<html>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div />[39m
+  [36m</body>[39m
+[36m</html>[39m
+ ❯ timeout test/shell-loading.test.tsx:38:60
+     36|     expect(loadingIndicators(), 'nothing before 300 ms').toEqual([]);
+     37|
+     38|     await waitFor(() => expect(loadingIndicators().length).toBeGreater…
+       |                                                            ^
+     39|     const [indicator] = loadingIndicators();
+     40|     expect(indicator!.getAttribute('aria-label') ?? indicator!.textCon…
+ ❯ runWithExpensiveErrorDiagnosticsDisabled node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/13]⎯
+
+ FAIL  |jsdom| test/shell-navigation.test.tsx > the signed-in shell has an accessible main navigation > there is a navigation region with a name
+TestingLibraryElementError: Unable to find an accessible element with the role "navigation" and name `/\S/`
+
+Here are the accessible roles:
+
+  banner:
+
+  Name "":
+  [36m<header />[39m
+
+  --------------------------------------------------
+  button:
+
+  Name "Sair":
+  [36m<button[39m
+    [33mclass[39m=[32m"button"[39m
+    [33mtype[39m=[32m"submit"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  heading:
+
+  Name "CRM Akeel":
+  [36m<h1 />[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<header>[39m
+      [36m<span>[39m
+        [0mAna Souza[0m
+      [36m</span>[39m
+      [36m<form[39m
+        [33maction[39m=[32m"/logout"[39m
+        [33mmethod[39m=[32m"post"[39m
+      [36m>[39m
+        [36m<input[39m
+          [33mname[39m=[32m"_csrf"[39m
+          [33mtype[39m=[32m"hidden"[39m
+          [33mvalue[39m=[32m""[39m
+        [36m/>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"button"[39m
+          [33mtype[39m=[32m"submit"[39m
+        [36m>[39m
+          [0mSair[0m
+        [36m</button>[39m
+      [36m</form>[39m
+    [36m</header>[39m
+    [36m<h1>[39m
+      [0mCRM Akeel[0m
+    [36m</h1>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ mainNavigation test/shell-navigation.test.tsx:8:17
+      6| async function mainNavigation() {
+      7|   await signedInAs(ANA.name);
+      8|   return screen.getByRole('navigation', { name: /\S/ });
+       |                 ^
+      9| }
+     10|
+ ❯ test/shell-navigation.test.tsx:23:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/13]⎯
+
+ FAIL  |jsdom| test/shell-navigation.test.tsx > the signed-in shell has an accessible main navigation > every link in it has text, and one of them goes to the home page
+TestingLibraryElementError: Unable to find an accessible element with the role "navigation" and name `/\S/`
+
+Here are the accessible roles:
+
+  banner:
+
+  Name "":
+  [36m<header />[39m
+
+  --------------------------------------------------
+  button:
+
+  Name "Sair":
+  [36m<button[39m
+    [33mclass[39m=[32m"button"[39m
+    [33mtype[39m=[32m"submit"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  heading:
+
+  Name "CRM Akeel":
+  [36m<h1 />[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<header>[39m
+      [36m<span>[39m
+        [0mAna Souza[0m
+      [36m</span>[39m
+      [36m<form[39m
+        [33maction[39m=[32m"/logout"[39m
+        [33mmethod[39m=[32m"post"[39m
+      [36m>[39m
+        [36m<input[39m
+          [33mname[39m=[32m"_csrf"[39m
+          [33mtype[39m=[32m"hidden"[39m
+          [33mvalue[39m=[32m""[39m
+        [36m/>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"button"[39m
+          [33mtype[39m=[32m"submit"[39m
+        [36m>[39m
+          [0mSair[0m
+        [36m</button>[39m
+      [36m</form>[39m
+    [36m</header>[39m
+    [36m<h1>[39m
+      [0mCRM Akeel[0m
+    [36m</h1>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ mainNavigation test/shell-navigation.test.tsx:8:17
+      6| async function mainNavigation() {
+      7|   await signedInAs(ANA.name);
+      8|   return screen.getByRole('navigation', { name: /\S/ });
+       |                 ^
+      9| }
+     10|
+ ❯ test/shell-navigation.test.tsx:31:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/13]⎯
+
+ FAIL  |jsdom| test/shell-navigation.test.tsx > the signed-in shell has an accessible main navigation > no link points to a route that does not exist
+TestingLibraryElementError: Unable to find an accessible element with the role "navigation" and name `/\S/`
+
+Here are the accessible roles:
+
+  banner:
+
+  Name "":
+  [36m<header />[39m
+
+  --------------------------------------------------
+  button:
+
+  Name "Sair":
+  [36m<button[39m
+    [33mclass[39m=[32m"button"[39m
+    [33mtype[39m=[32m"submit"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  heading:
+
+  Name "CRM Akeel":
+  [36m<h1 />[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<header>[39m
+      [36m<span>[39m
+        [0mAna Souza[0m
+      [36m</span>[39m
+      [36m<form[39m
+        [33maction[39m=[32m"/logout"[39m
+        [33mmethod[39m=[32m"post"[39m
+      [36m>[39m
+        [36m<input[39m
+          [33mname[39m=[32m"_csrf"[39m
+          [33mtype[39m=[32m"hidden"[39m
+          [33mvalue[39m=[32m""[39m
+        [36m/>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"button"[39m
+          [33mtype[39m=[32m"submit"[39m
+        [36m>[39m
+          [0mSair[0m
+        [36m</button>[39m
+      [36m</form>[39m
+    [36m</header>[39m
+    [36m<h1>[39m
+      [0mCRM Akeel[0m
+    [36m</h1>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ mainNavigation test/shell-navigation.test.tsx:8:17
+      6| async function mainNavigation() {
+      7|   await signedInAs(ANA.name);
+      8|   return screen.getByRole('navigation', { name: /\S/ });
+       |                 ^
+      9| }
+     10|
+ ❯ test/shell-navigation.test.tsx:39:28
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/13]⎯
+
+ FAIL  |jsdom| test/write-errors.test.tsx > a write answered with Problem Details shows a short notice with the message from the body > POST answered 409 shows the detail that came in the body
+ FAIL  |jsdom| test/write-errors.test.tsx > a write answered with Problem Details shows a short notice with the message from the body > PUT answered 422 shows the detail that came in the body
+ FAIL  |jsdom| test/write-errors.test.tsx > a write answered with Problem Details shows a short notice with the message from the body > PATCH answered 404 shows the detail that came in the body
+ FAIL  |jsdom| test/write-errors.test.tsx > a write answered with Problem Details shows a short notice with the message from the body > DELETE answered 403 shows the detail that came in the body
+ FAIL  |jsdom| test/write-errors.test.tsx > a write answered with Problem Details shows a short notice with the message from the body > POST answered 500 shows the detail that came in the body
+ FAIL  |jsdom| test/write-errors.test.tsx > a write answered with Problem Details shows a short notice with the message from the body > the code is not shown to the person, only the detail
+ FAIL  |jsdom| test/write-errors.test.tsx > a write answered without a body shows a general message for the class of error > 403 without a body shows a general message
+ FAIL  |jsdom| test/write-errors.test.tsx > a write answered without a body shows a general message for the class of error > 404 without a body shows a general message
+ FAIL  |jsdom| test/write-errors.test.tsx > a write answered without a body shows a general message for the class of error > 500 without a body shows a general message
+ FAIL  |jsdom| test/write-errors.test.tsx > a write answered without a body shows a general message for the class of error > 502 without a body shows a general message
+ FAIL  |jsdom| test/write-errors.test.tsx > a write answered without a body shows a general message for the class of error > 503 without a body shows a general message
+ FAIL  |jsdom| test/write-errors.test.tsx > a write answered without a body shows a general message for the class of error > the general messages for 403, 404 and 5xx are different from each other
+AssertionError: a notice inside the toast region: expected '' not to be '' // Object.is equality
+
+Ignored nodes: comments, script, style
+[36m<html>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div>[39m
+      [36m<header>[39m
+        [36m<span>[39m
+          [0mAna Souza[0m
+        [36m</span>[39m
+        [36m<form[39m
+          [33maction[39m=[32m"/logout"[39m
+          [33mmethod[39m=[32m"post"[39m
+        [36m>[39m
+          [36m<input[39m
+            [33mname[39m=[32m"_csrf"[39m
+            [33mtype[39m=[32m"hidden"[39m
+            [33mvalue[39m=[32m""[39m
+          [36m/>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"button"[39m
+            [33mtype[39m=[32m"submit"[39m
+          [36m>[39m
+            [0mSair[0m
+          [36m</button>[39m
+        [36m</form>[39m
+      [36m</header>[39m
+      [36m<h1>[39m
+        [0mCRM Akeel[0m
+      [36m</h1>[39m
+    [36m</div>[39m
+  [36m</body>[39m
+[36m</html>[39m
+ ❯ test/write-errors.test.tsx:30:58
+     28|   await waitFor(() => {
+     29|     text = notices().join(' ');
+     30|     expect(text, 'a notice inside the toast region').not.toBe('');
+       |                                                          ^
+     31|   });
+     32|   return text;
+ ❯ runWithExpensiveErrorDiagnosticsDisabled node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/13]⎯
+
+
+ Test Files  6 failed (6)
+      Tests  27 failed | 6 passed (33)
+   Start at  11:31:35
+   Duration  19.38s (tests 91%, environment 6%, import 2%)
+
