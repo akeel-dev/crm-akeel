@@ -99,3 +99,14 @@ fechada; a onda fica com o Planejador.
 **Outras candidatas:**
 - **1-03/N1** antes do deploy da 1-03, como correção curta do QA (só teste).
 - **1-02/N3** como critério de aceite da primeira tela que grava.
+
+## Tomada no modo selvagem (desde 2026-11-30)
+
+Cada linha é algo que o modo pulou ou adiou (`planning/emergencia/REGRAS.md`). Na volta
+(`planning/emergencia/PLAYBOOK-DE-VOLTA.md` passo 5), cada uma é paga pelo método normal ou adiada por
+decisão escrita do Pedro.
+
+| Id | Data | O que ficou para trás | Onde | Dono na volta | Como se paga | Estado |
+|---|---|---|---|---|---|---|
+| S-01 | 30/11 | Modo ligado sem push: 44 commits só neste Mac (raiz 30, backend 5, frontend 9) | `PedrodeAndradecf` → 403 na `akeel-dev` | Pedro | Write na `akeel-dev` nos 3 repositórios; o Orquestrador publica commits e tags. **Prazo: 02/12, senão o modo para** | aberta |
+

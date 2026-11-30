@@ -1,10 +1,11 @@
-# Modo de emergência do CRM — PROPOSTO (não ativo)
+# Modo selvagem do CRM — as regras (ATIVO desde 2026-11-30)
 
 Preparado pelo Orquestrador em 2026-11-30, a pedido do Pedro: *"precisamos acelerar nosso desenvolvimento
-para entregar no dia 20 de janeiro"*. Adaptado do modo do `brecho-apiTeam`
-(`Loja all/brecho-apiTeam/planning/emergencia/`, versão 2, ativo desde 28/11). **Nada aqui vale antes do
-"pode" do Pedro.** Na ativação, a pasta `planning/emergencia/` é criada com estes arquivos (pede
-`planning/emergencia/**` em `escrita.orquestrador` do `time.yml`).
+para entregar no dia 20 de janeiro"*. Adaptado do modo de emergência do `brecho-apiTeam`
+(`Loja all/brecho-apiTeam/planning/emergencia/`, versão 2). **Ativado pelo "pode" do Pedro em 30/11**
+(`planning/decisoes/2026-11-30.md §5`), com o escopo do §3 ("núcleo da virada") e o push como pendência
+(§6 item 7, emendado na ativação). Nome: o Pedro chama o modo de **modo selvagem**; "selvagem" no sentido
+estrito é a zona B (§5).
 
 ## 1. A conta que motiva
 
@@ -35,7 +36,7 @@ lista que o projeto já tem: `rigor_completo_em` do `time.yml`.
 | **A: rigor** | IAM, USR, TRS, MIG, API, LGPD (`rigor_completo_em`) | Método normal: QA antes, Dev, Revisor por story, Emenda 1. Só atalho de papelada (§4) |
 | **B: selvagem** | PIP, DEA, ACT, BRD, CON, FLD, VIE, NOT, UI e todas as telas (trilha F) que não sejam de permissão | Atalhos do §5, com as travas do §6 |
 
-## 3. O escopo: lista fechada (proposta — decisão do Pedro)
+## 3. O escopo: lista fechada (decidido pelo Pedro em 30/11: núcleo da virada)
 
 **Entra no modo (núcleo da virada):**
 1. O resto da Onda 1 (26 stories ativas: 1-04 a 1-29) — vender no quadro, negócios, atividades, lixeira.
@@ -77,7 +78,9 @@ ACT lista/calendário, NOT além do essencial.
 5. **Atalho sem linha na `DIVIDA.md` é proibido.** Commit do modo leva `[emergência]` no título.
 6. **Os documentos do método não mudam no modo:** `TIME.md`, `CLAUDE.md`, `.claude/agents/*`, ADRs,
    `SISTEMA.md`, a spec. Conferido em todo fecho de dia por `git diff emergencia-inicio`.
-7. **Push diário.** O modo não começa sem a permissão de escrita na `akeel-dev` (hoje há 30+ commits só locais).
+7. **Push diário.** ~~O modo não começa sem a permissão de escrita na `akeel-dev`.~~ → **30/11, na ativação:** o
+   Pedro ligou o modo com o push pendente (a conta `PedrodeAndradecf` recebe 403). É a linha S-01 da
+   `DIVIDA.md`. **Se não estiver resolvido até 2026-12-02 (2 dias úteis), o modo para** (§7).
 
 ## 7. Fecho de cada dia e paradas
 
@@ -99,9 +102,11 @@ método normal; religar pede "pode" novo.
   período inteiro em sessão limpa; pagar a dívida pelo método normal (QA reescreve "teste escrito por quem
   implementou", com mutação); portão. Começa logo depois da virada, antes dos módulos que ficaram de fora.
 
-## 9. Pré-condições para ligar
+## 9. Pré-condições para ligar (conferidas na ativação, 30/11)
 
-1. 1-03 fechada e nenhum agente em voo.
-2. Suíte verde medida no dia, árvore limpa, **tudo publicado no GitHub**.
-3. O Pedro decidiu o escopo do §3 e a parte 3 da sessão 5 (para 1-30–1-34).
-4. A Akeel com data para a P-06 (dados do Pipedrive) e a P-07 (o prazo confirmado em 20/01).
+1. 1-03 fechada (`356277d`) ✅. Agente em voo: só o Arquiteto medindo PIT/Stryker num clone descartável,
+   sem escrever nos repositórios — aceito.
+2. Suíte verde no dia: backend 220/220 e frontend 279/279 (Revisor, `166f19e`/`2667539`) + 3/3 do teste do N1
+   (`ab774c0`) ✅. Árvore limpa ✅. **Publicado: ❌** (S-01, prazo 02/12).
+3. Escopo do §3 decidido ✅. A parte 3 da sessão 5 segue com o Pedro: trava só 1-30 a 1-34.
+4. P-06 e P-07 com a Akeel: pendentes — travam o item 5 do §3 (migração), não o resto.

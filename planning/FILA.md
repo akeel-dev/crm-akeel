@@ -9,7 +9,26 @@ commit de outro papel. Nesse caso, o artefato datado vence.
 
 ---
 
-## 2026-11-30 — ⛳ LEIA ESTA SEÇÃO PRIMEIRO
+## 2026-11-30 (noite) — ⛳ LEIA ESTA SEÇÃO PRIMEIRO — 🔥 MODO SELVAGEM ATIVO
+
+**O modo selvagem está ligado** (decisões 30/11 §5). Antes de despachar, leia `planning/emergencia/README.md`
+e `REGRAS.md`. Enquanto ele durar, o cursor do dia a dia é `planning/emergencia/DIARIO.md`; esta seção só
+muda na ativação, nas revisões de segunda e no fim.
+
+- **Prazo duro:** 20/01/2027 (virada do núcleo). **Revisão:** toda segunda; a primeira é 07/12.
+- **Escopo:** resto da Onda 1, 1-30–1-34 (após a sessão 5), CON, FLD, IMP/MIG, deploy.
+- **Zona A** (método normal): IAM, USR, TRS, MIG, API, LGPD. **Zona B** (selvagem): o resto do escopo.
+- **Onda 1:** 1-01, 1-02, 1-03 ✅. Próxima: rodada 3, **1-04** (DevOps) e **1-05** (zona A), quando o
+  Arquiteto terminar a medição do PIT/Stryker.
+
+### Para mostrar ao humano
+- **S-01, push:** a conta `PedrodeAndradecf` não tem Write na `akeel-dev`. **Prazo 02/12**, senão o modo para.
+- **Parte 3 da sessão 5:** trava 1-30–1-34. **P-06 e P-07** com a Akeel: travam a migração.
+- **Revogar o token do GitHub** exposto na sessão de 26/11.
+
+---
+
+## 2026-11-30 — seção anterior (substituída pela de 30/11, noite)
 
 **Onde paramos:** Onda 1 em execução. **Rodada 1 fechada** (1-01 e 1-02). **Rodada 2 em voo:** 1-03, Arquiteto,
 QA e Dev feitos e suíte completa verde no `main` (`ac8fbfe`); **o Revisor está revisando** (despachado em 30/11, retomada).
