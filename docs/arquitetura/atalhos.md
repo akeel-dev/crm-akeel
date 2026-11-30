@@ -43,6 +43,12 @@ Orquestrador em §30 e §31.
 | O `payload` volta do `jsonb` como `Map<String,Object>`; numa sonda com Jackson fora do Spring, `BigDecimal("1234.50")` voltou `Double` (a §6.1 proíbe `double` em dinheiro). Não medido com o `JsonMapper` do Boot | A primeira story que publicar valor monetário em evento (DEA), com teste disso | `reviews/0-12.md` N8; `planning/FILA.md`, notas da 0-12 |
 | **Pré-requisito, não atalho:** `platform.events` e `platform.mail` sem `@NamedInterface`; módulo de domínio que use `DomainEvents` ou `SystemMail` deixa o `ModularityTest` vermelho (medido, `docs/arquitetura/modulos.md`) | A primeira story de negócio que publicar evento ou mandar e-mail expõe o pacote por `@NamedInterface`, como `jobs`, `ids` e `storage` (sem isso, essa story fica vermelha) | `reviews/0-12.md` N9 (reconferência de B1); `docs/arquitetura/modulos.md` (medição do portão); §31.6 |
 
+## Backend: núcleo de vendas (ADR 0005, proposto)
+
+| Atalho ou limite | Gatilho para rever | Onde está registrado |
+|---|---|---|
+| Paginação por cursor adiada (RF-API-04): coleções limitadas por natureza (funis, etapas, tipos de atividade, motivos de perda, configurações) respondem lista simples; as que crescem já respondem `{ items, next_cursor }`, com o cursor implementado só quando preciso | A primeira leitura que passar do limite que a story dela fixar; ou o módulo API (RF-API) publicar essas coleções a clientes de integração | `docs/adr/0005-nucleo-de-vendas.md`, item 3 e desvio D8; `reviews/1-01.md` N5 |
+
 ## Backend: arquivos (0-13)
 
 | Atalho ou limite | Gatilho para rever | Onde está registrado |

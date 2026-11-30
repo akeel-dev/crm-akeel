@@ -35,7 +35,8 @@ dinheiro como string decimal, datas ISO 8601 UTC, cursor (RF-API-01, RF-API-04).
 **Este ADR não decide nada de produto.** Onde a forma técnica depende de uma resposta de produto
 que a spec não dá, o ADR segue a hipótese escrita em "Perguntas de produto" e não a implementa como
 regra nova. Nada aqui toca a parte 3 da sessão 5 (C1–C12, B-012 a B-014, P-19); onde uma story é
-"sensível" a uma delas (C3, C8), o ADR segue a spec de hoje.
+"sensível" a uma delas (C3, C8), o ADR segue a spec de hoje. **Onde a forma técnica diverge do texto da
+spec**, o ponto está na seção "Desvios da spec", um por um, para o Pedro aceitar ou recusar no aceite.
 
 **Medições desta story** (2026-11-30, máquina do Pedro, macOS, JDK 25.0.5.1, Docker local;
 diretório único `…/scratchpad/arq-1-01/`):
@@ -141,9 +142,12 @@ obriga a usar.
 ### 3. A API interna da SPA (a mesma base da API pública)
 
 - **Prefixo `/api/v1/`** para todo recurso de domínio (RF-API-01). O proxy já encaminha `/api/`
-  (medido); nada muda no `deploy/`. **`GET /api/session` fica onde está:** é da sessão BFF (ADR 0003),
-  não um recurso da API pública, e o frontend (`src/session/`), o e2e e a homologação o usam. Os
-  campos novos da 1-03 entram nele.
+  (medido); nada muda no `deploy/`. **`GET /api/session` e `POST /logout` ficam onde estão:** são da
+  sessão BFF (ADR 0003; o `/logout` é do Spring Security e entra no contrato por
+  `SecurityConfig.logoutOperation`), não recursos da API pública, e o frontend (`src/session/`), o e2e
+  e a homologação os usam. Os campos novos da 1-03 entram em `/api/session`. São as duas únicas
+  exceções ao prefixo (desvio D7); o contrato de hoje tem exatamente esses dois caminhos (medido em
+  2026-11-30: `paths` de `backend/openapi/openapi.json` = `/api/session`, `/logout`).
 - **JSON em `snake_case`**, como os exemplos da spec (`next_step_state`, `open_activities`, `data`
   do evento).
 - **Erro:** RFC 9457, `Content-Type: application/problem+json` (UTF-8), com `status`, `title`,
@@ -176,7 +180,8 @@ obriga a usar.
   contrato; o cursor é opaco (base64url das chaves de ordenação + `id`). Coleções limitadas por
   natureza (funis, etapas, tipos de atividade, motivos de perda até 100, configurações) são lista
   simples. Implementar o cursor de fato entra na primeira story cuja leitura passar do limite que
-  ela fixar; no quadro, a forma é a da 1-13 (critério 8).
+  ela fixar; no quadro, a forma é a da 1-13 (critério 8). É um adiamento do RF-API-04 (desvio D8),
+  registrado com o gatilho em `docs/arquitetura/atalhos.md`.
 - `Idempotency-Key` (RF-API-05) e limite de taxa (RF-API-07): módulo API, fora da onda.
 
 ### 4. O predicado único de visibilidade
@@ -198,12 +203,14 @@ obriga a usar.
 - **`visibility_group_id` do item** guarda o grupo do dono **na última gravação do dono** (criação ou
   troca de dono, 1-12 e 1-22). O predicado usa só essa coluna. Mudar um usuário de grupo não existe
   nesta onda; o que acontece com os itens dele nessa hora é a pergunta de produto 2.
-- **Seguidores: uma tabela só**, a genérica `follower(entity_type, entity_id, user_id, followed_at)`
-  da §6.3, dona `access`. Ela também serve ao negócio, no lugar de uma `deal_follower` separada: o
-  predicado é um só e precisa de uma tabela só. `deals` grava "o dono segue" pela API de `access`. O
-  custo é a falta de chave estrangeira em `entity_id`; como nada é apagado de vez nesta onda (item
-  6), não há órfão. Nome e colunas seguem a §6.3; o que muda é só usar a genérica também para o
-  negócio.
+- **Seguidores: uma tabela só**, `follower(entity_type, entity_id, user_id, followed_at)`, dona
+  `access`. O nome e as três primeiras colunas são os da genérica da §6.3; o `followed_at` vem do
+  `deal_follower` da §6.3, para não perder o dado ao unificar. Ela também serve ao negócio, no lugar
+  de uma `deal_follower` separada: o predicado é um só e precisa de uma tabela só. `deals` grava "o
+  dono segue" pela API de `access`. O custo é a falta de chave estrangeira em `entity_id`; como nada
+  é apagado de vez nesta onda (item 6), não há órfão. **Isto diverge da spec em três pontos** (dono
+  `access` em vez de `deals` da §4.3; a genérica no lugar do `deal_follower`; o `followed_at` na
+  genérica): desvios D1, D2 e D3.
 - A visibilidade de funil (1-31) entra **no mesmo construtor** como mais um termo, quando C4 e C10
   forem respondidas.
 
@@ -218,7 +225,10 @@ obriga a usar.
   quando o `Viewer` é o dono. `_team` inclui o próprio dono. **Se o `_team` deve incluir subgrupos é
   pergunta de produto (1)**; hoje os 6 usuários estão num grupo só, então nada muda na prática.
 - **Grupo do dono:** para itens com `visibility_group_id` (negócio, pessoa, organização), é essa
-  coluna; para atividade e nota, que não a têm, é o grupo atual do `owner_id` (lido de `identity`).
+  coluna; para atividade e nota, que não a têm, é o grupo atual do `owner_id`. **Quem lê é quem chama
+  `exigir`** (`activities` ou `timeline`, que podem depender de `identity`), pela API de `identity`, e
+  passa o grupo a `access`. `access` nunca chama `identity`: isso fecharia o ciclo com
+  `identity` → `access` (item 1).
 - **Usuário `INACTIVE` com sessão aberta:** `identity`, ao montar o `Viewer`, invalida a sessão e
   responde `401` (a SPA vai ao login, que cai no "acesso não liberado", 1-03 critério 5). Não é `403`,
   porque o RF-IAM-04 manda encerrar a sessão.
@@ -280,11 +290,30 @@ Ver a seção "Guardado por". Todas as regras novas ficam nas três classes que 
 já roda (`ModularityTest`, `ArchitectureTest`, `StorageConfigTest`): **o `time.yml` não muda**. Nomes
 de teste e mensagens sem id de story, ADR ou RF (`decisoes §17`).
 
+## Desvios da spec
+
+Cada linha é um ponto em que a forma técnica deste ADR não segue o texto da spec. A spec é do Pedro:
+**cada desvio é aceito ou recusado um por um no aceite (Q11)**. Recusado, vale a coluna "Se recusado",
+e o ADR é revisto naquele item antes do QA da story citada. Nenhum desvio muda regra de produto.
+
+| # | A spec diz | O ADR faz | Motivo | Se recusado | Story afetada |
+|---|---|---|---|---|---|
+| D1 | §4.3: "seguidores" são de `deals` | A tabela de seguidores é de `access` (item 4) | O predicado único (§5.3) mora em `access` e lê seguidores; com a tabela em `deals`, `access` dependeria de `deals` (ciclo com `deals` → `access`) ou cada módulo dono entregaria sua subconsulta de seguidores, e a regra deixaria de estar num lugar só | `deals` é dono de `deal_follower` e entrega a `access` a subconsulta "ids que o `Viewer` segue" por parâmetro do predicado; o mesmo para cada módulo com seguidores | 1-11, 1-12 |
+| D2 | §6.2/§6.3: `deal_follower(deal_id, user_id, followed_at)` para o negócio; a genérica `follower` para pessoa, organização, lead e projeto | Uma tabela só, a genérica, também para o negócio | Duas tabelas obrigariam o predicado a conhecer as duas ou a receber uma de fora (ver alternativa do item 4). Custo: sem chave estrangeira em `entity_id` | Duas tabelas, com a consequência de D1 se a `deal_follower` for de `deals` | 1-11, 1-12 |
+| D3 | §6.3: `follower(entity_type, entity_id, user_id)` | `follower(entity_type, entity_id, user_id, followed_at)` | Ao unificar (D2), o `followed_at` do `deal_follower` não se perde | A genérica sem `followed_at` (o negócio perde a data em que alguém passou a segui-lo) | 1-11, 1-12 |
+| D4 | §6.3: colunas "enum" (`status`, `visibility`, `source`, `priority`) | `text` com `check` (item 2) | Sem geração de código no jOOQ, o tipo `enum` do PostgreSQL obriga a `cast` em toda escrita e leitura. Os valores são os da spec, iguais | Tipo `enum` do PostgreSQL, com o `cast` em cada consulta | 1-03 em diante (toda migração com enum) |
+| D5 | §6.1: exclusão por `deleted_at` e `deleted_by` | Mais a coluna `deletion_id` em `deal`, `activity`, `note`, `pipeline` (item 6) | O RF-TRS-01 manda restaurar junto o que foi excluído junto e não o que foi excluído antes (1-26, critério 5); sem identificar a operação, só o instante igual, que é frágil | Restaurar por `deleted_at` igual (ver alternativa do item 6) | 1-21, 1-26, 1-27 |
+| D6 | §3.2: `DEA --> ACT`, "B usa A" (atividades usam negócios) | `deals` → `activities`, com porta em `activities` que `deals` implementa (item 1) | Na direção da spec, `deals` precisaria de portas para quase tudo, e `pipelines` → `activities` → `deals` → `pipelines` fecharia ciclo. A ordem de construção da §3.2 se mantém (o negócio nasce antes da atividade) | `activities` → `deals`, com portas em `deals` e mais uma para quebrar o ciclo com `pipelines` | 1-12, 1-16, 1-21 |
+| D7 | RF-API-01: versão no caminho (`/api/v1/...`) | `GET /api/session` e `POST /logout` fora de `/api/v1/` (item 3) | São da sessão BFF (ADR 0003, aceito), não da API pública; já existem no contrato, no frontend e no e2e | Mover para `/api/v1/` (muda frontend, e2e e homologação) | 1-03 |
+| D8 | RF-API-04: paginação por cursor, sem exceção | Coleções limitadas por natureza respondem lista simples; o cursor das demais entra quando uma leitura passar do limite (item 3) | Funis, etapas, tipos e motivos são poucos (motivos até 100); o envelope `next_cursor` já protege o contrato das coleções que crescem | Cursor em toda coleção desde a 1-05 | 1-05 em diante |
+| D9 | RF-API-04: dinheiro como string decimal | No `payload` do evento interno, número JSON lido como `BigDecimal`; na API, string (item 3) | O evento não é a API: o consumidor é Java e a 1-12 (critério 7) testa `BigDecimal`. O webhook converte para string ao publicar | String também no `payload` | 1-12 |
+| D10 | Princípio 4 (§0.4): "nada é apagado de imediato" | A etapa sem negócios é apagada de fato (item 6) | A §6.3 não dá `deleted_at` à etapa e a spec não prevê restaurá-la; o princípio tem "exceto quando dito o contrário" | `deleted_at` e `deletion_id` na etapa, restaurável com o funil | 1-27 |
+
 ## Alternativas consideradas
 
 | Item | Alternativa | Por que não agora | Gatilho que a faria valer |
 |---|---|---|---|
-| 1 | **`activities` → `deals`** (a seta da §3.2, "DEA → ACT"), com `deals` declarando portas para ganho, perda, exclusão e página | Obriga portas em `deals` para quase tudo (página, histórico, exclusão) e, como a etapa aponta para o tipo de atividade, fecha o ciclo `pipelines` → `activities` → `deals` → `pipelines`, que exigiria mais uma porta. A §3.2 é ordem de construção, não direção de `import`. E os outros itens com atividade (lead, projeto) também vão depender de `activities`: com a porta no módulo de baixo, a regra é uma só | `activities` precisar de regra de negócio do negócio que a porta não cubra |
+| 1 | **`activities` → `deals`** (a seta da §3.2, "DEA → ACT"), com `deals` declarando portas para ganho, perda, exclusão e página | Obriga portas em `deals` para quase tudo (página, histórico, exclusão) e, como a etapa aponta para o tipo de atividade, fecha o ciclo `pipelines` → `activities` → `deals` → `pipelines`, que exigiria mais uma porta. A §3.2 diz "B usa A" e este ADR inverte a dependência de código entre os dois, mantendo a ordem de construção (desvio D6). E os outros itens com atividade (lead, projeto) também vão depender de `activities`: com a porta no módulo de baixo, a regra é uma só | `activities` precisar de regra de negócio do negócio que a porta não cubra |
 | 1 | **Evento síncrono do Spring** entre módulos (o "ouvinte" no mesmo processo) | O ADR 0002 o proíbe fora de `platform.events`, e a entrega pelo registro do Modulith é depois do commit | — (o ADR 0002 fecha) |
 | 1 | **Um módulo só para o núcleo** (`deals` com atividades, funis e notas) — a mais barata | Contraria a lista de módulos da §4.3, que o `ModularityTest` impõe | O Pedro mudar a §4.3 |
 | 1 | `audit` por **evento de domínio** consumido no `worker` | O log ficaria eventual, dependente do `worker`, e o login recusado não é evento do catálogo | Volume de escrita no log pesar na transação de quem age |
@@ -304,10 +333,12 @@ de teste e mensagens sem id de story, ADR ou RF (`decisoes §17`).
 | 6 | **Tabela de lixeira** (uma linha por operação com a lista de itens) | Duplica o que `deleted_at` + `deletion_id` já dizem; a Lixeira (RF-TRS-06) consulta cada módulo pela porta | A Lixeira precisar de filtro que cruze módulos e ficar lenta |
 | 6 | Restaurar pelo `deleted_at` igual (mesmo instante) | Dois pedidos no mesmo microssegundo se misturam; frágil | — |
 | 6 | Etapa com `deleted_at` | A §6.3 não a prevê, e a etapa não tem restauração na spec | A Lixeira de funis (RF-TRS-06) precisar restaurar etapa |
-| 7 | Trocar o `Clock` para UTC | Não impede o erro (`LocalDate.now(clock)` continuaria usando um fuso que não é o de quem vê); a regra do teste impede | — |
+| 7 | Trocar o `Clock` para UTC | Não impede o erro (`LocalDate.now(clock)` continuaria usando um fuso que não é o de quem vê); a regra do teste impede | A primeira leitura de data local dentro de `platform` (hoje nenhuma, medido): aí o fuso do relógio passa a mudar comportamento, e UTC o torna explícito |
+| 7 | **Um `Clock` por requisição, com o fuso do `Viewer`** (bean de escopo de requisição), para o código chamar `LocalDate.now(clock)` sem passar o fuso | Não existe no `worker` (consumidor de evento e job não têm requisição nem `Viewer`), então o código teria dois jeitos de saber o fuso; e esconde o fuso das funções puras, que a 1-13 e a 1-16 testam com `(Instant, ZoneId)` | Passar `ZoneId` virar ruído em muitas assinaturas fora das funções puras (o Revisor acusar isso em duas stories) |
 | 8 | `correlation_id` pelo `IdGenerator` agora | Custo pequeno, mas exige teste e mudança na 1-03 sem requisito que peça | Ver o novo gatilho do item 8 |
 | 8 | `WorkerEventStaleness` chamando `RunModes.mode` agora | Idem | Ver o novo gatilho do item 8 |
-| 9 | Regra por pacote (`..access..`) via `@ApplicationModule(allowedDependencies)` no `package-info.java` de cada módulo | Fica em `src/main` (Dev) e o Dev a afrouxa no mesmo diff; no teste, a tabela é do Arquiteto | — |
+| 9 | Regra por pacote (`..access..`) via `@ApplicationModule(allowedDependencies)` no `package-info.java` de cada módulo | Fica em `src/main` (Dev) e o Dev a afrouxa no mesmo diff; no teste, a tabela é do Arquiteto | Mudar a tabela virar rotina (mais de uma story por onda pedindo ao Arquiteto uma linha nova): aí vale pôr no `package-info.java` com um teste que o compare com `docs/arquitetura/modulos.md` |
+| 9 | **Só o `verify()` que já existe, sem a tabela** (a mais barata) | O grafo da onda é quase uma ordem total, e quase toda dependência proibida já fecha ciclo; mas o `verify()` não pega dependência entre irmãos sem volta (`timeline` → `activities`, `access` → `audit`) nem a de um módulo novo que ninguém pôs na tabela | A tabela mudar em quase toda story sem nunca ter pego um irmão: aí ela custa mais do que guarda, e volta a valer só o `verify()` |
 
 ## Guardado por
 
@@ -318,7 +349,7 @@ de teste e mensagens sem id de story, ADR ou RF (`decisoes §17`).
 | 1 | `platform.events` exposto; `platform.openapi` fechado | `ModularityTest` (1-03, critério 9) | 1-03 |
 | 2 | **Cada tabela é nomeada em código por um módulo só**: para cada `create table <t>` das migrações, no máximo um pacote de topo de `src/main/java` contém `name("<t>"`, `table("<t>"` ou `from|join|into|update <t>` (sem diferenciar maiúsculas). Tabelas que ninguém nomeia (sessão, agendador, registro de eventos) passam | Varredura de texto (como a do `StorageConfigTest`) num teste JUnit de uma das três classes. Sabotagem: `activities` com `update deal set …` | **1-03** (vale sozinha para as tabelas que cada story criar) |
 | 2 | jOOQ sem geração de código | Não guardado por teste: ligar a geração exige mudar o `pom.xml` (Dev) e este ADR; o Revisor confere o diff | — |
-| 3 | Rotas de domínio em `/api/v1/` | Teste que lê `backend/openapi/openapi.json`: todo caminho começa com `/api/v1/`, salvo a lista de exceções (`/api/session`). Sabotagem: um `@GetMapping("/api/deals")` | **1-03** |
+| 3 | Rotas de domínio em `/api/v1/` | Teste que lê `backend/openapi/openapi.json`: todo caminho começa com `/api/v1/`, salvo a lista **fechada** de exceções escrita no teste: `/api/session` e `/logout` (item 3; os dois únicos caminhos do contrato hoje, medido em 2026-11-30, então a regra nasce verde). Exceção nova muda este ADR antes do teste. Sabotagens: um `@GetMapping("/api/deals")` (vermelho) e tirar `/logout` da lista (vermelho, prova que a lista é lida) | **1-03** |
 | 3 | Problem Details, `code`, `404` igual para inexistente e invisível, `422` com `errors`, dinheiro como string, datas UTC | Testes de comportamento de cada story (1-05 critério 2; 1-06 critério 3; 1-12 critérios 8 e 9; 1-19 critério 2) | cada story |
 | 3 | Dinheiro nunca em `double`/`float` (§6.1) | `ArchitectureTest`: fora de `br.com.akeel.crm.platform..`, nenhum campo, parâmetro ou retorno do tipo `double`, `float`, `Double` ou `Float`. Sabotagem: `deals` com `double value` | **1-03** |
 | 4 | **Só `access` monta predicado de visibilidade:** (a) nenhuma classe fora de `br.com.akeel.crm.access..` lê as constantes do enum de nível de visibilidade de `access` (`OWNER`, `OWNER_GROUP`, `OWNER_GROUP_AND_SUBGROUPS`, `EVERYONE`); quem precisa do padrão pede um método de `access`; (b) nenhum `.java` fora de `access` tem os literais `"OWNER"`, `"OWNER_GROUP"`, `"OWNER_GROUP_AND_SUBGROUPS"` ou `"EVERYONE"`; (c) `follower` e `visibility_group` só em `access` (regra de posse de tabela do item 2) | (a) `ArchitectureTest`; (b) varredura de texto. Sabotagem da 1-11 critério 5: `deals` com `field("visibility").eq("EVERYONE")` e outra com `Visibility.EVERYONE` | **1-11** |
@@ -343,6 +374,10 @@ posse de tabela e de dependência valem sozinhas à medida que os módulos e as 
   `docs/arquitetura/modulos.md`.
 - **Dev:** API e portas no pacote base do módulo; o resto em subpacotes. O `Viewer` é montado por
   `identity` e passado a todo caso de uso. `platform.web` nasce na 1-05.
+- **Planejador, story 1-01 ("Objetivo"):** ela fala em "nove módulos de domínio" e lista `data`; nesta
+  onda nascem oito (`identity` já existe, mais `access`, `pipelines`, `deals`, `activities`,
+  `contacts`, `timeline`, `audit`), porque `data` (Lixeira e purga) fica fora da onda, como a
+  `onda-1.md` já diz (item 6; `reviews/1-01.md` N6).
 - **Planejador: caminhos que as stories não declaram** (critério 4 da 1-01; ajustar antes do QA de
   cada uma). A causa comum: pela posse de tabela (item 2), quem consome um dado acrescenta a API
   Java ao **módulo dono**, e a story consumidora nem sempre lista esse módulo.
