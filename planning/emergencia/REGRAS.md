@@ -80,7 +80,8 @@ ACT lista/calendário, NOT além do essencial.
    `SISTEMA.md`, a spec. Conferido em todo fecho de dia por `git diff emergencia-inicio`.
 7. **Push diário.** ~~O modo não começa sem a permissão de escrita na `akeel-dev`.~~ → **30/11, na ativação:** o
    Pedro ligou o modo com o push pendente (a conta `PedrodeAndradecf` recebe 403). É a linha S-01 da
-   `DIVIDA.md`. **Se não estiver resolvido até 2026-12-02 (2 dias úteis), o modo para** (§7).
+   `DIVIDA.md`. ~~Se não estiver resolvido até 2026-12-02, o modo para.~~ → **30/11:** raiz publicado; para
+   backend e frontend o Pedro decidiu seguir sem push por enquanto, com `git bundle` diário no fecho do dia.
 
 ## 7. Fecho de cada dia e paradas
 

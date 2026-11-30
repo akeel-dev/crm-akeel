@@ -108,5 +108,5 @@ decisão escrita do Pedro.
 
 | Id | Data | O que ficou para trás | Onde | Dono na volta | Como se paga | Estado |
 |---|---|---|---|---|---|---|
-| S-01 | 30/11 | Modo ligado sem push: 44 commits só neste Mac (raiz 30, backend 5, frontend 9) | `PedrodeAndradecf` → 403 na `akeel-dev` | Pedro | Write na `akeel-dev` nos 3 repositórios; o Orquestrador publica commits e tags. **Prazo: 02/12, senão o modo para** | aberta |
+| S-01 | 30/11 | Modo ligado sem push. **Raiz publicado em 30/11** (`d099cbf` + tag). Backend e frontend seguem só neste Mac: a conta `PedrodeAndradecf` não vê `crm-akeel-backend` nem `crm-akeel-frontend` | `akeel-dev` | Pedro | Write nos dois repositórios de produto (ou repositórios privados próprios, com transferência depois). Enquanto isso, o Orquestrador gera `git bundle --all` verificado dos dois no fecho de cada dia em `~/crm-akeel-bundles/` (mesmo disco: protege contra erro de git, não contra perda do Mac). Decisão do Pedro em 30/11: seguir assim por enquanto | parcial |
 
