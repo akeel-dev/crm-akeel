@@ -104,6 +104,79 @@ Cada seta é um `import` medido em `46e767a`. Os módulos de domínio aparecem t
 seta: nenhum existe. As dependências entre eles entram quando o código as criar, conferidas
 contra o `ModularityTest`.
 
+## Vai existir na Onda 1
+
+Acrescentado em 2026-11-30 (story 1-01). Fonte: `docs/adr/0005-nucleo-de-vendas.md`, item 1
+(**proposto**, não aceito). **Nada desta seção existe:** módulos e setas são a direção permitida pelo
+ADR, não `import` medido. Quando o código as criar, passam para "Existe", conferidas contra a linha
+`[ModularityTest] módulos detectados` e contra a tabela de dependências do teste (regra do item 1,
+entra na 1-03).
+
+Uma seta `A -.-> B` quer dizer "A pode depender de B" (a mesma direção do `import`). As portas
+(interfaces no pacote base do módulo de baixo, implementadas pelo de cima) aparecem como rótulo: a
+dependência de tipos continua de cima para baixo. `platform` entra pelas interfaces nomeadas
+(`ids`, `events`, `jobs`, `storage` e a nova `web`); as setas para ele foram omitidas para o grafo
+caber, e todo módulo abaixo pode usá-lo.
+
+```mermaid
+flowchart TB
+  deals["deals<br/>negócio, histórico de etapas, motivos de perda,<br/>sugestões do modal; implementa as portas"]
+  pipelines["pipelines<br/>funis, etapas, catálogo de campos obrigatórios<br/>porta: conteúdo da etapa e do funil"]
+  contacts["contacts<br/>pessoa e organização mínimas"]
+  activities["activities<br/>atividades, tipos, estado do próximo passo<br/>porta: item com atividades"]
+  timeline["timeline<br/>nota mínima<br/>porta: item com notas"]
+  identity["identity (existe)<br/>company, app_user, user_preference,<br/>monta o Viewer"]
+  access["access<br/>grupos, conjuntos, follower,<br/>predicado único e checagem de permissão"]
+  audit["audit<br/>security_log, gravação síncrona"]
+  platform["platform (existe)<br/>ids · events · jobs · storage · web (nova)"]
+
+  deals -.-> pipelines
+  deals -.-> contacts
+  deals -.-> activities
+  deals -.-> timeline
+  deals -.-> identity
+  deals -.-> access
+  deals -.-> audit
+  pipelines -.-> activities
+  pipelines -.-> identity
+  pipelines -.-> access
+  pipelines -.-> audit
+  contacts -.-> activities
+  contacts -.-> identity
+  contacts -.-> access
+  contacts -.-> audit
+  activities -.-> identity
+  activities -.-> access
+  activities -.-> audit
+  timeline -.-> identity
+  timeline -.-> access
+  timeline -.-> audit
+  identity -.-> access
+  identity -.-> audit
+  audit -.-> platform
+  access -.-> platform
+
+  classDef futuro stroke-dasharray: 5 5,color:#777;
+  class deals,pipelines,contacts,activities,timeline,access,audit futuro;
+```
+
+**Sem ciclo, conferido à mão no grafo acima** (não há teste ainda): ordem topológica `platform` →
+`audit`, `access` → `identity` → `activities`, `timeline` → `contacts` → `pipelines` → `deals`; toda
+seta aponta para um módulo mais à esquerda nessa ordem. Os pares que a spec obriga a conversar na
+mesma transação e por onde passam:
+
+| Par | Direção | Pelo quê |
+|---|---|---|
+| `deals` ↔ `activities` | `deals` → `activities` | ganho, perda, exclusão e restauração chamam a API de `activities`; a próxima atividade volta para `deals` pela porta "item com atividades" |
+| `pipelines` ↔ `deals` | `deals` → `pipelines` | excluir etapa ou funil com negócios chama a porta "conteúdo da etapa e do funil", implementada por `deals` |
+| `pipelines` → tipo de atividade | `pipelines` → `activities` | validação de `next_step_activity_type_id` |
+| `identity` ↔ `access` | `identity` → `access` | `access` não conhece `app_user`; recebe o `Viewer` montado por `identity` |
+| `deals` → `contacts`, `deals` → `timeline` | direto | pessoa e organização do formulário; nota fixada da perda (a nota devolve "houve ação" pela porta "item com notas") |
+| quem grava `security_log` | todos → `audit` | chamada síncrona, na transação de quem age |
+
+`leads`, `data` e os demais módulos da §4.3 continuam tracejados e sem seta na seção anterior:
+não nascem na Onda 1.
+
 ## As regras que o teste guarda
 
 `comandos.arquitetura` roda três classes: `ModularityTest` (2 testes), `ArchitectureTest`
